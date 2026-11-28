@@ -23,6 +23,7 @@
 [ext_resource type="AudioStream" uid="uid://oyw1te4e3r5e" path="res://assets/sound/sfx/8.mp3" id="17_nt2f4"]
 [ext_resource type="AudioStream" uid="uid://ctjwpj28imb4j" path="res://assets/sound/sfx/10.mp3" id="18_0xaaf"]
 [ext_resource type="AudioStream" uid="uid://uomcp0tl8s87" path="res://assets/sound/sfx/9.mp3" id="18_ehbke"]
+[ext_resource type="Script" uid="uid://b0rxfyjcmu4si" path="res://scripts/classes/TimeManager.gd" id="23_a4syh"]
 [ext_resource type="Script" uid="uid://emqnmsoj0iaa" path="res://scripts/classes/demo_recorder.gd" id="24_ildxb"]
 [ext_resource type="PackedScene" uid="uid://bsj3x6nwy6gs5" path="res://scenes/mobile_ui.tscn" id="25_0xaaf"]
 
@@ -245,6 +246,7 @@ metadata/_edit_lock_ = true
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=805291020]
 unique_name_in_owner = true
+callback_mode_process = 0
 libraries/ = SubResource("AnimationLibrary_bt4xr")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="AnimationPlayer" unique_id=1646207804]
@@ -266,6 +268,8 @@ metadata/_custom_type_script = "uid://lks1t1wg7nna"
 [node name="FightLogicComponent" type="Node" parent="Components" unique_id=32840368]
 unique_name_in_owner = true
 process_mode = 1
+process_priority = -1
+process_physics_priority = -1
 script = ExtResource("12_4wfwo")
 metadata/_custom_type_script = "uid://cguhik1wigmds"
 
@@ -274,6 +278,11 @@ unique_name_in_owner = true
 process_mode = 1
 script = ExtResource("13_tqdu3")
 metadata/_custom_type_script = "uid://kmaq2e83r45t"
+
+[node name="TimeKeeper" type="Node" parent="Components" unique_id=1187081969]
+unique_name_in_owner = true
+script = ExtResource("23_a4syh")
+metadata/_custom_type_script = "uid://b0rxfyjcmu4si"
 
 [node name="UICanvasLayer" type="CanvasLayer" parent="." unique_id=1871208143]
 

@@ -78,16 +78,17 @@ func _ready() -> void:
 		#allow_inputs = false
 func _input(event: InputEvent) -> void:
 	
+	## If inputs aren't allowed, don't bother running the rest of the function.
+	#if allow_inputs == false :
+		#return
+	
 	# For readability. Is true if it's currently recording a demo.
 	var rec_status : bool = (DemoRecorder.status == DemoRecorder.RECORD_STATUS_ENUM.RECORDING)
 	
 	# For readability. Is true if the device that gave the input matches the simulated device ID.
 	var device_match : bool = (event.device == DemoRecorder.SIMULATED_DEVICE_ID)
 	
-	# If inputs aren't allowed, don't bother running the rest of the function.
-	if allow_inputs == false :
-		return
-		
+	
 	# Don't read inputs if they aren't simulated by the demo playback when playing a demo.
 	# Basically, don't read player inputs when in a demo, and don't read demo inputs when recording.
 	if rec_status == device_match:

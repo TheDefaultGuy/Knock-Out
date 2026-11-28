@@ -157,9 +157,6 @@ var enemy_ready_status : bool = true
 ## Keeps track of whether the fight is over.
 var is_fight_over : bool = false
 
-## Stores the current round time in seconds.
-var round_time : float = 0.0
-
 ## The number of stars the [Player] used in their star punch.
 ## Used by the [AttackingComponent] to calculate the damage of the star punch and by the [InstantKDComponent] to validate if it was a KO.
 var stars_used : int = 0

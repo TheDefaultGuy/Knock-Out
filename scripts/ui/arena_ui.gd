@@ -79,10 +79,10 @@ func _on_timer_timeout() -> void:
 	animate_bar(enemy_back_bar, HP_BAR_TWEEN_DURATION_LONG, Global.enemy_node.health_component.hp)
 
 func update_player_damage_label(amount : float) -> void:
-	player_damage.text = str(amount)
+	player_damage.text = str(snappedf(amount, 0.01))
 	
 func update_enemy_damage_label(amount : float) -> void:
-	enemy_damage.text = str(amount)
+	enemy_damage.text = str(snappedf(amount, 0.01))
 
 func update_attack_multiplier_label() -> void:
 	attack_multipler_label.text = str("x", Global.player_node.attacking_component.attack_multiplier)

@@ -14,7 +14,7 @@ static var fight_data : Dictionary = {
 static func _save_fight_data(calling_node : Node) -> void:
 	fight_data.clear()
 	fight_data["fighter"] = calling_node.owner.enemy_scene.resource_path
-	fight_data["time"] = FightManager.round_time
+	fight_data["time"] = TimeKeeper.delta_time
 	fight_data["points"] = PointsManager.points
 	fight_data["result"] = Global.winner
 	fight_data["date"] = Time.get_datetime_string_from_system()

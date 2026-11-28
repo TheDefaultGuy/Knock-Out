@@ -49,8 +49,8 @@ static func set_condition_check_functions_based_on_conditions(conditions_and_tar
 
 ## Checks to see if the current round time matches [member EnemyState.target_round_time] to change state.
 static func check_round_time(calling_state : State) -> bool:
-	if FightManager.round_time >= calling_state.target_round_time:
-		#prints(FightManager.round_time, calling_state.target_round_time)
+	if TimeKeeper.delta_time >= calling_state.target_round_time:
+		#prints(TimeKeeper.delta_time, calling_state.target_round_time)
 		calling_state.condition_match_direct_transition(EnemyState.StateChangeConditionEnum.AT_ROUND_TIME)
 		return true
 	return false

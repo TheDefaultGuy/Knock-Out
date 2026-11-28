@@ -7,9 +7,9 @@ func _enter_tree() -> void:
 	
 	# Does the math to convert the seconds to M:SS:MSS format.
 	@warning_ignore("integer_division")
-	var minutes: int = int(FightManager.round_time) / 60
-	var seconds: int = int(fmod(FightManager.round_time, 60))
-	var milliseconds : int = int((FightManager.round_time - int(FightManager.round_time)) * 1000)
+	var minutes: int = int(TimeKeeper.delta_time) / 60
+	var seconds: int = int(fmod(TimeKeeper.delta_time, 60))
+	var milliseconds : int = int((TimeKeeper.delta_time - int(TimeKeeper.delta_time)) * 1000)
 	var time_left = str( "%d'%02d\"%03d" % [minutes, seconds, milliseconds])
 	
 	
