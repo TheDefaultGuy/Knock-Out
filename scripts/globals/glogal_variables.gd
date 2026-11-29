@@ -4,6 +4,9 @@ extends Node
 ## [DefenseComponent] and [AttackingComponent] use [enum HeightEnum] and [enum RangeEnum] for having a consistent and readable way
 ## to determine the height of attacks, the range they cover, the direction of the attack, the dodge position, etc...
 
+@warning_ignore("unused_signal")
+signal pause_game_signal
+
 ## The possible heights for attacks.
 enum HeightEnum {
 	

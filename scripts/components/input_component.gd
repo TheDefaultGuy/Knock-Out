@@ -71,22 +71,30 @@ func _ready() -> void:
 	
 	FightManager.final_stun_hit_signal.connect(final_stun_hit)
 	stored_dictionary = action_dictionary.duplicate()
-	return
 	
-	## Don't allow inputs if it's playing a demo.
-	#if DemoRecorder.status == DemoRecorder.RECORD_STATUS_ENUM.PLAYBACK:
-		#allow_inputs = false
+		# Loops through each action in the action dictionary.
+	for action in action_dictionary:
+		  
+		# Set the action as true in the action dictionary if it was just pressed.
+		if Input.is_action_pressed(action):
+			action_dictionary[action] = true
+	print(action_dictionary)
+	
+
+	return
+
 func _input(event: InputEvent) -> void:
+	
 	
 	## If inputs aren't allowed, don't bother running the rest of the function.
 	#if allow_inputs == false :
 		#return
 	
 	# For readability. Is true if it's currently recording a demo.
-	var rec_status : bool = (DemoRecorder.status == DemoRecorder.RECORD_STATUS_ENUM.RECORDING)
+	var rec_status : bool = (DemoVCR.status == DemoVCR.RECORD_STATUS_ENUM.RECORDING)
 	
 	# For readability. Is true if the device that gave the input matches the simulated device ID.
-	var device_match : bool = (event.device == DemoRecorder.SIMULATED_DEVICE_ID)
+	var device_match : bool = (event.device == DemoVCR.SIMULATED_DEVICE_ID)
 	
 	
 	# Don't read inputs if they aren't simulated by the demo playback when playing a demo.
@@ -94,19 +102,28 @@ func _input(event: InputEvent) -> void:
 	if rec_status == device_match:
 		return
 	
+	update_action_dictionary()
+
+
+func update_action_dictionary() -> void:
+	
 	# Loops through each action in the action dictionary.
 	for action in action_dictionary:
-		
+		  
 		# Set the action as true in the action dictionary if it was just pressed.
 		if Input.is_action_just_pressed(action):
+			
+			if get_tree().paused == true: # Don't accept inputs being pressed during pause.
+				return
+			
 			action_dictionary[action] = true
-			#print("INPUT Demo Tick: ", DemoRecorder.tick)
+			#print("INPUT Demo Tick: ", DemoVCR.tick)
 			
 		# Set the action as false in the action dictionary if it was just released.
 		elif Input.is_action_just_released(action):
 			action_dictionary[action] = false
 			stored_dictionary[action] = false
-			#print("INPUT Demo Tick: ", DemoRecorder.tick)
+
 
 func _physics_process(_delta: float) -> void:
 	
@@ -189,7 +206,7 @@ func _physics_process(_delta: float) -> void:
 ## Emits a signal depending on the action that will be used by the player states.
 func perform_action(action_name : String):
 	
-	#print("PHYSICS Demo Tick: ", DemoRecorder.tick)
+	#print("PHYSICS Demo Tick: ", DemoVCR.tick)
 	
 	match action_name:
 		"left_low_punch":
@@ -266,7 +283,7 @@ func final_stun_hit() -> void:
 #func _physics_process(_delta: float) -> void:
 	#
 	#
-	##print("Demo Tick: ", DemoRecorder.tick)
+	##print("Demo Tick: ", DemoVCR.tick)
 	#
 	## If inputs aren't allowed, don't bother running the rest of the function.
 	#if allow_inputs == false :

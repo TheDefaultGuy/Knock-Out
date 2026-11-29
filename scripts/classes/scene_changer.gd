@@ -39,4 +39,4 @@ static func change_to_arena(fighter_scene : PackedScene, calling_node : Node, de
 	calling_node.queue_free()
 	
 	if demo_playback == true:
-		DemoRecorder.status = DemoRecorder.RECORD_STATUS_ENUM.PLAYBACK
+		DemoVCR.status = DemoVCR.RECORD_STATUS_ENUM.PLAYBACK

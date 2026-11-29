@@ -70,6 +70,10 @@ func check_finished_animation(animation : String) -> void:
 ## Performs the appropriate defense animation when the [InputComponent] sends the [signal InputComponent.defense_input_signal].
 func perform_defense(move : int, action_name : String) -> void:
 	
+	# Don't allow dodging while blocking.
+	if defense_component.upper_blocking_status == true or defense_component.lower_blocking_status == true:
+		return
+	
 	# If the player is in the "neutral" animation, when it's safe to dodge, then play the dodge animation.
 	if anim_state_machine.get_current_node() == "neutral" : 
 		
@@ -97,6 +101,10 @@ func perform_defense(move : int, action_name : String) -> void:
 
 ## Performs the appropriate attack animation when the [InputComponent] sends the [signal InputComponent.attack_input_signal].
 func perform_attack(height : int, direction : int, action_name : String) -> void:
+	
+	# Don't allow punching while blocking.
+	if defense_component.upper_blocking_status == true or defense_component.lower_blocking_status == true:
+		return
 	
 	# If the player is in the "neutral" animation, when it's safe to dodge, then play the attack animation.
 	if anim_state_machine.get_current_node() == "neutral":

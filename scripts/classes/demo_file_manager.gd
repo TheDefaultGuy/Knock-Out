@@ -1,7 +1,9 @@
 @abstract class_name DemoFileManager extends RefCounted
 
+## The file path where the demo file will be saved.
 const SAVE_PATH = "user://DemoRecording.json"
 
+## Dictionary where data regarding the fight is stored.
 static var fight_data : Dictionary = {
 	"fighter" : null,
 	"time" : null,
@@ -9,6 +11,7 @@ static var fight_data : Dictionary = {
 	"result" : null,
 	"date" : null,
 	"last_tick" : null,
+	"rng_table_seed" : null,
 }
 
 static func _save_fight_data(calling_node : Node) -> void:
@@ -18,12 +21,13 @@ static func _save_fight_data(calling_node : Node) -> void:
 	fight_data["points"] = PointsManager.points
 	fight_data["result"] = Global.winner
 	fight_data["date"] = Time.get_datetime_string_from_system()
-	fight_data["last_tick"] = DemoRecorder.tick
-	
+	fight_data["last_tick"] = DemoVCR.tick
+	fight_data["rng_table_seed"] = RandomManager.rng_table_seed
+
 ## Saves the recorded inputs as a JSON file.
 static func _save_demo(calling_node : Node) -> void:
 	
-	print("SAVING DEMO...")
+	print_rich("[b]📁 Demo File Manager: [/b]Saving Demo...")
 	
 	_save_fight_data(calling_node)
 	
@@ -33,10 +37,10 @@ static func _save_demo(calling_node : Node) -> void:
 	# Converts the recorded input dictionary into a stringified JSON format.
 	var full_data : Dictionary = {
 		"fight_data" : fight_data,
-		"input_data" : DemoRecorder.input_dictionary,
+		"input_data" : DemoVCR.input_dictionary,
 	}
 	
-	var input_data = JSON.stringify(full_data.duplicate(), "\t")
+	var input_data = JSON.stringify(full_data.duplicate(), "")
 	
 	# Stores the input dictionary as a string in the JSON demo file.
 	demo_file.store_string(input_data)
@@ -47,11 +51,11 @@ static func _save_demo(calling_node : Node) -> void:
 
 static func _load_demo() -> Dictionary:
 	
-	print("LOADING DEMO...")
+	print_rich("[b]📁 Demo File Manager: [/b]Loading Demo...")
 	
 	# Checks to see if the demo file even exists.
 	if FileAccess.file_exists(SAVE_PATH) == false:
-		printerr("No demo file exists.")
+		printerr("📁 Demo File Manager: No demo file exists.")
 		return {}
 	
 	# Opens the demo file and sets it to read mode.
@@ -70,19 +74,21 @@ static func _load_demo() -> Dictionary:
 	
 	# If there was an error parsing, then stop running the function.
 	if parse_result != OK:
-		printerr("JSON PARSE ERROR")
+		printerr("📁 Demo File Manager: JSON PARSE ERROR")
 		return {}
 		
-	print("Successfully loaded demo file.")
+	print_rich("[b]📁 Demo File Manager: [/b]Successfully loaded demo file.")
 	
 	# Grabs the input data saved in the JSON demo file.
 	var input_data : Dictionary = json.data["input_data"]
 	
-	var retyped_input_data : Dictionary[int, Array] = {}
+	var retyped_input_data : Dictionary[int, Variant] = {}
 	
 	# Retypes all of the keys retreived from the JSON file to be integers instead of string.
 	# Then set the input_dictionary to be the retrieved inputs from the JSON demo file.
 	for key in input_data.keys():
+		
+		#print(key)
 		retyped_input_data[int(key)] = input_data[key]
 	
 	var new_dict : Dictionary = {}

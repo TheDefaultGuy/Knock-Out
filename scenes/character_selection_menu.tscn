@@ -12,6 +12,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 1
 script = ExtResource("1_1aubv")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1447477549]
@@ -65,6 +66,7 @@ icon = ExtResource("2_qma75")
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 14.69
+mouse_filter = 2
 
 [node name="Button4" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=89235711]
 custom_minimum_size = Vector2(0, 68.33)

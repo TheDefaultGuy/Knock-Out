@@ -12,6 +12,7 @@ var delta_time_pause : bool = true
 ## Stores the match has started and the time is finally being counted.
 var delta_time_started : bool = false
 
+## Stores if the delt
 var current_pause : bool = false
 var stored_pause : bool = false
 

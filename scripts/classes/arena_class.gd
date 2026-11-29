@@ -5,8 +5,6 @@ class_name Arena extends Node2D
 ##
 ## You can select the player and enemy scenes.
 
-signal pause_game_signal
-
 const RESULTS_SCREEN = preload("uid://b4unduv261ia0")
 const CHARACTER_SELECTION_MENU = preload("uid://bvyokq5qbudmq")
 
@@ -36,7 +34,7 @@ var slow_mo_time_passed : float = 0.0
 @onready var fight_logic_component : FightLogicComponent = %FightLogicComponent
 @onready var match_settings : MatchSettings = %MatchSettings
 @onready var arena_ui: Control = %"Arena UI"
-@onready var demo_recorder: DemoRecorder = %DemoRecorder
+@onready var demo_recorder: DemoVCR = %DemoVCR
 
 ## Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -100,5 +98,5 @@ func slow_down_effect() -> void:
 
 func _input(_event: InputEvent) -> void:
 	if Input.is_action_just_pressed("esc"):
-		pause_game_signal.emit()
+		Global.pause_game_signal.emit()
 		get_tree().paused = !get_tree().paused
