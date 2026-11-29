@@ -38,17 +38,18 @@ var allow_inputs : bool = false
 
 ## Stores the actions and if they are currently being pressed or not.
 var action_dictionary : Dictionary[String, bool] = {
-	"up" : false,
-	"down" : false,
 	"left" : false,
 	"right" : false,
-	"block" : false,
-	"block_upper" : false,
-	"block_lower" : false,
+	"up" : false,
+	"down" : false,
 	"star_punch" : false,
+	"block" : false,
+	"block_lower" : false,
+	"block_upper" : false,
 	"left_punch" : false,
 	"right_punch" : false,
 }
+
 ## A duplicate of [member action_dictionary] that is basically used to check if an action
 ## was JUST pressed/released and isnt being held down.
 var stored_dictionary : Dictionary[String, bool] = {}
@@ -79,8 +80,6 @@ func _ready() -> void:
 		if Input.is_action_pressed(action):
 			action_dictionary[action] = true
 	print(action_dictionary)
-	
-
 	return
 
 func _input(event: InputEvent) -> void:
@@ -152,6 +151,10 @@ func _physics_process(_delta: float) -> void:
 	owner.animation_tree.set("parameters/dodge/dodge_left/conditions/holding_left", action_dictionary["left"])
 	owner.animation_tree.set("parameters/dodge/dodge_right/conditions/holding_right", action_dictionary["right"])
 	owner.animation_tree.set("parameters/dodge/duck/conditions/holding_down", action_dictionary["down"])
+	
+	owner.animation_tree.set("parameters/dodge/dodge_left/conditions/letgo_left", !action_dictionary["left"])
+	owner.animation_tree.set("parameters/dodge/dodge_right/conditions/letgo_right", !action_dictionary["right"])
+	owner.animation_tree.set("parameters/dodge/duck/conditions/letgo_down", !action_dictionary["down"])
 	
 	# Loops through the 3 dodge actions
 	for action in ["down", "left", "right"]:

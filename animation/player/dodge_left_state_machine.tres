@@ -43,14 +43,25 @@ advance_mode = 2
 switch_mode = 2
 advance_mode = 2
 
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_pfgsr"]
+priority = 0
+advance_mode = 2
+advance_condition = &"letgo_left"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_5nomw"]
+switch_mode = 2
+advance_mode = 2
+
 [resource]
-states/End/position = Vector2(45.59999, -312.48)
+states/End/position = Vector2(-90.6, -173)
 states/Start/position = Vector2(-535, -310.42404)
 states/dodge_blend_left/node = SubResource("AnimationNodeBlendSpace1D_4iqsr")
 states/dodge_blend_left/position = Vector2(-245.40001, -408.6)
 states/dodge_left_end/node = SubResource("AnimationNodeAnimation_kdswm")
-states/dodge_left_end/position = Vector2(-114.6, -313)
+states/dodge_left_end/position = Vector2(-90.6, -312.48)
+"states/dodge_left_end 2/node" = SubResource("AnimationNodeAnimation_kdswm")
+"states/dodge_left_end 2/position" = Vector2(-245.40001, -173)
 states/dodge_left_start/node = SubResource("AnimationNodeAnimation_omg23")
 states/dodge_left_start/position = Vector2(-355.6, -312.34402)
-transitions = ["dodge_left_start", "dodge_blend_left", SubResource("AnimationNodeStateMachineTransition_omg23"), "Start", "dodge_left_start", SubResource("AnimationNodeStateMachineTransition_gb5um"), "dodge_left_end", "End", SubResource("AnimationNodeStateMachineTransition_5gxbg"), "dodge_blend_left", "dodge_left_end", SubResource("AnimationNodeStateMachineTransition_scsfb"), "dodge_left_start", "dodge_left_end", SubResource("AnimationNodeStateMachineTransition_v473p")]
-graph_offset = Vector2(-761.33606, -478)
+transitions = ["dodge_left_start", "dodge_blend_left", SubResource("AnimationNodeStateMachineTransition_omg23"), "Start", "dodge_left_start", SubResource("AnimationNodeStateMachineTransition_gb5um"), "dodge_left_end", "End", SubResource("AnimationNodeStateMachineTransition_5gxbg"), "dodge_blend_left", "dodge_left_end", SubResource("AnimationNodeStateMachineTransition_scsfb"), "dodge_left_start", "dodge_left_end", SubResource("AnimationNodeStateMachineTransition_v473p"), "dodge_blend_left", "dodge_left_end 2", SubResource("AnimationNodeStateMachineTransition_pfgsr"), "dodge_left_end 2", "End", SubResource("AnimationNodeStateMachineTransition_5nomw")]
+graph_offset = Vector2(-791.33606, -512)

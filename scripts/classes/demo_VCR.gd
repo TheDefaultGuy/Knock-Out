@@ -21,12 +21,12 @@ const ACTION_NAMES : Dictionary[String, String] = {
 	"right" : "r",
 	"up" : "u",
 	"down" : "d",
-	"star_punch" : "sp",
+	"star_punch" : "S",
 	"block" : "b",
-	"block_lower" : "bl",
-	"block_upper" : "bu",
-	"left_punch" : "lp",
-	"right_punch" : "rp",
+	"block_lower" : "D",
+	"block_upper" : "U",
+	"left_punch" : "L",
+	"right_punch" : "R",
 }
 
 ## Device ID assigned to inputs simulated by this class.
@@ -41,7 +41,7 @@ static var tick : int = 0
 
 ## Dictionary that stores all of the recorded inputs and the [member tick] when it happened.
 ## The key are the ticks and the values are arrays that hold all of the inputs that were either held or released at that tick.
-static var input_dictionary : Dictionary[int, Variant] = {}
+static var input_dictionary : Dictionary = {}
 
 ## The index that keeps track of which entry of the [member input_dictionary] is currently being checked.
 ## This is done to avoid having to check the whole dictionary to see if the current tick is even IN the dictionary.
@@ -88,6 +88,7 @@ func _physics_process(_delta: float) -> void:
 
 func _exit_tree() -> void:
 	
+	print("Pooooooooooooooooooooooo")
 	# Don't save a demo if it was NOT set to record.
 	if status != RECORD_STATUS_ENUM.RECORDING:
 		return
@@ -101,7 +102,8 @@ func _input(_event: InputEvent) -> void:
 	# Don't run the function if it's NOT set to record.
 	if status != RECORD_STATUS_ENUM.RECORDING:
 		return
-	
+	if Input.is_action_just_pressed("save"):
+		DemoFileManager._save_demo(self)
 	
 	# Resets input_array to be empty
 	input_array = []
@@ -148,9 +150,10 @@ func handle_pause() -> void:
 		# If there is a vlue that doesn't match the current action pressed status,
 		# then record it in the input_dictionary, since it was an input that happened during the pause.
 		if action_pressed_status[action] != Input.is_action_pressed(action):
-			if Input.is_action_pressed(action) == true:
-				continue
+			#if Input.is_action_pressed(action) == true:
+				#continue
 			input_array.append(action)
+			action_pressed_status[action] = !action_pressed_status[action]
 	
 	print("Demo Recorder: handle_pause(): Inputs changed during pause: ", input_array)
 	
@@ -167,8 +170,8 @@ func handle_start() -> void:
 	# If the action_pressed_status dictionary is NOT empty,
 	# Then check the pressed status of every action and compare it to the value stored in the action_pressed_status dictionary.
 	for action in ACTION_NAMES.keys():
-		print(ACTION_NAMES.keys())
-		print(input_array)
+		#print(ACTION_NAMES.keys())
+		#print(input_array)
 		
 		# Don't record any of the dodge inputs cause they mess stuff up.
 		if action in ["left", "right", "down"]:
@@ -189,12 +192,14 @@ func handle_start() -> void:
 ## as entries in the [member input_dictionary] along with the [member tick] it occured.
 func add_inputs_to_dictionary() -> void:
 	
-	print(action_pressed_status)
+	#    print(action_pressed_status)
 	
 	# If no input was recorded, then don't add any entry to the input_dictionary.
 	if input_array.is_empty() == true:
 		return
-		
+	
+	# Converts the current tick from a decimal number to hexadecimal to optimize file size.
+	var hex_tick : String = String.num_uint64(tick, 16, true)
 	
 	#print("Recording Inputs: ", input_array, " @ Tick: ", tick)
 	
@@ -203,13 +208,13 @@ func add_inputs_to_dictionary() -> void:
 	# If only one input happend, store it as itself and not as a single entry in an array.
 	# This is done to save file size on super unnecessary [] brackets for single entry arrays .
 	if input_array.size() == 1:
-		input_dictionary[tick] = input_array[0]
+		input_dictionary[hex_tick] = input_array[0]
 		
 		#print("add_inputs_to_dictionary() Single Input: ", input_array[0], " @ tick: ", tick)
 		return
 		
 	# Adds the input to the input dictionary with the tick it happened as the key.
-	input_dictionary[tick] = input_array
+	input_dictionary[hex_tick] = input_array
 	return
 
 ## Function that reads the entries in the [member input_dictionary] and simulates player inputs using the entries.
@@ -229,11 +234,13 @@ func replay_inputs() -> void:
 		push_warning("Demo Recorder: End of the Demo; no more inputs.")
 		return
 	
+	var tick_entry = input_dictionary.keys()[dictionary_index].hex_to_int()
+	
 	# Checks if the current tick matches with the current tick stored in the input dictionary.
-	if tick == input_dictionary.keys()[dictionary_index]:
+	if tick == tick_entry:
 		
 		# Converts the inputs stored from abreviations to the full action names so that they can properly be simulated.
-		var reformatted_inputs = lengthen_action_names(input_dictionary[tick])
+		var reformatted_inputs = lengthen_action_names(input_dictionary[String.num_uint64(tick, 16, true)])
 		
 		if reformatted_inputs is String:
 			simulate_input(reformatted_inputs)

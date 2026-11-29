@@ -42,6 +42,9 @@ static func _save_demo(calling_node : Node) -> void:
 	
 	var input_data = JSON.stringify(full_data.duplicate(), "")
 	
+	#input_data.replace('"', "")
+	print(input_data)
+	
 	# Stores the input dictionary as a string in the JSON demo file.
 	demo_file.store_string(input_data)
 	

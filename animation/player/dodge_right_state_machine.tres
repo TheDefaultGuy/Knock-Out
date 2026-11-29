@@ -42,14 +42,25 @@ advance_mode = 2
 switch_mode = 2
 advance_mode = 2
 
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_p6pt4"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_perr8"]
+priority = 0
+advance_mode = 2
+advance_condition = &"letgo_right"
+
 [resource]
 states/End/position = Vector2(177.59998, -313.12)
 states/Start/position = Vector2(724.2, -319.32)
 states/dodge_blend_right/node = SubResource("AnimationNodeBlendSpace1D_omg23")
 states/dodge_blend_right/position = Vector2(440.8, -406.2)
 states/dodge_right_end/node = SubResource("AnimationNodeAnimation_2lbek")
-states/dodge_right_end/position = Vector2(334, -313.256)
+states/dodge_right_end/position = Vector2(334, -313.12)
+"states/dodge_right_end 2/node" = SubResource("AnimationNodeAnimation_2lbek")
+"states/dodge_right_end 2/position" = Vector2(440.8, -192)
 states/dodge_right_start/node = SubResource("AnimationNodeAnimation_w806f")
 states/dodge_right_start/position = Vector2(567.2, -313.06082)
-transitions = ["dodge_right_start", "dodge_blend_right", SubResource("AnimationNodeStateMachineTransition_2k4er"), "dodge_blend_right", "dodge_right_end", SubResource("AnimationNodeStateMachineTransition_gngl7"), "dodge_right_start", "dodge_right_end", SubResource("AnimationNodeStateMachineTransition_xdb0c"), "Start", "dodge_right_start", SubResource("AnimationNodeStateMachineTransition_si1ji"), "dodge_right_end", "End", SubResource("AnimationNodeStateMachineTransition_2nabb")]
+transitions = ["dodge_right_start", "dodge_blend_right", SubResource("AnimationNodeStateMachineTransition_2k4er"), "dodge_blend_right", "dodge_right_end", SubResource("AnimationNodeStateMachineTransition_gngl7"), "dodge_right_start", "dodge_right_end", SubResource("AnimationNodeStateMachineTransition_xdb0c"), "Start", "dodge_right_start", SubResource("AnimationNodeStateMachineTransition_si1ji"), "dodge_right_end", "End", SubResource("AnimationNodeStateMachineTransition_2nabb"), "dodge_right_end 2", "End", SubResource("AnimationNodeStateMachineTransition_p6pt4"), "dodge_blend_right", "dodge_right_end 2", SubResource("AnimationNodeStateMachineTransition_perr8")]
 graph_offset = Vector2(-12.431213, -454)

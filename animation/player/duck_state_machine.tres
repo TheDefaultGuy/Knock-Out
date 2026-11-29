@@ -42,14 +42,25 @@ advance_mode = 2
 switch_mode = 2
 advance_mode = 2
 
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_01fh5"]
+priority = 0
+advance_mode = 2
+advance_condition = &"letgo_down"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ocw8g"]
+switch_mode = 2
+advance_mode = 2
+
 [resource]
-states/End/position = Vector2(307.19995, -384)
-states/Start/position = Vector2(-177.40001, -470.19998)
+states/End/position = Vector2(302.6, -260.91528)
+states/Start/position = Vector2(-243.40001, -384)
 states/dodge_duck_end/node = SubResource("AnimationNodeAnimation_2k4er")
-states/dodge_duck_end/position = Vector2(91.6, -366.6)
+states/dodge_duck_end/position = Vector2(302.6, -384)
+"states/dodge_duck_end 2/node" = SubResource("AnimationNodeAnimation_2k4er")
+"states/dodge_duck_end 2/position" = Vector2(49.399994, -260.91528)
 states/dodge_duck_start/node = SubResource("AnimationNodeAnimation_gngl7")
-states/dodge_duck_start/position = Vector2(-10.6, -481)
+states/dodge_duck_start/position = Vector2(-86.6, -384)
 states/duck_blend/node = SubResource("AnimationNodeBlendSpace1D_qcwvm")
-states/duck_blend/position = Vector2(203.4, -481)
-transitions = ["dodge_duck_start", "dodge_duck_end", SubResource("AnimationNodeStateMachineTransition_5m0f7"), "duck_blend", "dodge_duck_end", SubResource("AnimationNodeStateMachineTransition_xyb00"), "dodge_duck_start", "duck_blend", SubResource("AnimationNodeStateMachineTransition_i7tyl"), "Start", "dodge_duck_start", SubResource("AnimationNodeStateMachineTransition_vqc67"), "dodge_duck_end", "End", SubResource("AnimationNodeStateMachineTransition_vrf14")]
+states/duck_blend/position = Vector2(49.399994, -490)
+transitions = ["dodge_duck_start", "dodge_duck_end", SubResource("AnimationNodeStateMachineTransition_5m0f7"), "duck_blend", "dodge_duck_end", SubResource("AnimationNodeStateMachineTransition_xyb00"), "dodge_duck_start", "duck_blend", SubResource("AnimationNodeStateMachineTransition_i7tyl"), "Start", "dodge_duck_start", SubResource("AnimationNodeStateMachineTransition_vqc67"), "dodge_duck_end", "End", SubResource("AnimationNodeStateMachineTransition_vrf14"), "duck_blend", "dodge_duck_end 2", SubResource("AnimationNodeStateMachineTransition_01fh5"), "dodge_duck_end 2", "End", SubResource("AnimationNodeStateMachineTransition_ocw8g")]
 graph_offset = Vector2(-381.4312, -517.9153)

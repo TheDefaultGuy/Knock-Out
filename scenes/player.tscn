@@ -2195,7 +2195,7 @@ tracks/7/keys = {
 
 [sub_resource type="Animation" id="Animation_8f1cb"]
 resource_name = "duck_start"
-length = 0.1
+length = 0.06666667
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -2227,7 +2227,7 @@ tracks/2/path = NodePath("AnimatedSprite2D:position")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.1),
+"times": PackedFloat32Array(0, 0.06666667),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Vector2(0, 0), Vector2(0, 30)]
@@ -2448,7 +2448,7 @@ tracks/7/keys = {
 
 [sub_resource type="Animation" id="Animation_51ujp"]
 resource_name = "dodge_left_start"
-length = 0.1
+length = 0.06666667
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -2468,7 +2468,7 @@ tracks/1/path = NodePath("AnimatedSprite2D:frame")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.06666666),
+"times": PackedFloat32Array(0, 0.033333335),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [0, 1]
@@ -2480,7 +2480,7 @@ tracks/2/path = NodePath("AnimatedSprite2D:position")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.100000024),
+"times": PackedFloat32Array(0, 0.06666667),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Vector2(0, 0), Vector2(-24, 0)]
@@ -2492,7 +2492,7 @@ tracks/3/path = NodePath("DefenseComponent:dodge_position")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0, 0.06666666),
+"times": PackedFloat32Array(0, 0.06666667),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [0, -1]
@@ -2678,7 +2678,7 @@ tracks/6/keys = {
 
 [sub_resource type="Animation" id="Animation_8txt3"]
 resource_name = "dodge_right_start"
-length = 0.1
+length = 0.06666667
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -2698,7 +2698,7 @@ tracks/1/path = NodePath("AnimatedSprite2D:frame")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.06666665),
+"times": PackedFloat32Array(0, 0.033333335),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [0, 1]
@@ -2710,7 +2710,7 @@ tracks/2/path = NodePath("AnimatedSprite2D:position")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.1),
+"times": PackedFloat32Array(0, 0.06666667),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Vector2(0, 0), Vector2(24, 0)]
@@ -3607,10 +3607,13 @@ parameters/attack/blend_position = Vector2(-1.0488889, 1.0478011)
 parameters/block/blend_position = Vector2(0, 0)
 parameters/dodge/blend_position = 0.0018371344
 parameters/dodge/dodge_right/conditions/holding_right = false
+parameters/dodge/dodge_right/conditions/letgo_right = false
 parameters/dodge/dodge_right/dodge_blend_right/blend_position = 0.0
 parameters/dodge/dodge_left/conditions/holding_left = false
+parameters/dodge/dodge_left/conditions/letgo_left = false
 parameters/dodge/dodge_left/dodge_blend_left/blend_position = -1.1022657
 parameters/dodge/duck/conditions/holding_down = false
+parameters/dodge/duck/conditions/letgo_down = false
 parameters/dodge/duck/duck_blend/blend_position = 0.0
 parameters/fast_block/blend_position = Vector2(0, 0)
 parameters/get_up_blend/blend_position = 0.0
