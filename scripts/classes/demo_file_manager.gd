@@ -34,16 +34,26 @@ static func _save_demo(calling_node : Node) -> void:
 	# Opens the demo file and sets it to write mode.
 	var demo_file = FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	
+	# Converts the input dictionary into a string without quotation marks
+	var string_input_dictionary = str(DemoVCR.input_dictionary).remove_chars(':"')
+	
+	var regex = RegEx.new()
+	regex.compile("\\s+")
+	
+	# Removes the whitespaces from string_input_dictionary
+	var optimized_input_dictionary : String = regex.sub(string_input_dictionary, "", true)
+	
 	# Converts the recorded input dictionary into a stringified JSON format.
 	var full_data : Dictionary = {
 		"fight_data" : fight_data,
-		"input_data" : DemoVCR.input_dictionary,
+		"input_data" : optimized_input_dictionary,
 	}
 	
-	var input_data = JSON.stringify(full_data.duplicate(), "")
+	var input_data : String = JSON.stringify(full_data.duplicate(), "")
 	
-	#input_data.replace('"', "")
-	print(input_data)
+	input_data.replace('"', "")
+	
+	#print(input_data)
 	
 	# Stores the input dictionary as a string in the JSON demo file.
 	demo_file.store_string(input_data)
@@ -82,21 +92,27 @@ static func _load_demo() -> Dictionary:
 		
 	print_rich("[b]📁 Demo File Manager: [/b]Successfully loaded demo file.")
 	
+	var input_string : String = json.data["input_data"].trim_prefix("{").trim_suffix("}")
+	
+	# Dark Voodoo magic that seperates the ticks from the inputs.
+	var regex = RegEx.create_from_string(r'(?<key>"[^"]+"|\w+)(?<value>"(?:\\.|[^"])*"|[^,}\[]|\[[^\]]*\])')
+	
 	# Grabs the input data saved in the JSON demo file.
-	var input_data : Dictionary = json.data["input_data"]
+	var input_data : Dictionary = {}
+
 	
-	var retyped_input_data : Dictionary[int, Variant] = {}
-	
-	# Retypes all of the keys retreived from the JSON file to be integers instead of string.
-	# Then set the input_dictionary to be the retrieved inputs from the JSON demo file.
-	for key in input_data.keys():
+	for result in regex.search_all(input_string):
 		
-		#print(key)
-		retyped_input_data[int(key)] = input_data[key]
+		if result.get_string("value").begins_with("[") == true:
+			var reformatted_string : Array = result.get_string("value").remove_chars("[],").split()
+			input_data[result.get_string("key")] = reformatted_string
+			continue
+			
+		input_data[result.get_string("key")] = result.get_string("value")
 	
 	var new_dict : Dictionary = {}
 	
 	new_dict["fight_data"] = json.data["fight_data"]
-	new_dict["input_data"] = retyped_input_data
+	new_dict["input_data"] = input_data
 	
 	return new_dict

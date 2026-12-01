@@ -210,6 +210,7 @@ script = ExtResource("1_v87wf")
 player_scene = ExtResource("3_bt4xr")
 enemy_scene = ExtResource("3_c5qw3")
 slow_motion_curve = SubResource("Curve_ildxb")
+metadata/_edit_vertical_guides_ = [-271.0]
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=664736061]
 position = Vector2(0, -28)

@@ -29,6 +29,8 @@ const ACTION_NAMES : Dictionary[String, String] = {
 	"right_punch" : "R",
 }
 
+const ALPHABET : String = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz+/"
+
 ## Device ID assigned to inputs simulated by this class.
 static var SIMULATED_DEVICE_ID : int = -32
 
@@ -74,8 +76,17 @@ func _ready() -> void:
 	start_handled = false
 	
 	if status == DemoVCR.RECORD_STATUS_ENUM.PLAYBACK:
+		
 		var demo_data : Dictionary = DemoFileManager._load_demo()
+		
+		#var retyped_demo_data : Dictionary[String, Variant] = {}
+		#
+		#
+		#retyped_demo_data.assign(demo_data)
+		
 		input_dictionary = demo_data["input_data"]
+		
+		print(input_dictionary)
 		return
 	
 	handle_start()
@@ -87,8 +98,6 @@ func _physics_process(_delta: float) -> void:
 	tick += 1
 
 func _exit_tree() -> void:
-	
-	print("Pooooooooooooooooooooooo")
 	# Don't save a demo if it was NOT set to record.
 	if status != RECORD_STATUS_ENUM.RECORDING:
 		return
@@ -116,7 +125,6 @@ func _input(_event: InputEvent) -> void:
 		if Input.is_action_just_pressed(action) or Input.is_action_just_released(action):
 			
 			action_pressed_status[action] = Input.is_action_pressed(action)
-				#return
 			input_array.append(action)
 	
 	add_inputs_to_dictionary()
@@ -124,8 +132,6 @@ func _input(_event: InputEvent) -> void:
 
 ## Function that handles recording inputs when the game gets paused.
 func handle_pause() -> void:
-	
-	#return
 	
 	print("Demo Recorder: Pause toggled at tick: ", tick)
 	
@@ -188,6 +194,40 @@ func handle_start() -> void:
 	add_inputs_to_dictionary()
 
 
+func int_to_base64(num: int) -> String:
+	if num == 0:
+		return "0"
+	var result := ""
+	while num > 0:
+		result = ALPHABET[num % 64] + result
+		num /= 64
+	return result
+
+func base64_to_int(number: String) -> int:
+	var result = 0
+	var power = 0
+
+	# Convert from right to left
+	for digit in number.to_lower().reverse():
+		var value
+		
+		# Handle alphanumeric digits
+		if digit.is_valid_int():
+			value = digit.to_int()
+		else:
+			# Convert a-z to 10-35
+			value = ord(digit) - ord("a") + 10
+			
+		if value >= 64:
+			push_error("Invalid digit for given base")
+			return 0
+			
+		result += value * pow(64, power)
+		power += 1
+		
+	return result
+
+
 ## Helper function that adds the inputs that are in the [member input_array]
 ## as entries in the [member input_dictionary] along with the [member tick] it occured.
 func add_inputs_to_dictionary() -> void:
@@ -198,8 +238,8 @@ func add_inputs_to_dictionary() -> void:
 	if input_array.is_empty() == true:
 		return
 	
-	# Converts the current tick from a decimal number to hexadecimal to optimize file size.
-	var hex_tick : String = String.num_uint64(tick, 16, true)
+	# Converts the current tick from a decimal number to base 64 to optimize file size.
+	var hex_tick : String = int_to_base64(tick)
 	
 	#print("Recording Inputs: ", input_array, " @ Tick: ", tick)
 	
@@ -234,13 +274,13 @@ func replay_inputs() -> void:
 		push_warning("Demo Recorder: End of the Demo; no more inputs.")
 		return
 	
-	var tick_entry = input_dictionary.keys()[dictionary_index].hex_to_int()
+	var tick_entry = base64_to_int(str(input_dictionary.keys()[dictionary_index]))
 	
 	# Checks if the current tick matches with the current tick stored in the input dictionary.
 	if tick == tick_entry:
 		
 		# Converts the inputs stored from abreviations to the full action names so that they can properly be simulated.
-		var reformatted_inputs = lengthen_action_names(input_dictionary[String.num_uint64(tick, 16, true)])
+		var reformatted_inputs = lengthen_action_names(input_dictionary[int_to_base64(tick)])
 		
 		if reformatted_inputs is String:
 			simulate_input(reformatted_inputs)
