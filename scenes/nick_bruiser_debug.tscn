@@ -9344,7 +9344,6 @@ metadata/_custom_type_script = "uid://fdadbh4p2tg5"
 [node name="Stunned" type="Node" parent="StateMachine/Round 1/Required States" unique_id=642401764]
 script = ExtResource("55_uitts")
 stun_behavior = 2
-stun_duration = 1.0
 min_stun_length = 2
 max_stun_length = 5
 metadata/_custom_type_script = "uid://d2mk31geekmgb"

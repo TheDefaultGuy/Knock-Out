@@ -294,7 +294,7 @@ offset_transform_enabled = true
 
 [node name="Control" parent="UICanvasLayer" unique_id=149226997 instance=ExtResource("25_0xaaf")]
 
-[node name="DemoRecorder" type="Node" parent="." unique_id=49137836]
+[node name="DemoVCR" type="Node" parent="." unique_id=49137836]
 unique_name_in_owner = true
 process_mode = 1
 script = ExtResource("24_ildxb")

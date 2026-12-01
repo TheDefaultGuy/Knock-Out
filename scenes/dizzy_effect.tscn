@@ -1,11 +1,112 @@
 [gd_scene format=3 uid="uid://1gxun2up65jb"]
 
 [ext_resource type="Texture2D" uid="uid://dc4w1c8wo6uig" path="res://assets/single_star.png" id="1_ecgsl"]
+[ext_resource type="Script" uid="uid://42qwgrstrvkn" path="res://scripts/particles/dizzy_effect.gd" id="2_vgfgx"]
+
+[sub_resource type="Curve" id="Curve_xm5q8"]
+_limits = [-25.0, 25.0, -1.0, 2.0]
+_data = [Vector2(-0.24712646, -25), 0.0, 0.0, 0, 0, Vector2(0.25287354, 25), 0.0, 0.0, 0, 0, Vector2(0.74712646, -25), 0.0, 0.0, 0, 0, Vector2(1.2471266, 25), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="Curve" id="Curve_b7wwv"]
+_limits = [0.0, 1.5, -1.0, 2.0]
+_data = [Vector2(-0.24712646, 1.5), 0.0, 0.0, 0, 0, Vector2(0.25287357, 0.6013825), 0.0, 0.0, 0, 0, Vector2(0.7547893, 1.5), 0.0, 0.0, 0, 0, Vector2(1.2490422, 0.6013825), 0.0, 0.0, 0, 0, Vector2(1.750958, 1.5), 0.0, 0.0, 0, 0]
+point_count = 5
+
+[sub_resource type="Animation" id="Animation_vgfgx"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_31hoc"]
+resource_name = "fade_in"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_022r7"]
+resource_name = "fade_out"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_31hoc"]
+_data = {
+&"RESET": SubResource("Animation_vgfgx"),
+&"fade_in": SubResource("Animation_31hoc"),
+&"fade_out": SubResource("Animation_022r7")
+}
 
 [node name="Dizzy" type="CPUParticles2D" unique_id=1178928618]
 z_index = 3
 texture_filter = 1
-scale = Vector2(1, 0.8)
+scale = Vector2(1, 0.75)
 amount = 2
 texture = ExtResource("1_ecgsl")
 preprocess = 0.5
@@ -13,9 +114,19 @@ local_coords = true
 emission_shape = 4
 emission_points = PackedVector2Array(16, 0)
 emission_colors = PackedColorArray()
+direction = Vector2(0, -1)
 spread = 0.0
 gravity = Vector2(0, 0)
 orbit_velocity_min = 1.0
 orbit_velocity_max = 1.0
+angle_min = 1.0
+angle_max = 1.0
+angle_curve = SubResource("Curve_xm5q8")
 scale_amount_min = 1.5
 scale_amount_max = 1.5
+scale_amount_curve = SubResource("Curve_b7wwv")
+script = ExtResource("2_vgfgx")
+
+[node name="DizzyPlayer" type="AnimationPlayer" parent="." unique_id=391738299]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_31hoc")
