@@ -35,7 +35,7 @@ static func _save_demo(calling_node : Node) -> void:
 	var demo_file = FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	
 	# Converts the input dictionary into a string without quotation marks
-	var string_input_dictionary = str(DemoVCR.input_dictionary).remove_chars(':"')
+	var string_input_dictionary = str(DemoVCR.input_dictionary).remove_chars(':",')
 	
 	var regex = RegEx.new()
 	regex.compile("\\s+")
@@ -95,7 +95,7 @@ static func _load_demo() -> Dictionary:
 	var input_string : String = json.data["input_data"].trim_prefix("{").trim_suffix("}")
 	
 	# Dark Voodoo magic that seperates the ticks from the inputs.
-	var regex = RegEx.create_from_string(r'(?<key>"[^"]+"|\w+)(?<value>"(?:\\.|[^"])*"|[^,}\[]|\[[^\]]*\])')
+	var regex = RegEx.create_from_string(r'(?<key>"[^"]+"|[A-Z0-9_]+)(?<value>"(?:\\.|[^"])*"|[^,}\[]|\[[^\]]*\])')
 	
 	# Grabs the input data saved in the JSON demo file.
 	var input_data : Dictionary = {}

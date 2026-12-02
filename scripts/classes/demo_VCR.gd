@@ -17,16 +17,16 @@ enum RECORD_STATUS_ENUM{
 
 ## List of all the names of the actions/inputs a player can perform and their abreviations.
 const ACTION_NAMES : Dictionary[String, String] = {
-	"left" : "l",
-	"right" : "r",
-	"up" : "u",
-	"down" : "d",
-	"star_punch" : "S",
-	"block" : "b",
-	"block_lower" : "D",
-	"block_upper" : "U",
-	"left_punch" : "L",
-	"right_punch" : "R",
+	"left" : "!",
+	"right" : "@",
+	"up" : "#",
+	"down" : "$",
+	"star_punch" : "%",
+	"block" : "^",
+	"block_lower" : "*",
+	"block_upper" : "(",
+	"left_punch" : ")",
+	"right_punch" : "-",
 }
 
 const ALPHABET : String = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz+/"
