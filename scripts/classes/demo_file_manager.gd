@@ -1,7 +1,9 @@
 @abstract class_name DemoFileManager extends RefCounted
 
 ## The file path where the demo file will be saved.
-const SAVE_PATH = "user://DemoRecording.json"
+const OPTIMIZED_SAVE_PATH = "user://OptimizedRecording.json"
+
+const READABLE_SAVE_PATH = "user://ReadableRecording.json"
 
 ## Dictionary where data regarding the fight is stored.
 static var fight_data : Dictionary = {
@@ -32,31 +34,25 @@ static func _save_demo(calling_node : Node) -> void:
 	_save_fight_data(calling_node)
 	
 	# Opens the demo file and sets it to write mode.
-	var demo_file = FileAccess.open(SAVE_PATH, FileAccess.WRITE)
+	var demo_file = FileAccess.open(OPTIMIZED_SAVE_PATH, FileAccess.WRITE)
 	
-	# Converts the input dictionary into a string without quotation marks
-	var string_input_dictionary = str(DemoVCR.input_dictionary).remove_chars(':",')
+	# Stores the input dictionary as a string in the JSON demo file.
+	demo_file.store_string(Compressor.compress())
 	
-	var regex = RegEx.new()
-	regex.compile("\\s+")
+	# Closes the demo file
+	demo_file.close()
 	
-	# Removes the whitespaces from string_input_dictionary
-	var optimized_input_dictionary : String = regex.sub(string_input_dictionary, "", true)
+	demo_file = FileAccess.open(READABLE_SAVE_PATH, FileAccess.WRITE)
 	
 	# Converts the recorded input dictionary into a stringified JSON format.
 	var full_data : Dictionary = {
-		"fight_data" : fight_data,
-		"input_data" : optimized_input_dictionary,
+		"fight_data" : DemoFileManager.fight_data,
+		"input_data" : DemoVCR.input_dictionary,
 	}
-	
-	var input_data : String = JSON.stringify(full_data.duplicate(), "")
-	
-	input_data.replace('"', "")
-	
-	#print(input_data)
+	var string_data : String = JSON.stringify(full_data.duplicate(), "\t")
 	
 	# Stores the input dictionary as a string in the JSON demo file.
-	demo_file.store_string(input_data)
+	demo_file.store_string(string_data)
 	
 	# Closes the demo file
 	demo_file.close()
@@ -67,15 +63,17 @@ static func _load_demo() -> Dictionary:
 	print_rich("[b]📁 Demo File Manager: [/b]Loading Demo...")
 	
 	# Checks to see if the demo file even exists.
-	if FileAccess.file_exists(SAVE_PATH) == false:
+	if FileAccess.file_exists(OPTIMIZED_SAVE_PATH) == false:
 		printerr("📁 Demo File Manager: No demo file exists.")
 		return {}
 	
 	# Opens the demo file and sets it to read mode.
-	var demo_file := FileAccess.open(SAVE_PATH, FileAccess.READ)
+	var demo_file := FileAccess.open(OPTIMIZED_SAVE_PATH, FileAccess.READ)
 	
 	# Grabs the whole demo file as text/string
 	var json_string := demo_file.get_as_text()
+	
+	print("json_string: ", )
 	
 	# Closes the demo file
 	demo_file.close()
@@ -92,27 +90,12 @@ static func _load_demo() -> Dictionary:
 		
 	print_rich("[b]📁 Demo File Manager: [/b]Successfully loaded demo file.")
 	
-	var input_string : String = json.data["input_data"].trim_prefix("{").trim_suffix("}")
-	
-	# Dark Voodoo magic that seperates the ticks from the inputs.
-	var regex = RegEx.create_from_string(r'(?<key>"[^"]+"|[A-Z0-9_]+)(?<value>"(?:\\.|[^"])*"|[^,}\[]|\[[^\]]*\])')
-	
-	# Grabs the input data saved in the JSON demo file.
-	var input_data : Dictionary = {}
+	var input_string : String = json.data["input_data"]
 
-	
-	for result in regex.search_all(input_string):
-		
-		if result.get_string("value").begins_with("[") == true:
-			var reformatted_string : Array = result.get_string("value").remove_chars("[],").split()
-			input_data[result.get_string("key")] = reformatted_string
-			continue
-			
-		input_data[result.get_string("key")] = result.get_string("value")
-	
 	var new_dict : Dictionary = {}
 	
 	new_dict["fight_data"] = json.data["fight_data"]
-	new_dict["input_data"] = input_data
+	new_dict["input_data"] = Compressor.extract(input_string)
 	
+	print("\nEXTRACTED DICTIONARY: ", new_dict)
 	return new_dict

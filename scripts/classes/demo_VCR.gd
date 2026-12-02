@@ -3,7 +3,7 @@ class_name DemoVCR extends Node
 ## Class responsible for recording player inputs to create a demo file and playing back player inputs from a Demo file.
 
 ## Enum that stores the modes for demo recording/playback.
-enum RECORD_STATUS_ENUM{
+enum RECORD_STATUS_ENUM {
 	
 	## Means that it's currently recording a demo.
 	RECORDING,
@@ -29,7 +29,7 @@ const ACTION_NAMES : Dictionary[String, String] = {
 	"right_punch" : "-",
 }
 
-const ALPHABET : String = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz+/"
+
 
 ## Device ID assigned to inputs simulated by this class.
 static var SIMULATED_DEVICE_ID : int = -32
@@ -74,6 +74,10 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_PAUSABLE
 	Global.pause_game_signal.connect(handle_pause)
 	start_handled = false
+	
+	var test := BaseConverter.int_to_base64(42)
+	print("BASE 64: ", test)
+	print("CONV INT: ", BaseConverter.base64_to_int(test))
 	
 	if status == DemoVCR.RECORD_STATUS_ENUM.PLAYBACK:
 		
@@ -194,38 +198,7 @@ func handle_start() -> void:
 	add_inputs_to_dictionary()
 
 
-func int_to_base64(num: int) -> String:
-	if num == 0:
-		return "0"
-	var result := ""
-	while num > 0:
-		result = ALPHABET[num % 64] + result
-		num /= 64
-	return result
 
-func base64_to_int(number: String) -> int:
-	var result = 0
-	var power = 0
-
-	# Convert from right to left
-	for digit in number.to_lower().reverse():
-		var value
-		
-		# Handle alphanumeric digits
-		if digit.is_valid_int():
-			value = digit.to_int()
-		else:
-			# Convert a-z to 10-35
-			value = ord(digit) - ord("a") + 10
-			
-		if value >= 64:
-			push_error("Invalid digit for given base")
-			return 0
-			
-		result += value * pow(64, power)
-		power += 1
-		
-	return result
 
 
 ## Helper function that adds the inputs that are in the [member input_array]
@@ -239,22 +212,21 @@ func add_inputs_to_dictionary() -> void:
 		return
 	
 	# Converts the current tick from a decimal number to base 64 to optimize file size.
-	var hex_tick : String = int_to_base64(tick)
+	#var hex_tick : String = int_to_base64(tick)
 	
 	#print("Recording Inputs: ", input_array, " @ Tick: ", tick)
 	
-	input_array = shorten_action_names(input_array)
 	
 	# If only one input happend, store it as itself and not as a single entry in an array.
 	# This is done to save file size on super unnecessary [] brackets for single entry arrays .
 	if input_array.size() == 1:
-		input_dictionary[hex_tick] = input_array[0]
+		input_dictionary[tick] = input_array[0]
 		
 		#print("add_inputs_to_dictionary() Single Input: ", input_array[0], " @ tick: ", tick)
 		return
 		
 	# Adds the input to the input dictionary with the tick it happened as the key.
-	input_dictionary[hex_tick] = input_array
+	input_dictionary[tick] = input_array
 	return
 
 ## Function that reads the entries in the [member input_dictionary] and simulates player inputs using the entries.
@@ -274,19 +246,16 @@ func replay_inputs() -> void:
 		push_warning("Demo Recorder: End of the Demo; no more inputs.")
 		return
 	
-	var tick_entry = base64_to_int(str(input_dictionary.keys()[dictionary_index]))
+	var tick_entry = (input_dictionary.keys()[dictionary_index])
 	
 	# Checks if the current tick matches with the current tick stored in the input dictionary.
 	if tick == tick_entry:
 		
-		# Converts the inputs stored from abreviations to the full action names so that they can properly be simulated.
-		var reformatted_inputs = lengthen_action_names(input_dictionary[int_to_base64(tick)])
-		
-		if reformatted_inputs is String:
-			simulate_input(reformatted_inputs)
+		if input_dictionary[tick] is String:
+			simulate_input(input_dictionary[tick])
 			
-		elif reformatted_inputs is Array:
-			for input in reformatted_inputs:
+		elif input_dictionary[tick] is Array:
+			for input in input_dictionary[tick]:
 				simulate_input(input)
 			
 		# Increases the index by one if the current tick WAS stored in the input dictionary.
@@ -312,41 +281,6 @@ func simulate_input(input : String) -> void:
 		print("Demo Recorder: Pressing Input: ", input)
 	Input.parse_input_event(event)
 
-## Helper function that converts the inputs in the array from the normal action names, to shorter abreviated ones in order to save file size.
-func shorten_action_names(actions : Variant) -> Variant:
-	
-	# Checks for single string entries.
-	if actions is String:
-		actions = ACTION_NAMES[actions]
-		return actions
-	
-	# Checks for multiple input entries.
-	elif actions is Array:
-		for i in range(actions.size()):
-			# Reformats the actions to be the shortened action names.
-			actions[i] = ACTION_NAMES[actions[i]]
-		return actions
-		
-	printerr("shorten_action_names(): Action is neither an Array or a string.")
-	return actions
 
-## Helper function that converts the inputs in the array from shorter abreviated names the normal action names in order to properly play them back.
-func lengthen_action_names(actions : Variant) -> Variant:
-	
-	# Checks for single string entries.
-	if actions is String:
-		actions = ACTION_NAMES.find_key(actions)
-		return actions
-		
-	# Checks for multiple input entries.
-	elif actions is Array:
-		for i in range(actions.size()):
-			
-			# Reformats the actions to be the shortened action names.
-			actions[i] = ACTION_NAMES.find_key(actions[i])
-		return actions
-		
-	printerr("lengthen_action_names(): Action is neither an Array or a string.")
-	return actions
 #endregion
 	
