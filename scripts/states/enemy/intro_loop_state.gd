@@ -45,6 +45,9 @@ func enter() -> void:
 	
 	super()
 
+func exit() -> void:
+	animation_tree.animation_finished.disconnect(check_animation)
+	super()
 
 func _physics_process(_delta: float) -> void:
 	if Engine.is_editor_hint(): # Doesnt run the check round time function when in the editor; only when in-game

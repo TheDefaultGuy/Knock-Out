@@ -26,6 +26,7 @@
 [ext_resource type="Script" uid="uid://b0rxfyjcmu4si" path="res://scripts/classes/TimeManager.gd" id="23_a4syh"]
 [ext_resource type="Script" uid="uid://emqnmsoj0iaa" path="res://scripts/classes/demo_VCR.gd" id="24_ildxb"]
 [ext_resource type="PackedScene" uid="uid://bsj3x6nwy6gs5" path="res://scenes/mobile_ui.tscn" id="25_0xaaf"]
+[ext_resource type="PackedScene" uid="uid://dsg5jx2pjrhbg" path="res://scenes/settings.tscn" id="26_flbdl"]
 
 [sub_resource type="Curve" id="Curve_ildxb"]
 _limits = [0.0, 1.0, 0.0, 0.1]
@@ -214,15 +215,15 @@ metadata/_edit_vertical_guides_ = [-271.0]
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=664736061]
 position = Vector2(0, -28)
-zoom = Vector2(3.12, 3.12)
+zoom = Vector2(3, 3)
 metadata/_edit_lock_ = true
 
 [node name="Background" type="AnimatedSprite2D" parent="Camera2D" unique_id=564253712]
 process_mode = 1
 z_index = -2
 texture_filter = 1
-position = Vector2(0, 29)
-scale = Vector2(0.85227275, 0.85227275)
+position = Vector2(-0.50000477, 29.425919)
+scale = Vector2(0.89120376, 0.89120364)
 sprite_frames = SubResource("SpriteFrames_m0jec")
 autoplay = "default"
 frame_progress = 0.30562395
@@ -244,6 +245,10 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 color = Color(0, 0, 0, 1)
 metadata/_edit_lock_ = true
+
+[node name="FightersCanvasLayer" type="CanvasLayer" parent="Camera2D" unique_id=1524351063]
+unique_name_in_owner = true
+follow_viewport_enabled = true
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=805291020]
 unique_name_in_owner = true
@@ -287,6 +292,11 @@ script = ExtResource("23_a4syh")
 metadata/_custom_type_script = "uid://b0rxfyjcmu4si"
 
 [node name="UICanvasLayer" type="CanvasLayer" parent="." unique_id=1871208143]
+layer = 0
+
+[node name="Settings" parent="UICanvasLayer" unique_id=1582738359 instance=ExtResource("26_flbdl")]
+unique_name_in_owner = true
+visible = false
 
 [node name="Arena UI" parent="UICanvasLayer" unique_id=912051865 instance=ExtResource("4_tqdu3")]
 unique_name_in_owner = true

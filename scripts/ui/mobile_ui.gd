@@ -104,3 +104,17 @@ func _on_down_button_up() -> void:
 	event.action = "down"
 	event.pressed = false
 	Input.parse_input_event(event)
+
+
+func _on_block_button_up() -> void:
+	var event = InputEventAction.new()
+	event.action = "block"
+	event.pressed = false
+	Input.parse_input_event(event)
+
+
+func _on_block_button_down() -> void:
+	var event = InputEventAction.new()
+	event.action = "block"
+	event.pressed = true
+	Input.parse_input_event(event)

@@ -1,4 +1,6 @@
-class_name BaseConverter extends RefCounted
+@icon("res://assets/icons/UixBase64.svg")
+
+@abstract class_name BaseConverter extends RefCounted
 
 const ALPHABET : String = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz+/"
 

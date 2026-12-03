@@ -64,7 +64,6 @@
 [ext_resource type="Script" uid="uid://c73a2o5xnqs0k" path="res://scripts/states/enemy/heal_item_state.gd" id="58_v64oh"]
 [ext_resource type="Script" uid="uid://bjtexblqp5cmp" path="res://scripts/states/enemy/reactionary_state.gd" id="59_poxia"]
 [ext_resource type="Script" uid="uid://be0a0n2xv87g7" path="res://scripts/states/enemy/intro_loop_state.gd" id="60_7b5nu"]
-[ext_resource type="Script" uid="uid://bsaimsql061lj" path="res://scripts/states/enemy/pick_random_state.gd" id="61_f4x83"]
 [ext_resource type="AudioStream" uid="uid://401bxxyjqk01" path="res://assets/sound/sfx/10.wav" id="62_21mea"]
 [ext_resource type="AudioStream" uid="uid://cj2whkvaqwy33" path="res://assets/sound/sfx/uppercut.wav" id="62_poxia"]
 [ext_resource type="AnimationNodeStateMachine" uid="uid://qxtkqdire1qx" path="res://animation/enemy/enemy_state_machine.tres" id="62_v64oh"]
@@ -2245,7 +2244,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0.3),
 "transitions": PackedFloat32Array(1),
 "values": [{
-"args": [2, 0, 50.0, -1],
+"args": [2, 0, 40.0, -1],
 "method": &"send_attack_call"
 }]
 }
@@ -3460,7 +3459,7 @@ tracks/0/keys = {
 "args": [],
 "method": &"attack_flash"
 }, {
-"args": [2, 0, 40.0, 1],
+"args": [2, 0, 35.0, 1],
 "method": &"send_attack_call"
 }]
 }
@@ -3644,7 +3643,7 @@ tracks/0/keys = {
 "args": [],
 "method": &"attack_flash"
 }, {
-"args": [2, 0, 40.0, 1],
+"args": [2, 0, 35.0, 1],
 "method": &"send_attack_call"
 }]
 }
@@ -4564,7 +4563,7 @@ tracks/11/keys = {
 
 [sub_resource type="Animation" id="Animation_ssxbu"]
 resource_name = "jab_low"
-length = 1.5666667
+length = 1.4
 tracks/0/type = "method"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -4625,7 +4624,7 @@ tracks/4/path = NodePath("DefenseComponent:stun_window")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
-"times": PackedFloat32Array(0, 0.56666666, 1.1333333),
+"times": PackedFloat32Array(0, 0.56666666, 1.4),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
 "values": [false, true, false]
@@ -4734,7 +4733,7 @@ tracks/0/keys = {
 "args": [],
 "method": &"attack_flash"
 }, {
-"args": [2, 0, 40.0, -1],
+"args": [2, 0, 35.0, -1],
 "method": &"send_attack_call"
 }]
 }
@@ -4844,10 +4843,10 @@ tracks/9/path = NodePath("DefenseComponent:stun_window")
 tracks/9/interp = 1
 tracks/9/loop_wrap = true
 tracks/9/keys = {
-"times": PackedFloat32Array(0, 0.36666664),
-"transitions": PackedFloat32Array(1, 1),
+"times": PackedFloat32Array(0, 0.36666664, 1.2),
+"transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
-"values": [false, true]
+"values": [false, true, false]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_xom0j"]
@@ -8826,7 +8825,7 @@ _data = {
 
 [sub_resource type="Animation" id="Animation_w4tmc"]
 resource_name = "hit_lower_left"
-length = 0.26666668
+length = 0.2
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -8846,7 +8845,7 @@ tracks/1/path = NodePath("AnimatedSprite2D:position")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.03333334, 0.26666668),
+"times": PackedFloat32Array(0, 0.03333334, 0.2),
 "transitions": PackedFloat32Array(1, 1, 0.5547847),
 "update": 0,
 "values": [Vector2(0, 0), Vector2(3, -6), Vector2(0, 0)]
@@ -8962,7 +8961,7 @@ tracks/10/keys = {
 
 [sub_resource type="Animation" id="Animation_a7j2s"]
 resource_name = "hit_lower_right"
-length = 0.26666668
+length = 0.2
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -8982,7 +8981,7 @@ tracks/1/path = NodePath("AnimatedSprite2D:position")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.03333334, 0.26666668),
+"times": PackedFloat32Array(0, 0.03333334, 0.2),
 "transitions": PackedFloat32Array(1, 1, 0.5547847),
 "update": 0,
 "values": [Vector2(0, 0), Vector2(-3, -6), Vector2(0, 0)]
@@ -9098,7 +9097,7 @@ tracks/10/keys = {
 
 [sub_resource type="Animation" id="Animation_c1irl"]
 resource_name = "hit_upper_left"
-length = 0.26666668
+length = 0.2
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -9118,7 +9117,7 @@ tracks/1/path = NodePath("AnimatedSprite2D:position")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.06666667, 0.26666668),
+"times": PackedFloat32Array(0, 0.06666667, 0.2),
 "transitions": PackedFloat32Array(1, 1, 0.5547847),
 "update": 0,
 "values": [Vector2(0, 0), Vector2(4, -7), Vector2(0, 0)]
@@ -9222,7 +9221,7 @@ tracks/9/keys = {
 
 [sub_resource type="Animation" id="Animation_t5y8h"]
 resource_name = "hit_upper_right"
-length = 0.26666668
+length = 0.2
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -9242,7 +9241,7 @@ tracks/1/path = NodePath("AnimatedSprite2D:position")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.06666667, 0.26666668),
+"times": PackedFloat32Array(0, 0.06666667, 0.2),
 "transitions": PackedFloat32Array(1, 1, 0.5547847),
 "update": 0,
 "values": [Vector2(0, 0), Vector2(-4, -7), Vector2(0, 0)]
@@ -9370,13 +9369,14 @@ animation = &"idle"
 [node name="DefenseComponent" type="Node" parent="." unique_id=2045134485]
 unique_name_in_owner = true
 script = ExtResource("12_qdshv")
-upper_blocking_status = true
-lower_blocking_status = true
+upper_invulnerability = true
+lower_invulnerability = true
 metadata/_custom_type_script = "uid://dq3iqh3osri6o"
 
 [node name="HealthComponent" type="Node" parent="." unique_id=144358405]
 unique_name_in_owner = true
 script = ExtResource("13_8qukw")
+max_hp = 120.0
 metadata/_custom_type_script = "uid://g56svn272vdm"
 
 [node name="AttackingComponent" type="Node" parent="." unique_id=46393510]
@@ -9415,9 +9415,9 @@ metadata/_custom_type_script = "uid://fdadbh4p2tg5"
 script = ExtResource("45_38nj0")
 stun_behavior = 2
 stun_duration = 1.0
-max_stun_length = 10
-animation_behavior = 4
-custom_animations = Array[String](["stunned_block_lower", "stunned_block_upper"])
+max_stun_length = 8
+reset_conditions = 2
+custom_stun_animation = "stunned_block_upper"
 metadata/_custom_type_script = "uid://d2mk31geekmgb"
 
 [node name="Spectating" type="Node" parent="StateMachine/Round 1/Required States" unique_id=1977724816]
@@ -9627,13 +9627,6 @@ min_delay_time = 0.5
 max_delay_time = 2.0
 metadata/_custom_type_script = "uid://c4q24a656iry7"
 
-[node name="PickRandomState" type="Node" parent="StateMachine/Round 1" unique_id=1214821543]
-script = ExtResource("61_f4x83")
-primary_condition = 12
-moveset_type = 3
-block_behavior = 3
-metadata/_custom_type_script = "uid://bsaimsql061lj"
-
 [node name="FlurryAttack" type="Node" parent="StateMachine/Round 1" unique_id=1581601111 node_paths=PackedStringArray("primary_target_state", "secondary_target_state")]
 script = ExtResource("64_jgm8d")
 primary_target_state = NodePath("../Reactionary")
@@ -9700,3 +9693,4 @@ parameters/stun_hit/blend_position = Vector2(-0.9225484, 0.86757994)
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1565675371]
 unique_name_in_owner = true
+bus = &"SFX"

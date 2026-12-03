@@ -33,6 +33,7 @@ func _ready() -> void:
 	background_music = AudioStreamPlayer.new()
 	background_music.stream = MATCH_BGM
 	background_music.autoplay = true
+	background_music.bus = &"Music"
 	add_child(background_music)
 	background_music.play()
 	

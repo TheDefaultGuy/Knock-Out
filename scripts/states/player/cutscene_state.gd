@@ -47,6 +47,8 @@ func check_finished_animation(animation : String) -> void:
 func play_intro() -> void:
 	
 	if owner is Enemy:
+		#Dialogic.start("nick_test")
+		#await Dialogic.timeline_ended
 		if skip_cutscene == true:
 			await get_tree().create_timer(0.4).timeout
 			FightManager.enemy_ready_status = true

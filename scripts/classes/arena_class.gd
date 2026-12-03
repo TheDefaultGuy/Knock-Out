@@ -35,10 +35,12 @@ var slow_mo_time_passed : float = 0.0
 @onready var match_settings : MatchSettings = %MatchSettings
 @onready var arena_ui: Control = %"Arena UI"
 @onready var demo_recorder: DemoVCR = %DemoVCR
+@onready var settings: Control = %Settings
+@onready var fighters_canvas_layer: CanvasLayer = %FightersCanvasLayer
 
 ## Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-
+	
 	# Instantiates the player and enemy packed scenes into nodes.
 	player_node = player_scene.instantiate()
 	enemy_node = enemy_scene.instantiate()
@@ -48,8 +50,8 @@ func _ready() -> void:
 	Global.enemy_node = enemy_node
 	
 	# Adds the nodes as children.
-	add_child(player_node)
-	add_child(enemy_node)
+	fighters_canvas_layer.add_child(player_node)
+	fighters_canvas_layer.add_child(enemy_node)
 	
 	#player_node.z_index += 2
 	#enemy_node.z_index += 2
@@ -98,5 +100,7 @@ func slow_down_effect() -> void:
 
 func _input(_event: InputEvent) -> void:
 	if Input.is_action_just_pressed("esc"):
+		
+		settings.visible = !settings.visible
 		Global.pause_game_signal.emit()
 		get_tree().paused = !get_tree().paused

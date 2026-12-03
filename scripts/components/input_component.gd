@@ -74,11 +74,11 @@ func _ready() -> void:
 	stored_dictionary = action_dictionary.duplicate()
 	
 		# Loops through each action in the action dictionary.
-	for action in action_dictionary:
-		  
-		# Set the action as true in the action dictionary if it was just pressed.
-		if Input.is_action_pressed(action):
-			action_dictionary[action] = true
+	#for action in action_dictionary:
+		  #
+		## Set the action as true in the action dictionary if it was just pressed.
+		#if Input.is_action_pressed(action):
+			#action_dictionary[action] = true
 	print(action_dictionary)
 	return
 
@@ -198,6 +198,9 @@ func _physics_process(_delta: float) -> void:
 	# If the function to run an unhandled input was called,
 	# Then perform the action that correspoonds to the unhandled input.
 	if run_stored_input == true:
+		
+		if unhandled_input == null:
+			return
 		perform_action(unhandled_input)
 		unhandled_input = null
 		run_stored_input = false

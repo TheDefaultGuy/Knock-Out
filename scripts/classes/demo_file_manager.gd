@@ -33,17 +33,7 @@ static func _save_demo(calling_node : Node) -> void:
 	
 	_save_fight_data(calling_node)
 	
-	# Opens the demo file and sets it to write mode.
-	var demo_file = FileAccess.open(OPTIMIZED_SAVE_PATH, FileAccess.WRITE)
-	
-	# Stores the input dictionary as a string in the JSON demo file.
-	demo_file.store_string(Compressor.compress())
-	
-	# Closes the demo file
-	demo_file.close()
-	
-	demo_file = FileAccess.open(READABLE_SAVE_PATH, FileAccess.WRITE)
-	
+	var readable_file = FileAccess.open(READABLE_SAVE_PATH, FileAccess.WRITE)
 	# Converts the recorded input dictionary into a stringified JSON format.
 	var full_data : Dictionary = {
 		"fight_data" : DemoFileManager.fight_data,
@@ -52,10 +42,19 @@ static func _save_demo(calling_node : Node) -> void:
 	var string_data : String = JSON.stringify(full_data.duplicate(), "\t")
 	
 	# Stores the input dictionary as a string in the JSON demo file.
-	demo_file.store_string(string_data)
+	readable_file.store_string(string_data)
+	# Closes the demo file
+	readable_file.close()
 	
+	# Opens the demo file and sets it to write mode.
+	var demo_file = FileAccess.open(OPTIMIZED_SAVE_PATH, FileAccess.WRITE)
+	# Stores the input dictionary as a string in the JSON demo file.
+	demo_file.store_string(Compressor.compress())
+	print("\n",DemoVCR.input_dictionary)
 	# Closes the demo file
 	demo_file.close()
+	
+	
 	return
 
 static func _load_demo() -> Dictionary:

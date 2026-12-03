@@ -3,13 +3,29 @@
 
 const ARENA_SCENE = preload("uid://b2o12w57mpc12")
 const FADE_TRANSITION = preload("uid://dn4xvjaal87r7")
-
+const CHARACTER_SELECTION_MENU = preload("uid://bvyokq5qbudmq")
 
 ## Changes the current scene.
 static func change_scene(target_scene : PackedScene, calling_node : Node) -> void:
 	
 	# Instantiates the packed scene into a node.
 	var target_node : Node = target_scene.instantiate()
+	
+	# Unpauses the scene tree if it was paused
+	if calling_node.get_tree().paused == true:
+		calling_node.get_tree().paused = false
+	
+	# Changes the scene to the target node
+	calling_node.get_tree().change_scene_to_node(target_node)
+	
+	# Deletes the node that called in the first place.
+	calling_node.queue_free()
+
+## Changes the current scene.
+static func change_to_main_menu(calling_node : Node) -> void:
+	
+	# Instantiates the packed scene into a node.
+	var target_node : Node = CHARACTER_SELECTION_MENU.instantiate()
 	
 	# Unpauses the scene tree if it was paused
 	if calling_node.get_tree().paused == true:

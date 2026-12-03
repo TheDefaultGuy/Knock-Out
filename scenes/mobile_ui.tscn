@@ -40,17 +40,6 @@ size_flags_horizontal = 8
 size_flags_vertical = 8
 theme_override_constants/separation = 32
 
-[node name="Control" type="Control" parent="MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1852105478]
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="StarPunch" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1317210710]
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 29
-text = "Star
-Punch"
-
 [node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1411092394]
 custom_minimum_size = Vector2(288, 128)
 layout_mode = 2
@@ -58,14 +47,40 @@ size_flags_horizontal = 8
 size_flags_vertical = 8
 theme_override_constants/separation = 32
 
-[node name="LeftPunch" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=11064371]
+[node name="GridContainer2" type="GridContainer" parent="MarginContainer" unique_id=1423070886]
+custom_minimum_size = Vector2(250, 250)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+theme_override_constants/h_separation = 16
+theme_override_constants/v_separation = 16
+columns = 2
+
+[node name="Block" type="Button" parent="MarginContainer/GridContainer2" unique_id=1873795290]
+custom_minimum_size = Vector2(120, 120)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 29
+text = "Block"
+
+[node name="StarPunch" type="Button" parent="MarginContainer/GridContainer2" unique_id=1317210710]
+custom_minimum_size = Vector2(120, 120)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 29
+text = "Star
+Punch"
+
+[node name="LeftPunch" type="Button" parent="MarginContainer/GridContainer2" unique_id=11064371]
+custom_minimum_size = Vector2(120, 120)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 29
 text = "Left
 Punch"
 
-[node name="RightPunch" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=2035976975]
+[node name="RightPunch" type="Button" parent="MarginContainer/GridContainer2" unique_id=2035976975]
+custom_minimum_size = Vector2(120, 120)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 29
@@ -85,7 +100,7 @@ layout_mode = 2
 mouse_filter = 2
 
 [node name="Up" type="Button" parent="MarginContainer/GridContainer" unique_id=1723080253]
-custom_minimum_size = Vector2(90, 90)
+custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
 theme_override_font_sizes/font_size = 49
 text = "⬆️"
@@ -95,7 +110,7 @@ layout_mode = 2
 mouse_filter = 2
 
 [node name="Left" type="Button" parent="MarginContainer/GridContainer" unique_id=1258531425]
-custom_minimum_size = Vector2(90, 90)
+custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
 theme_override_font_sizes/font_size = 49
 text = "⬅️"
@@ -105,7 +120,7 @@ layout_mode = 2
 mouse_filter = 2
 
 [node name="Right" type="Button" parent="MarginContainer/GridContainer" unique_id=1656236917]
-custom_minimum_size = Vector2(90, 90)
+custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
 theme_override_font_sizes/font_size = 49
 text = "➡️"
@@ -115,7 +130,7 @@ layout_mode = 2
 mouse_filter = 2
 
 [node name="Down" type="Button" parent="MarginContainer/GridContainer" unique_id=1106644375]
-custom_minimum_size = Vector2(90, 90)
+custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
 theme_override_font_sizes/font_size = 49
 text = "⬇️"
@@ -142,12 +157,14 @@ action_right = &"right"
 action_up = &"up"
 action_down = &"down"
 
-[connection signal="button_down" from="MarginContainer/VBoxContainer/HBoxContainer2/StarPunch" to="." method="_on_star_punch_button_down"]
-[connection signal="button_up" from="MarginContainer/VBoxContainer/HBoxContainer2/StarPunch" to="." method="_on_star_punch_button_up"]
-[connection signal="button_down" from="MarginContainer/VBoxContainer/HBoxContainer/LeftPunch" to="." method="_on_left_punch_button_down"]
-[connection signal="button_up" from="MarginContainer/VBoxContainer/HBoxContainer/LeftPunch" to="." method="_on_left_punch_button_up"]
-[connection signal="button_down" from="MarginContainer/VBoxContainer/HBoxContainer/RightPunch" to="." method="_on_right_punch_button_down"]
-[connection signal="button_up" from="MarginContainer/VBoxContainer/HBoxContainer/RightPunch" to="." method="_on_right_punch_button_up"]
+[connection signal="button_down" from="MarginContainer/GridContainer2/Block" to="." method="_on_block_button_down"]
+[connection signal="button_up" from="MarginContainer/GridContainer2/Block" to="." method="_on_block_button_up"]
+[connection signal="button_down" from="MarginContainer/GridContainer2/StarPunch" to="." method="_on_star_punch_button_down"]
+[connection signal="button_up" from="MarginContainer/GridContainer2/StarPunch" to="." method="_on_star_punch_button_up"]
+[connection signal="button_down" from="MarginContainer/GridContainer2/LeftPunch" to="." method="_on_left_punch_button_down"]
+[connection signal="button_up" from="MarginContainer/GridContainer2/LeftPunch" to="." method="_on_left_punch_button_up"]
+[connection signal="button_down" from="MarginContainer/GridContainer2/RightPunch" to="." method="_on_right_punch_button_down"]
+[connection signal="button_up" from="MarginContainer/GridContainer2/RightPunch" to="." method="_on_right_punch_button_up"]
 [connection signal="button_down" from="MarginContainer/GridContainer/Up" to="." method="_on_up_button_down"]
 [connection signal="button_up" from="MarginContainer/GridContainer/Up" to="." method="_on_up_button_up"]
 [connection signal="button_down" from="MarginContainer/GridContainer/Left" to="." method="_on_left_button_down"]

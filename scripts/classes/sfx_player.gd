@@ -12,7 +12,7 @@ static func play_sound_effect(sound_effect : AudioStream, calling_node : Node):
 	sfx_player.stream = sound_effect
 	
 	# Sets the AudioStreamPlayer to be in the "SFX" bus
-	sfx_player.bus = "SFX"
+	sfx_player.bus = &"SFX"
 	
 	# Sets the process mode to always so that it doesn't get paused when the tree gets paused.
 	sfx_player.process_mode = Node.PROCESS_MODE_ALWAYS

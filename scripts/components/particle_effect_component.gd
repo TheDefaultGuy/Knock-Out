@@ -16,4 +16,4 @@ func new_effect(effect_scene : PackedScene) -> void:
 	if effect.texture is AnimatedTexture:
 		effect.texture.pause = false
 		effect.texture.current_frame = 0
-	add_child(effect)
+	Global.enemy_node.animated_sprite_2d.add_child(effect)

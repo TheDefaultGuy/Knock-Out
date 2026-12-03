@@ -3626,3 +3626,4 @@ parameters/star_punch/blend_position = 0.0
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1264872600]
 unique_name_in_owner = true
+bus = &"SFX"

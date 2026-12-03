@@ -38,11 +38,8 @@ enum StunBehaviorTypeEnum{
 
 enum StunAnimationBehaviorEnum {
 	
-	## Only plays the standard stunned animation.
+	## Only plays a single stunned animation.
 	NORMAL,
-	
-	## Overrides the normal stunned animation.
-	OVERRIDE,
 	
 	## Randomly chooses one of the custom stun animations.
 	RANDOM,
@@ -160,7 +157,7 @@ func _validate_property(property: Dictionary) -> void:
 		property.usage = PROPERTY_USAGE_NONE
 	if property.name == "custom_animations" and animation_behavior == StunAnimationBehaviorEnum.NORMAL:
 		property.usage = PROPERTY_USAGE_NONE
-	if property.name == "custom_stun_animation" and animation_behavior != StunAnimationBehaviorEnum.OVERRIDE:
+	if property.name == "custom_stun_animation" and animation_behavior != StunAnimationBehaviorEnum.NORMAL:
 		property.usage = PROPERTY_USAGE_NONE
 #endregion
 		
@@ -246,7 +243,11 @@ func enter() -> void: # Blank enter and exit functions that get overridden by ea
 			change_stun_animation(custom_animations[animation_index])
 		StunAnimationBehaviorEnum.RANDOM:
 			change_stun_animation(RandomManager.choose_random_element(custom_animations))
-		StunAnimationBehaviorEnum.OVERRIDE:
+		StunAnimationBehaviorEnum.NORMAL:
+			if custom_stun_animation.is_empty() == true:
+				printerr('Custom Stunned animation was left empty. Using "Stunned" as fallback.')
+				custom_stun_animation = "stunned"
+			
 			change_stun_animation(custom_stun_animation)
 
 

@@ -8964,7 +8964,8 @@ metadata/_custom_type_script = "uid://ch1gb3rys2tfm"
 script = ExtResource("53_7ka3d")
 stun_behavior = 2
 stun_duration = 2.0
-max_stun_length = 8
+max_stun_length = 10
+reset_conditions = 2
 metadata/_custom_type_script = "uid://d2mk31geekmgb"
 
 [node name="Spectating" type="Node" parent="StateMachine/Required States" unique_id=1977724816]
