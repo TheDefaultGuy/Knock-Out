@@ -46,7 +46,7 @@ func _ready() -> void:
 	enemy_damage.visible = OS.is_debug_build() and !OS.has_feature("mobile")
 	player_damage.visible = OS.is_debug_build() and !OS.has_feature("mobile")
 	attack_multipler_label.visible = OS.is_debug_build() and !OS.has_feature("mobile")
-	
+	rng_index.visible = OS.is_debug_build() and !OS.has_feature("mobile")
 	accumulation_timer = TimerCreator.create_timer_and_add_as_child("Acc Timer", true, ACCUMULATION_WAIT_TIME, false, self)
 	accumulation_timer.timeout.connect(_on_timer_timeout)
 	

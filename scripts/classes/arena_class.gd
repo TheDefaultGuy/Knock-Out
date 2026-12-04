@@ -100,7 +100,15 @@ func slow_down_effect() -> void:
 
 func _input(_event: InputEvent) -> void:
 	if Input.is_action_just_pressed("esc"):
-		
-		settings.visible = !settings.visible
-		Global.pause_game_signal.emit()
-		get_tree().paused = !get_tree().paused
+		pause_fight()
+
+func pause_fight() -> void:
+	settings.visible = !settings.visible
+	Global.pause_game_signal.emit()
+	get_tree().paused = !get_tree().paused
+	
+func _notification(what: int) -> void:
+	if OS.has_feature("mobile") == false:
+		return
+	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
+		pause_fight()
