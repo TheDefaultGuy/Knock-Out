@@ -63,7 +63,7 @@ func _ready() -> void:
 		# Checks if the child is a RoundStateContainer
 		if child is RoundStateContainer:
 			
-			if child.round_index == FightManager.round_idx:
+			if child.round_index == FightValues.round_idx:
 				
 				# Just to make things more readable.
 				var round_container : RoundStateContainer = child

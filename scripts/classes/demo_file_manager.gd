@@ -22,7 +22,7 @@ static func _save_fight_data(calling_node : Node) -> void:
 	fight_data["fighter"] = calling_node.owner.enemy_scene.resource_path
 	fight_data["time"] = TimeKeeper.delta_time
 	fight_data["points"] = PointsManager.points
-	fight_data["result"] = Global.winner
+	fight_data["result"] = KO.winner
 	fight_data["date"] = Time.get_datetime_string_from_system()
 	fight_data["last_tick"] = DemoVCR.tick
 	fight_data["rng_table_seed"] = RandomManager.rng_table_seed
@@ -74,7 +74,7 @@ static func _save_demo(calling_node : Node) -> void:
 	#RandomManager.rng_table_seed = fight_data["rng_table_seed"]
 	#
 	#SceneChanger.change_to_arena(load(fight_data["fighter"]), self, true)
-	#FightManager.reset_everything()
+	#FightValues.reset_everything()
 
 
 static func _load_demo(calling_node : Node) -> void:
@@ -118,7 +118,7 @@ static func _load_demo(calling_node : Node) -> void:
 	SceneChanger.change_to_arena(load(fight_data["fighter"]), calling_node, true)
 	
 	# Resets everything in the fight manager
-	FightManager.reset_everything()
+	#FightValues.reset_everything()
 	
 	# Sets DemoVCR to playback.
 	DemoVCR.status = DemoVCR.RECORD_STATUS_ENUM.PLAYBACK

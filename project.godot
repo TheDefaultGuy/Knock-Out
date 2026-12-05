@@ -23,8 +23,7 @@ buses/default_bus_layout="uid://dcttlqxn8r0fe"
 
 [autoload]
 
-Global="*uid://bd8evkkqb6qmu"
-FightManager="*uid://gxuvijllc8s4"
+FightSignals="*uid://gxuvijllc8s4"
 Dialogic="*uid://ds2q0uclmolvu"
 
 [dialogic]

@@ -22,7 +22,7 @@ func enter() -> void:
 	# Turns on the "tired" shader.
 	animated_sprite_2d.material.set_shader_parameter("Visible", true)
 	
-	FightManager.player_knocked_down_signal.connect(transition_to_knocked_down)
+	FightSignals.player_knocked_down_signal.connect(transition_to_knocked_down)
 
 func exit() -> void:
 	animation_tree.set("parameters/neutral/blend_position", 0)
@@ -32,7 +32,7 @@ func exit() -> void:
 	
 	animated_sprite_2d.material.set_shader_parameter("Visible", false)
 	
-	FightManager.player_knocked_down_signal.disconnect(transition_to_knocked_down)
+	FightSignals.player_knocked_down_signal.disconnect(transition_to_knocked_down)
 
 ## Performs the appropriate defense animation when the [InputComponent] sends the [signal InputComponent.defense_input_signal].
 func perform_defense(move : int, action_name : String) -> void:
@@ -47,16 +47,16 @@ func perform_defense(move : int, action_name : String) -> void:
 		anim_state_machine.start("dodge")
 		
 		# Emits the signal
-		FightManager.player_dodged_signal.emit(move)
+		FightSignals.player_dodged_signal.emit(move)
 		
-		if move == Global.RangeEnum.NEUTRAL: # Checks if it was a duck instead of a Left or Right Dodge
+		if move == KO.Direction.NEUTRAL: # Checks if it was a duck instead of a Left or Right Dodge
 			
 			# Emits the signal for the duck sound effect.
-			FightManager.play_sfx_signal.emit("duck") 
+			SFXPlayer.play_sound_effect(SFXPlayer.sfx_library["duck"], self.owner)
 			return
 			
 		# Emits the signal for the dodge sound effect.
-		FightManager.play_sfx_signal.emit("dodge")
+		SFXPlayer.play_sound_effect(SFXPlayer.sfx_library["dodge"], self.owner)
 		return
 		
 	# If the player is currently already dodging, attacking or hit, it'll store the attack they wanted to do so that it's buffered.
@@ -64,5 +64,5 @@ func perform_defense(move : int, action_name : String) -> void:
 
 ## Runs after the successful_dodge_signal was emitted.
 func succesful_dodge() -> void:
-	FightManager.set_stamina()
+	FightValues.set_stamina()
 	transition_to_neutral()

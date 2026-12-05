@@ -71,7 +71,7 @@ static func check_damage_taken(calling_state : State) -> bool:
 
 ## Checks to see if the [Player] HP has dropped below the [member EnemyState.player_target_hp]
 static func check_player_health(calling_state : State) -> bool:
-	if Global.player_node.health_component.hp <= calling_state.player_target_hp:
+	if Arena.player_node.health_component.hp <= calling_state.player_target_hp:
 		calling_state.condition_match_direct_transition(EnemyState.StateChangeConditionEnum.AFTER_PLAYER_HEALTH_DROPS_BELOW)
 		return true
 	return false
@@ -106,16 +106,16 @@ static func check_state_after_stun(calling_state : State) -> void:
 	return
 
 
-## Checks the [Player] [member FightManager.Stamina] and then transitions to target state once it's zero.
+## Checks the [Player] [member FightValues.stamina] and then transitions to target state once it's zero.
 static func check_player_tired(calling_state : State) -> bool:
-	if FightManager.stamina <= 0 :
+	if FightValues.stamina <= 0 :
 		calling_state.condition_match_direct_transition(EnemyState.StateChangeConditionEnum.AFTER_PLAYER_TIRED)
 		return true
 	return false
 
-## Checks the [Player] [member FightManager.Stamina] and then transitions to target state once it's NOT zero.
+## Checks the [Player] [member FightValues.stamina] and then transitions to target state once it's NOT zero.
 static func check_player_not_tired(calling_state : State) -> bool: 
-	if FightManager.stamina > 0:
+	if FightValues.stamina > 0:
 		calling_state.condition_match_direct_transition(EnemyState.StateChangeConditionEnum.AFTER_PLAYER_NOT_TIRED)
 		return true
 	return false
@@ -136,12 +136,12 @@ static func check_state_completion(calling_state : State) -> bool:
 static func check_for_knockdowns(calling_state : State) -> bool:
 	
 	match true:
-		Global.enemy_node.is_knocked_down:
+		Arena.enemy_node.is_knocked_down:
 			calling_state.condition_match_change_interrupted_state(EnemyState.StateChangeConditionEnum.AFTER_ENEMY_KNOCKED_DOWN)
 			calling_state.transition_to_target(calling_state.state_machine.knocked_down_state)
 			return true
 			
-		Global.player_node.is_knocked_down:
+		Arena.player_node.is_knocked_down:
 			calling_state.condition_match_change_interrupted_state(EnemyState.StateChangeConditionEnum.AFTER_PLAYER_KNOCKED_DOWN)
 			calling_state.transition_to_target(calling_state.state_machine.spectating_state)
 			return true

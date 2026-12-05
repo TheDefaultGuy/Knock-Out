@@ -19,10 +19,10 @@ const CHARACTER_SELECTION_MENU = preload("uid://bvyokq5qbudmq")
 @export var slow_motion_curve : Curve
 
 ## Stores the [Player] node/scene.
-var player_node : Node2D = null
+static var player_node : Node2D = null
 
 ## Stores the [Enemy] node/scene.
-var enemy_node : Node2D = null
+static var enemy_node : Node2D = null
 
 ## Stores whether it's currently slow motion or not.
 var is_slow_motion : bool = false
@@ -33,38 +33,32 @@ var slow_mo_time_passed : float = 0.0
 
 @onready var fight_logic_component : FightLogicComponent = %FightLogicComponent
 @onready var match_settings : MatchSettings = %MatchSettings
-@onready var arena_ui: Control = %"Arena UI"
 @onready var demo_recorder: DemoVCR = %DemoVCR
 @onready var settings: Control = %Settings
 @onready var fighters_canvas_layer: CanvasLayer = %FightersCanvasLayer
+@onready var arena_ui: ArenaUI = %ArenaUI
+@onready var sound_effects_component: SoundEffectsComponent = %SoundEffectsComponent
 
 ## Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	
+	FightValues.reset_everything()
 	
 	# Instantiates the player and enemy packed scenes into nodes.
 	player_node = player_scene.instantiate()
 	enemy_node = enemy_scene.instantiate()
 	
-	# Sets the Global player and enemy nodes to be the instantiated scenes.
-	Global.player_node = player_node
-	Global.enemy_node = enemy_node
-	
 	# Adds the nodes as children.
 	fighters_canvas_layer.add_child(player_node)
 	fighters_canvas_layer.add_child(enemy_node)
 	
-	#player_node.z_index += 2
-	#enemy_node.z_index += 2
+	FightSignals.enemy_knocked_down_signal.connect(slow_down_effect)
+	FightSignals.player_knocked_down_signal.connect(slow_down_effect)
 	
-	FightManager.reset_ko_count()
-	FightManager.set_stamina()
-	
-	FightManager.enemy_knocked_down_signal.connect(slow_down_effect)
-	FightManager.player_knocked_down_signal.connect(slow_down_effect)
-	
-	FightManager.go_to_results_screen_signal.connect(SceneChanger.change_scene.bind(RESULTS_SCREEN, self))
-	
-	FightManager.is_fight_over = false
+	FightSignals.go_to_results_screen_signal.connect(SceneChanger.change_scene.bind(RESULTS_SCREEN, self))
+	FightSignals.star_awarded_signal.connect(SFXPlayer.play_sound_effect.bind(SFXPlayer.sfx_library["star_awarded"], self))
+	FightSignals.resume_fighting_signal.connect(SFXPlayer.play_sound_effect.bind(SFXPlayer.sfx_library["fight"], self))
+	FightValues.is_fight_over = false
 	
 	
 	if match_settings == null:
@@ -82,19 +76,25 @@ func _physics_process(delta: float) -> void:
 		
 		# Samples the slow motion curve to achieve the slow motion effect.
 		Engine.time_scale = slow_motion_curve.sample(slow_mo_time_passed)
-		
 		# If time scale is back to normal, then it's no longer slow motion.
 		if Engine.time_scale == 1.0: 
+			
+			SoundEffectsComponent.change_BGM(preload("uid://cwd0ahjeaqarg"))
+			SoundEffectsComponent.background_music.play()
+			SFXPlayer.play_sound_effect(SFXPlayer.sfx_library["knockdown"], self)
 			is_slow_motion = false
 			return
 
 func _exit_tree() -> void:
-	FightManager.enemy_knocked_down_signal.disconnect(slow_down_effect)
-	FightManager.player_knocked_down_signal.disconnect(slow_down_effect)
-	FightManager.go_to_results_screen_signal.disconnect(SceneChanger.change_scene.bind(RESULTS_SCREEN, self))
+	FightSignals.enemy_knocked_down_signal.disconnect(slow_down_effect)
+	FightSignals.player_knocked_down_signal.disconnect(slow_down_effect)
+	FightSignals.go_to_results_screen_signal.disconnect(SceneChanger.change_scene.bind(RESULTS_SCREEN, self))
 
 ## Sets [member is_slow_motion] to [code]true[/code] and resets [member slow_mo_time_passed] back to 0.0 so that the [member slow_motion_curve] can be sampled.
 func slow_down_effect() -> void:
+	SoundEffectsComponent.background_music.stop()
+	SFXPlayer.play_sound_effect(SFXPlayer.sfx_library["hardhit"], self)
+	
 	slow_mo_time_passed = 0.0
 	is_slow_motion = true
 
@@ -104,7 +104,7 @@ func _input(_event: InputEvent) -> void:
 
 func pause_fight() -> void:
 	settings.visible = !settings.visible
-	Global.pause_game_signal.emit()
+	FightSignals.pause_game_signal.emit()
 	get_tree().paused = !get_tree().paused
 	
 func _notification(what: int) -> void:

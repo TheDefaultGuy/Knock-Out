@@ -57,17 +57,17 @@ func _physics_process(_delta: float) -> void:
 ## Which the attack covers, the dodge range, how much damage it does, etc...
 ## The defense compomnent then checks if the attack is successful and returns the result to the [AttackingComponent].
 func send_attack_call(punch_height : int, punch_range : int, attack_damage : float, punch_direction : int):
-	if Global.enemy_node == null or Global.player_node == null:
+	if Arena.enemy_node == null or Arena.player_node == null:
 		printerr("Attacking Component: No enemy node or no player node assigned in global.")
 		return false
 	
 	match owner:
-		Global.enemy_node: # Checks wether the one attacking, the parent of this component, is the player or enemy.
-			punch(Global.player_node, punch_height, punch_range, attack_damage, punch_direction)
+		Arena.enemy_node: # Checks wether the one attacking, the parent of this component, is the player or enemy.
+			punch(Arena.player_node, punch_height, punch_range, attack_damage, punch_direction)
 			return
 			
-		Global.player_node:
-			punch(Global.enemy_node, punch_height, punch_range, attack_damage, punch_direction)
+		Arena.player_node:
+			punch(Arena.enemy_node, punch_height, punch_range, attack_damage, punch_direction)
 			return
 			
 		_:
@@ -99,30 +99,31 @@ func punch(input_node : Node2D, punch_height : int, punch_range : int, attack_da
 	match defense_response: 
 		true: # Hit landed/was successful
 			if owner.anim_state_machine.get_current_node().contains("star") == true: # Checks if it was a star punch animation.
-				FightManager.star_punches_landed += 1  # If it was a star punch and the hit was true, then increase the star punch landed variable
+				FightSignals.star_punches_landed += 1  # If it was a star punch and the hit was true, then increase the star punch landed variable
 				
 				if owner is Player: # Adds points for landing a Star punch
-					PointsManager.points += PointsManager.STAR_PUNCH * FightManager.stars_used # Multiplied by the amount of stars used.
+					PointsManager.points += PointsManager.STAR_PUNCH * FightValues.stars_used # Multiplied by the amount of stars used.
 					
 			if owner is Player: # Checks to see if the attacker is the player.
 				
 				# Resets the number of stars used back to zero
-				FightManager.stars_used = 0
+				FightValues.stars_used = 0
 				
 				# Adds points for landing a regular punch
 				PointsManager.points += PointsManager.REGULAR_PUNCH
 			
-			FightManager.succesful_hit_signal.emit() 
+			FightSignals.succesful_hit_signal.emit() 
+			SFXPlayer.play_sound_effect(SFXPlayer.sfx_library["punch_hit"], self.owner)
 			return defense_response
 		
 		false: # Punch missed or was blocked.
 			if owner is Player: # Checks to see if the attacker is the player.
 				
 				# If the player missed an attack, lower their stamina.
-				FightManager.lower_stamina()
+				FightValues.lower_stamina()
 				
 				# Resets the number of stars used back to zero
-				FightManager.stars_used = 0
+				FightValues.stars_used = 0
 				
 			return defense_response
 			
@@ -154,4 +155,4 @@ func parry_damage_bonus() -> void:
 ## Basically, it's not a linear equation, its slightly exponential.
 ## That way, the first star doesn't have the same weight as the 3rd star, and the more the player holds on to the stars, the more damage they can do.
 func calculate_star_punch_damage(attack_damage: float) -> float:
-	return snappedf(attack_damage * ( (float(FightManager.stars_used) + 1.0) ** 2.0 / 4.0), 5.0)
+	return snappedf(attack_damage * ( (float(FightValues.stars_used) + 1.0) ** 2.0 / 4.0), 5.0)

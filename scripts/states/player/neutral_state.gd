@@ -42,9 +42,9 @@ func enter() -> void:
 	input_component.attack_input_signal.connect(perform_attack)
 	input_component.defense_input_signal.connect(perform_defense)
 	
-	FightManager.no_stamina_signal.connect(transition_to_tired)
-	FightManager.enemy_knocked_down_signal.connect(transition_to_spectating)
-	FightManager.player_knocked_down_signal.connect(transition_to_knocked_down)
+	FightSignals.no_stamina_signal.connect(transition_to_tired)
+	FightSignals.enemy_knocked_down_signal.connect(transition_to_spectating)
+	FightSignals.player_knocked_down_signal.connect(transition_to_knocked_down)
 	
 
 func exit() -> void:
@@ -53,9 +53,9 @@ func exit() -> void:
 	
 	input_component.defense_input_signal.disconnect(perform_defense)
 	input_component.attack_input_signal.disconnect(perform_attack)
-	FightManager.no_stamina_signal.disconnect(transition_to_tired)
-	FightManager.enemy_knocked_down_signal.disconnect(transition_to_spectating)
-	FightManager.player_knocked_down_signal.disconnect(transition_to_knocked_down)
+	FightSignals.no_stamina_signal.disconnect(transition_to_tired)
+	FightSignals.enemy_knocked_down_signal.disconnect(transition_to_spectating)
+	FightSignals.player_knocked_down_signal.disconnect(transition_to_knocked_down)
 
 ## Sets the tired shader when the player gets hit.
 func check_started_animation(animation : String) -> void:
@@ -84,16 +84,16 @@ func perform_defense(move : int, action_name : String) -> void:
 		anim_state_machine.start("dodge")
 		
 		# Emits the signal
-		FightManager.player_dodged_signal.emit(move)
+		FightSignals.player_dodged_signal.emit(move)
 		
-		if move == Global.RangeEnum.NEUTRAL: # Checks if it was a duck instead of a Left or Right Dodge
+		if move == KO.Direction.NEUTRAL: # Checks if it was a duck instead of a Left or Right Dodge
 			
 			# Emits the signal for the duck sound effect.
-			FightManager.play_sfx_signal.emit("duck") 
+			SFXPlayer.play_sound_effect(SFXPlayer.sfx_library["duck"], self.owner)
 			return
 			
 		# Emits the signal for the dodge sound effect.
-		FightManager.play_sfx_signal.emit("dodge")
+		SFXPlayer.play_sound_effect(SFXPlayer.sfx_library["dodge"], self.owner)
 		return
 		
 	# If the player is currently already dodging, attacking or hit, it'll store the attack they wanted to do so that it's buffered.
@@ -112,8 +112,8 @@ func perform_attack(height : int, direction : int, action_name : String) -> void
 		# Checks if the attack is actually a star punch.
 		if action_name.contains("star") == true:
 			
-			if FightManager.star_count > 0: # Checks to see if the player has stars to perform a star punch.
-				FightManager.use_stars() # If the player has stars, use them.
+			if FightValues.star_count > 0: # Checks to see if the player has stars to perform a star punch.
+				FightValues.use_stars() # If the player has stars, use them.
 				
 				# Sets the blend for the star punch animation based on the punch's height.
 				animation_tree.set("parameters/star_punch/blend_position", height)
@@ -122,7 +122,7 @@ func perform_attack(height : int, direction : int, action_name : String) -> void
 				anim_state_machine.travel("star_punch")
 				
 				# Emits the signal for the sound effect.
-				FightManager.play_sfx_signal.emit("star_punch")
+				SFXPlayer.play_sound_effect(SFXPlayer.sfx_library["star_punch"], self.owner)
 				return
 		else:
 			
@@ -146,13 +146,13 @@ func perform_attack(height : int, direction : int, action_name : String) -> void
 			
 		# If the punch direction pressed does not match the direction of the dodge, don't perform a hook.
 		# Make an exception if the dodge position is neutral (That means it's a duck).
-		if direction != defense_component.dodge_position and defense_component.dodge_position != Global.RangeEnum.NEUTRAL:
+		if direction != defense_component.dodge_position and defense_component.dodge_position != KO.Direction.NEUTRAL:
 			#printerr("Neutral State: HOOK FAILED. MUST THROW PUNCH SAME DIRECTION AS DODGE.")
 			input_component.store_unhandled_input(action_name)
 			return
 			
 		match defense_component.dodge_position:
-			Global.RangeEnum.LEFT:
+			KO.Direction.LEFT:
 				
 				# Grabs the nested state machine for the direction's dodge animation state machine.
 				var sub_anim_state_machine: AnimationNodeStateMachinePlayback = animation_tree.get("parameters/dodge/dodge_left/playback")
@@ -172,7 +172,7 @@ func perform_attack(height : int, direction : int, action_name : String) -> void
 				input_component.store_unhandled_input(action_name)
 				return
 				
-			Global.RangeEnum.RIGHT:
+			KO.Direction.RIGHT:
 				# Grabs the nested state machine for the direction's dodge animation state machine.
 				var sub_anim_state_machine: AnimationNodeStateMachinePlayback = animation_tree.get("parameters/dodge/dodge_right/playback")
 				
@@ -192,7 +192,7 @@ func perform_attack(height : int, direction : int, action_name : String) -> void
 				input_component.store_unhandled_input(action_name)
 				return
 				
-			Global.RangeEnum.NEUTRAL:
+			KO.Direction.NEUTRAL:
 				input_component.store_unhandled_input(action_name)
 				# No attack from ducks for now.
 				return
@@ -206,7 +206,7 @@ func handle_punch_fatigue(direction : int) -> void:
 	fatigue_timer.start()
 	
 	# Sets the last punch direction if it hasn't been set.
-	if last_punch_direction == Global.RangeEnum.NEUTRAL:
+	if last_punch_direction == KO.Direction.NEUTRAL:
 		last_punch_direction = direction
 		attacking_component.attack_multiplier = 1.0
 		return

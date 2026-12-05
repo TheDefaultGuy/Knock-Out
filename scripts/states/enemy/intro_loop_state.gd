@@ -64,7 +64,7 @@ func check_animation(animation_name : String) -> void:
 			return
 			
 		attack_animation:
-			if Global.player_node.is_knocked_down != true or Global.enemy_node.is_knocked_down != true:
+			if Arena.player_node.is_knocked_down != true or Arena.enemy_node.is_knocked_down != true:
 				print_rich(str("[color=orange]",self.name,"[/color]:  Traveling to: ", restart_animation))
 				anim_state_machine.travel(restart_animation)
 				return

@@ -76,13 +76,13 @@ func enter() -> void:
 	super() # Runs the base EnemyState enter function and then runs everything below.
 	
 	# Plays the punish animation when the player dodges.
-	FightManager.player_dodged_signal.connect(play_punish_animation)
+	FightSignals.player_dodged_signal.connect(play_punish_animation)
 
 func exit() -> void:
 	
 	super()  # Runs the base EnemyState exit function and then runs everything below.
 	
-	FightManager.player_dodged_signal.disconnect(play_punish_animation)
+	FightSignals.player_dodged_signal.disconnect(play_punish_animation)
 
 ## Responsible for executing the attack that corresponds to where the player dodges to during the enemy's fakeout animation.
 func play_punish_animation(dodge_direction : int) -> void:
@@ -91,21 +91,21 @@ func play_punish_animation(dodge_direction : int) -> void:
 		match dodge_direction:
 			
 			# If Player dodges left during the fakeout animation, then play the attack animation that covers that direction.
-			Global.RangeEnum.LEFT:
+			KO.Direction.LEFT:
 				print_rich(str("[color=orange]",self.name,"[/color]:  Traveling to: ", left_dodge_punish))
 				anim_state_machine.travel(left_dodge_punish)
 				#AnimationManager.force_play_animation(left_dodge_punish, self)
 				return
 				
 			# If Player dodges right during the fakeout animation, then play the attack animation that covers that direction.
-			Global.RangeEnum.RIGHT:
+			KO.Direction.RIGHT:
 				print_rich(str("[color=orange]",self.name,"[/color]:  Traveling to: ", right_dodge_punish))
 				anim_state_machine.travel(right_dodge_punish)
 				#AnimationManager.force_play_animation(right_dodge_punish, self)
 				return
 				
 			# If Player ducks during the fakeout animation, then play the attack animation that covers that height.
-			Global.RangeEnum.NEUTRAL:
+			KO.Direction.NEUTRAL:
 				print_rich(str("[color=orange]",self.name,"[/color]:  Traveling to: ", duck_punish))
 				anim_state_machine.travel(duck_punish)
 				#AnimationManager.force_play_animation(duck_punish, self)

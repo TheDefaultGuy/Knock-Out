@@ -71,9 +71,9 @@ func enter() -> void:
 	
 	AnimationManager.force_play_animation("knockdown", self)
 	
-	FightManager.enemy_ready_status = false
+	FightValues.enemy_ready_status = false
 	
-	FightManager.resume_fighting_signal.connect(transition_to_previous_state)
+	FightSignals.resume_fighting_signal.connect(transition_to_previous_state)
 	animation_tree.animation_finished.connect(check_finished_animation)
 	animation_tree.animation_started.connect(check_started_animation)
 	get_up_timer.timeout.connect(play_get_up_animation)
@@ -83,7 +83,7 @@ func enter() -> void:
 	stored_attempts = 0
 
 func exit() -> void:
-	FightManager.resume_fighting_signal.disconnect(transition_to_previous_state)
+	FightSignals.resume_fighting_signal.disconnect(transition_to_previous_state)
 	get_up_timer.stop()
 	animation_tree.animation_finished.disconnect(check_finished_animation)
 	animation_tree.animation_started.disconnect(check_started_animation)
@@ -125,14 +125,14 @@ func play_failed_get_up_animation() -> void:
 	
 	await get_tree().create_timer(0.4).timeout
 	anim_state_machine.start("get_up_failed", true)
-	FightManager.pause_ko_count_signal.emit()
+	FightSignals.pause_ko_count_signal.emit()
 	get_up_timer.paused = true
 	stored_time_left -= 1.0
 
 func start_get_up_timer() -> void:
 	
 	# Emits the signal so that it starts playing the KO Count animation.
-	FightManager.start_ko_count_signal.emit()
+	FightSignals.start_ko_count_signal.emit()
 	
 	# Grabs a random number between min_getup_time and max_getup_time
 	# Then rounds it to the nearest whole number.
@@ -142,7 +142,7 @@ func start_get_up_timer() -> void:
 	if owner.instant_kd_component.is_fully_knocked_out == true:
 		get_up_wait_time = 9.0
 		
-	if FightManager.enemy_kd_count == FightManager.MAX_KD_COUNT:
+	if FightValues.enemy_kd_count == FightValues.MAX_KD_COUNT:
 		print_rich("[color=orange][b]Enemy KnockedDown State:[/b][/color] Not getting up.")
 		get_up_timer.timeout.disconnect(play_get_up_animation)
 		return
@@ -170,12 +170,11 @@ func check_finished_animation(animation : String) -> void:
 		#return
 		
 	elif animation.contains("return_to_fight") == true:
-		FightManager.enemy_ready_status = true
+		FightValues.enemy_ready_status = true
 		print_rich("[color=orange][b]Enemy KnockedDown State:[/b][/color] Enemy is ready to fight.")
-		FightManager.fighter_ready_signal.emit()
 		return
 	
 	elif animation.contains("get_up") == true and animation.contains("failed") == true:
-		FightManager.pause_ko_count_signal.emit()
+		FightSignals.pause_ko_count_signal.emit()
 		get_up_timer.paused = false
 		return

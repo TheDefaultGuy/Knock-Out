@@ -16,11 +16,11 @@ func _enter_tree() -> void:
 	var time_left = str( "%d'%02d\"%03d" % [minutes, seconds, milliseconds])
 	
 	
-	match Global.winner:
-		Global.WinnerEnum.PLAYER:
+	match KO.winner:
+		KO.WinnerEnum.PLAYER:
 			%Label.text = str("You won!\n Points: ", PointsManager.points, "\n", str(time_left))
 			
-		Global.WinnerEnum.ENEMY:
+		KO.WinnerEnum.ENEMY:
 			%Label.text = str("You Lost :(\n Points: ", PointsManager.points)
 		
 		_:

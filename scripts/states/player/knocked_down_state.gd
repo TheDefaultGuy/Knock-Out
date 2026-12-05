@@ -6,7 +6,7 @@ class_name PlayerKnockedDown extends State
 ## The player can't attack, dodge, block or dodge.
 ## They can only attempt to get up by pressing attack buttons.
 
-## Curve used to determine the [member get_up_decay_rate] by using the [member FightManager.player_kd_count].
+## Curve used to determine the [member get_up_decay_rate] by using the [member FightValues.player_kd_count].
 ## The more the [Player] has been knocked down, the harder it is to recover.
 @export var get_up_difficulty_curve : Curve
 
@@ -50,7 +50,7 @@ func _physics_process(delta: float) -> void:
 	if can_start_getup == false:
 		return
 	
-	if FightManager.is_fight_over == true:
+	if FightValues.is_fight_over == true:
 		get_up_decay_rate += 2.5 # Makes the player fall down a little faster and with some acceleration.
 		return
 		
@@ -80,32 +80,31 @@ func enter() -> void:
 	get_up_progress = 0.0 # Resets getup progress to zero when entering this state
 	
 	# Waits until the enemy emits the signal so that the player can start getting up.
-	await FightManager.fighter_can_start_getup_signal 
+	await FightSignals.fighter_can_start_getup_signal 
 	can_start_getup = true
 	
 	# Starts the KO Timer as soon as the player can attempt to get up.
-	FightManager.start_ko_count_signal.emit()
+	FightSignals.start_ko_count_signal.emit()
 	
 	animation_tree.animation_finished.connect(check_finished_animation)
 	input_component.attack_input_signal.connect(perform_attack)
 	
-	FightManager.resume_fighting_signal.connect(transition_to_neutral)
+	FightSignals.resume_fighting_signal.connect(transition_to_neutral)
 	
 	# Sets the used decay rate by multiplying the base decay rate by the difficulty curve
-	get_up_decay_rate = base_decay_rate * get_up_difficulty_curve.sample(float(FightManager.player_kd_count))
+	get_up_decay_rate = base_decay_rate * get_up_difficulty_curve.sample(float(FightValues.player_kd_count))
 
 func exit() -> void:
 	get_up_progress = 0.0
 	input_component.attack_input_signal.disconnect(perform_attack)
-	FightManager.resume_fighting_signal.disconnect(transition_to_neutral)
+	FightSignals.resume_fighting_signal.disconnect(transition_to_neutral)
 	animation_tree.animation_finished.disconnect(check_finished_animation)
 	can_start_getup = false
 
 func check_finished_animation(animation : String) -> void:
 	if animation.contains("back_to_the_fight_2") == true :
-		FightManager.player_ready_status = true
+		FightValues.player_ready_status = true
 		print_rich("[color=yellow][b]Player KnockedDown State:[/b][/color] Player is ready to fight.")
-		FightManager.fighter_ready_signal.emit()
 		
 	else:
 		animated_sprite_2d.material.set_shader_parameter("Visible", false)

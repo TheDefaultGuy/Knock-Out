@@ -9296,18 +9296,21 @@ texture_filter = 1
 material = ExtResource("2_gthl3")
 sprite_frames = SubResource("SpriteFrames_m0jec")
 animation = &"idle"
-frame = 1
 
 [node name="DefenseComponent" type="Node" parent="." unique_id=2045134485]
 unique_name_in_owner = true
 script = ExtResource("48_ah88u")
 upper_blocking_status = true
 lower_blocking_status = true
+upper_invulnerability = true
+lower_invulnerability = true
 metadata/_custom_type_script = "uid://dq3iqh3osri6o"
 
 [node name="HealthComponent" type="Node" parent="." unique_id=144358405]
 unique_name_in_owner = true
 script = ExtResource("49_jkvon")
+max_hp = 2.0
+hp = 2.0
 metadata/_custom_type_script = "uid://g56svn272vdm"
 
 [node name="AttackingComponent" type="Node" parent="." unique_id=46393510]
@@ -9514,16 +9517,13 @@ moveset_type = 2
 block_behavior = 3
 metadata/_custom_type_script = "uid://be0a0n2xv87g7"
 
-[node name="TauntAndCounter" type="Node" parent="StateMachine/Round 1" unique_id=343560956 node_paths=PackedStringArray("primary_target_state", "secondary_target_state", "tertiary_target_state")]
+[node name="TauntAndCounter" type="Node" parent="StateMachine/Round 1" unique_id=343560956 node_paths=PackedStringArray("primary_target_state", "secondary_target_state")]
 script = ExtResource("63_nnvqh")
 primary_target_state = NodePath("../LoopingCharge")
 secondary_target_state = NodePath("../ItemHeal2")
-tertiary_target_state = NodePath("../FlurryAttack")
 primary_condition = 4
 secondary_condition = 0
-tertiary_condition = 6
 time_to_change_state = 10.0
-target_hp = 50.0
 override_idle_animation = true
 custom_idle_animation = "idle_guard"
 moveset_type = 2

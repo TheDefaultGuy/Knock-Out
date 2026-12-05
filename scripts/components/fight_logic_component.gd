@@ -16,10 +16,10 @@ const CHARACTER_SELECTION_MENU = preload("uid://bvyokq5qbudmq")
 
 func _ready() -> void:
 	
-	FightManager.start_ko_count_signal.connect(start_ko_count)
-	FightManager.fighter_got_up_signal.connect(stop_ko_count)
+	FightSignals.start_ko_count_signal.connect(start_ko_count)
+	FightSignals.fighter_got_up_signal.connect(stop_ko_count)
 	
-	FightManager.pause_ko_count_signal.connect(pause_ko_count)
+	FightSignals.pause_ko_count_signal.connect(pause_ko_count)
 	time_keeper.time_is_up_signal.connect(_on_round_timer_timeout)
 
 
@@ -28,13 +28,13 @@ func _ready() -> void:
 func start_ko_count() -> void:
 	
 	# If the fight's still going, play the regular KO count animation.
-	if FightManager.is_fight_over == false:
+	if FightValues.is_fight_over == false:
 		print_rich("[b]🧠 Fight Logic Component:[/b] Starting KO count...")
 		animation_player.play("ko_count")
 		
 	# If one of the fighters has 3 Knockdowns, meaning the fight is already over,
 	# then play the TKO animation.
-	elif FightManager.is_fight_over == true:
+	elif FightValues.is_fight_over == true:
 		animation_player.play("TKO")
 
 ## Pauses the KO count animation. Used for failed get ups.
@@ -58,24 +58,26 @@ func end_fight() -> void:
 	print_rich("[b]🧠 Fight Logic Component:[/b] Fighter could not get up.")
 	
 	
-	FightManager.is_fight_over = true
+	FightValues.is_fight_over = true
 	await get_tree().create_timer(2.0).timeout
 	
 	stop_ko_count()
 	match true:
-		Global.player_node.is_knocked_down:
-			Global.winner = Global.WinnerEnum.ENEMY
+		Arena.player_node.is_knocked_down:
+			KO.winner = KO.WinnerEnum.ENEMY
 			
-		Global.enemy_node.is_knocked_down:
-			Global.winner = Global.WinnerEnum.PLAYER
-	print_rich("[b]🧠 Fight Logic Component:[/b] Winner: ", Global.WinnerEnum.find_key(Global.winner))
-	
-	FightManager.fight_is_over_signal.emit()
+		Arena.enemy_node.is_knocked_down:
+			KO.winner = KO.WinnerEnum.PLAYER
+	print_rich("[b]🧠 Fight Logic Component:[/b] Winner: ", KO.WinnerEnum.find_key(KO.winner))
+	SFXPlayer.play_sound_effect(SFXPlayer.sfx_library["bell"], self.owner)
+	FightSignals.fight_is_over_signal.emit()
 
 ## Handles what to do when the round timer has reached zero.
 func _on_round_timer_timeout() -> void:
-	FightManager.fight_is_over_signal.emit()
-	FightManager.is_fight_over = true
+	SFXPlayer.play_sound_effect(SFXPlayer.sfx_library["bell"], self.owner)
+	FightSignals.fight_is_over_signal.emit()
+	
+	FightValues.is_fight_over = true
 	get_tree().paused = true
 	print_rich("[b]🧠 Fight Logic Component:[/b] Round is over; Time is up.")
 	SceneChanger.change_scene(RESULTS_SCREEN, self)

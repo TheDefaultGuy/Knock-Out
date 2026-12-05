@@ -78,7 +78,7 @@ func _ready() -> void:
 	stored_action_pressed_status = action_pressed_status.duplicate()
 	
 	process_mode = Node.PROCESS_MODE_PAUSABLE
-	Global.pause_game_signal.connect(handle_pause)
+	FightSignals.pause_game_signal.connect(handle_pause)
 	
 	
 	if status == DemoVCR.RECORD_STATUS_ENUM.PLAYBACK:

@@ -7,7 +7,7 @@ static var points : int = 0 :
 		points = max(0, value)
 		
 		# Sends the signal so that the UI gets updated.
-		FightManager.update_ui_signal.emit()
+		ArenaUI.update_ui()
 
 #region Point Values
 ## Points awarded when the [Player] performs a dodge.

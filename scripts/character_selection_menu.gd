@@ -12,25 +12,25 @@ func _ready() -> void:
 	button.grab_focus()
 	#if OS.is_debug_build() == true:
 		#SceneChanger.change_scene(arena_scene, self)
-		#FightManager.reset_everything()
+		#FightValues.reset_everything()
 		#return
 
 
 func _on_button_pressed() -> void: # Nick
 	SceneChanger.change_to_arena(NICK_BRUISER, self, false)
 	RandomManager.generate_seed()
-	FightManager.reset_everything()
+	#FightValues.reset_everything()
 
 func _on_button_2_pressed() -> void:
 	SceneChanger.change_to_arena(RICK_BRUISER, self, false)
 	RandomManager.generate_seed()
-	FightManager.reset_everything()
+	#FightValues.reset_everything()
 
 
 func _on_button_3_pressed() -> void:
 	SceneChanger.change_to_arena(NICK_BRUISER_DEBUG, self, false)
 	RandomManager.generate_seed()
-	FightManager.reset_everything()
+	#FightValues.reset_everything()
 
 func _on_button_4_pressed() -> void:
 	DemoFileManager._load_demo(self)

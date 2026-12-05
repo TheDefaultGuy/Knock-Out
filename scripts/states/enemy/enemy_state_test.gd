@@ -372,7 +372,7 @@ func enter() -> void:
 	
 	# If the player or the enemy blocks an attack, it runs the handle_block() function.
 	# This is so that the timer doesn't accidently go off right after a block animation is playing.
-	FightManager.successful_block_signal.connect(handle_block)
+	FightSignals.successful_block_signal.connect(handle_block)
 	
 	if attack_timer != null: # Checks if the state even has an attack timer
 		attack_timer.timeout.connect(perform_action) # Connects the attack timer if it does exist.
@@ -401,7 +401,7 @@ func exit() -> void:
 	# Disonnects the stunned signal.
 	defense_component.stunned_signal.disconnect(StateChangeCheckManager.check_state_after_stun)
 	
-	FightManager.successful_block_signal.disconnect(handle_block) 
+	FightSignals.successful_block_signal.disconnect(handle_block) 
 	
 	# Resets the hit animation and state machine in the defense component back to the default hit animation.
 	defense_component.reset_current_animations()

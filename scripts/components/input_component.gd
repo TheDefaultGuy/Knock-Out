@@ -70,7 +70,7 @@ func _ready() -> void:
 	# Creates the parry timer
 	parry_timer = TimerCreator.create_timer_and_add_as_child("ParryTimer", true, parry_window, false, self)
 	
-	FightManager.final_stun_hit_signal.connect(final_stun_hit)
+	FightSignals.final_stun_hit_signal.connect(final_stun_hit)
 	stored_dictionary = action_dictionary.duplicate()
 	
 		# Loops through each action in the action dictionary.
@@ -139,10 +139,10 @@ func _physics_process(_delta: float) -> void:
 	owner.animation_tree.set("parameters/neutral/idle/blend_position", blend_vector)
 	
 	if action_dictionary["left"] == true:
-		owner.animation_tree.set("parameters/dodge/dodge_left/dodge_blend_left/blend_position", Global.RangeEnum.LEFT)
+		owner.animation_tree.set("parameters/dodge/dodge_left/dodge_blend_left/blend_position", KO.Direction.LEFT)
 	
 	elif action_dictionary["right"] == true:
-		owner.animation_tree.set("parameters/dodge/dodge_right/dodge_blend_right/blend_position", Global.RangeEnum.RIGHT)
+		owner.animation_tree.set("parameters/dodge/dodge_right/dodge_blend_right/blend_position", KO.Direction.RIGHT)
 		
 	elif action_dictionary["down"] == true:
 		owner.animation_tree.set("parameters/dodge/duck/duck_blend/blend_position", -1)
@@ -216,25 +216,25 @@ func perform_action(action_name : String):
 	
 	match action_name:
 		"left_low_punch":
-			attack_input_signal.emit(Global.HeightEnum.LOW, Global.RangeEnum.LEFT, "left_low_punch")
+			attack_input_signal.emit(KO.Height.LOW, KO.Direction.LEFT, "left_low_punch")
 		"right_low_punch":
-			attack_input_signal.emit(Global.HeightEnum.LOW, Global.RangeEnum.RIGHT, "right_low_punch")
+			attack_input_signal.emit(KO.Height.LOW, KO.Direction.RIGHT, "right_low_punch")
 		"left_high_punch":
-			attack_input_signal.emit(Global.HeightEnum.HIGH, Global.RangeEnum.LEFT, "left_high_punch")
+			attack_input_signal.emit(KO.Height.HIGH, KO.Direction.LEFT, "left_high_punch")
 		"right_high_punch":
-			attack_input_signal.emit(Global.HeightEnum.HIGH, Global.RangeEnum.RIGHT, "right_high_punch")
+			attack_input_signal.emit(KO.Height.HIGH, KO.Direction.RIGHT, "right_high_punch")
 		"up":
-			defense_input_signal.emit(Global.RangeEnum.NEUTRAL, "up")
+			defense_input_signal.emit(KO.Direction.NEUTRAL, "up")
 		"down": # Ducking to avoid high attacks
-			defense_input_signal.emit(Global.RangeEnum.NEUTRAL, "down")
+			defense_input_signal.emit(KO.Direction.NEUTRAL, "down")
 		"left":
-			defense_input_signal.emit(Global.RangeEnum.LEFT, "left")
+			defense_input_signal.emit(KO.Direction.LEFT, "left")
 		"right":
-			defense_input_signal.emit(Global.RangeEnum.RIGHT, "right")
+			defense_input_signal.emit(KO.Direction.RIGHT, "right")
 		"star_punch_lower":
-			attack_input_signal.emit(Global.HeightEnum.LOW, Global.RangeEnum.NEUTRAL, "star_punch_lower")
+			attack_input_signal.emit(KO.Height.LOW, KO.Direction.NEUTRAL, "star_punch_lower")
 		"star_punch_upper":
-			attack_input_signal.emit(Global.HeightEnum.HIGH, Global.RangeEnum.NEUTRAL, "star_punch_upper")
+			attack_input_signal.emit(KO.Height.HIGH, KO.Direction.NEUTRAL, "star_punch_upper")
 		_:
 			printerr("Input Component: Unnaccounted action.")
 	return
@@ -273,7 +273,7 @@ func final_stun_hit() -> void:
 	allow_inputs = false 
 	
 	# Waits until the enemy finishes the hit animation.
-	await Global.enemy_node.animation_tree.animation_finished
+	await Arena.enemy_node.animation_tree.animation_finished
 	
 	# Re-enables inputs after the enemy finishes the hit animation.
 	allow_inputs = true 
@@ -304,10 +304,10 @@ func final_stun_hit() -> void:
 	#owner.animation_tree.set("parameters/neutral/idle/blend_position", blend_vector)
 	#
 	#if Input.is_action_pressed("left"):
-		#owner.animation_tree.set("parameters/dodge/dodge_left/dodge_blend_left/blend_position", Global.RangeEnum.LEFT)
+		#owner.animation_tree.set("parameters/dodge/dodge_left/dodge_blend_left/blend_position", KO.Direction.LEFT)
 	#
 	#elif Input.is_action_pressed("right"):
-		#owner.animation_tree.set("parameters/dodge/dodge_right/dodge_blend_right/blend_position", Global.RangeEnum.RIGHT)
+		#owner.animation_tree.set("parameters/dodge/dodge_right/dodge_blend_right/blend_position", KO.Direction.RIGHT)
 		#
 	#elif Input.is_action_pressed("down"):
 		#owner.animation_tree.set("parameters/dodge/duck/duck_blend/blend_position", -1)
@@ -370,25 +370,25 @@ func final_stun_hit() -> void:
 #func perform_action(action_name : String):
 	#match action_name:
 		#"left_low_punch":
-			#attack_input_signal.emit(Global.HeightEnum.LOW, Global.RangeEnum.LEFT, "left_low_punch")
+			#attack_input_signal.emit(KO.Height.LOW, KO.Direction.LEFT, "left_low_punch")
 		#"right_low_punch":
-			#attack_input_signal.emit(Global.HeightEnum.LOW, Global.RangeEnum.RIGHT, "right_low_punch")
+			#attack_input_signal.emit(KO.Height.LOW, KO.Direction.RIGHT, "right_low_punch")
 		#"left_high_punch":
-			#attack_input_signal.emit(Global.HeightEnum.HIGH, Global.RangeEnum.LEFT, "left_high_punch")
+			#attack_input_signal.emit(KO.Height.HIGH, KO.Direction.LEFT, "left_high_punch")
 		#"right_high_punch":
-			#attack_input_signal.emit(Global.HeightEnum.HIGH, Global.RangeEnum.RIGHT, "right_high_punch")
+			#attack_input_signal.emit(KO.Height.HIGH, KO.Direction.RIGHT, "right_high_punch")
 		#"up":
-			#defense_input_signal.emit(Global.RangeEnum.NEUTRAL, "up")
+			#defense_input_signal.emit(KO.Direction.NEUTRAL, "up")
 		#"down": # Ducking to avoid high attacks
-			#defense_input_signal.emit(Global.RangeEnum.NEUTRAL, "down")
+			#defense_input_signal.emit(KO.Direction.NEUTRAL, "down")
 		#"left":
-			#defense_input_signal.emit(Global.RangeEnum.LEFT, "left")
+			#defense_input_signal.emit(KO.Direction.LEFT, "left")
 		#"right":
-			#defense_input_signal.emit(Global.RangeEnum.RIGHT, "right")
+			#defense_input_signal.emit(KO.Direction.RIGHT, "right")
 		#"star_punch_lower":
-			#attack_input_signal.emit(Global.HeightEnum.LOW, Global.RangeEnum.NEUTRAL, "star_punch_lower")
+			#attack_input_signal.emit(KO.Height.LOW, KO.Direction.NEUTRAL, "star_punch_lower")
 		#"star_punch_upper":
-			#attack_input_signal.emit(Global.HeightEnum.HIGH, Global.RangeEnum.NEUTRAL, "star_punch_upper")
+			#attack_input_signal.emit(KO.Height.HIGH, KO.Direction.NEUTRAL, "star_punch_upper")
 		#_:
 			#printerr("Input Component: Unnaccounted action.")
 	#return

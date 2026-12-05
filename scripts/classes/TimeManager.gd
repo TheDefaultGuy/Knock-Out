@@ -21,9 +21,9 @@ func _ready() -> void:
 	delta_time_started = false
 	delta_time = 0.0
 	
-	FightManager.enemy_knocked_down_signal.connect(toggle_pause)
-	FightManager.player_knocked_down_signal.connect(toggle_pause)
-	FightManager.resume_fighting_signal.connect(toggle_pause)
+	FightSignals.enemy_knocked_down_signal.connect(toggle_pause)
+	FightSignals.player_knocked_down_signal.connect(toggle_pause)
+	FightSignals.resume_fighting_signal.connect(toggle_pause)
 
 func _physics_process(delta: float) -> void:
 	
@@ -76,4 +76,4 @@ func update_timer_label(round_time : float) -> void:
 	var minutes: int = int(round_time) / 60
 	var seconds: int = int(fmod(round_time, 60))
 	var milliseconds : int = int((round_time - int(round_time)) * 1000)
-	owner.arena_ui.time_left_label.text = str( "%d'%02d\"%03d" % [minutes, seconds, milliseconds])
+	ArenaUI.time_left_label.text = str( "%d'%02d\"%03d" % [minutes, seconds, milliseconds])

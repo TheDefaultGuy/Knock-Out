@@ -29,13 +29,13 @@ enum KDConditionTypeEnum{
 ## Used by [member punch_type_flags].
 enum PunchTypeEnum {
 	
-	## The [Player] has to land a star punch; it can be in any [enum Global.HeightEnum] region
+	## The [Player] has to land a star punch; it can be in any [enum KO.Height] region
 	STAR_PUNCH = 1,
 	
-	## The [Player] can land any punch, including star punches, as long as it's in the LOWER [enum Global.HeightEnum] region
+	## The [Player] can land any punch, including star punches, as long as it's in the LOWER [enum KO.Height] region
 	LOW_PUNCH = 2,
 	
-	## The [Player] can land any punch, including star punches, as long as it's in the UPPER [enum Global.HeightEnum] region
+	## The [Player] can land any punch, including star punches, as long as it's in the UPPER [enum KO.Height] region
 	HIGH_PUNCH = 4,
 }
 
@@ -183,19 +183,19 @@ func check_for_instant_knockdown(damage_amount : float, punch_height : int) -> b
 	
 	match stored_conditions.knockdown_condition:
 		KDConditionTypeEnum.STARS_USED:
-			if FightManager.stars_used >= stored_conditions.number_of_stars:
+			if FightValues.stars_used >= stored_conditions.number_of_stars:
 				return run_required_checks(stored_conditions, punch_height)
 				
 		KDConditionTypeEnum.STAR_PUNCHES_RECEIVED:
-			if FightManager.star_punches_landed >= stored_conditions.star_punches_received:
+			if FightSignals.star_punches_landed >= stored_conditions.star_punches_received:
 				return run_required_checks(stored_conditions, punch_height)
 				
 		KDConditionTypeEnum.KNOCKDOWNS_BEFORE_ROUND_TIME:
-			if FightManager.enemy_kd_count >= stored_conditions.knockdowns_required and TimeKeeper.delta_time <= stored_conditions.expected_round_time :
+			if FightSignals.enemy_kd_count >= stored_conditions.knockdowns_required and TimeKeeper.delta_time <= stored_conditions.expected_round_time :
 				return run_required_checks(stored_conditions, punch_height)
 				
 		KDConditionTypeEnum.NEVER_BEEN_HIT:
-			if Global.player_node.health_component.hp == Global.player_node.health_component.max_hp :
+			if Arena.player_node.health_component.hp == Arena.player_node.health_component.max_hp :
 				return run_required_checks(stored_conditions, punch_height)
 			
 		_: # Fallback
@@ -255,14 +255,14 @@ func check_for_punch_type(stored_conditions : KDConditions, punch_height : int) 
 		return true
 	
 	# Checks if the required punch has the "High Punch" flag and if the punch received was a high punch.
-	if stored_conditions.punch_type_flags & PunchTypeEnum.HIGH_PUNCH and punch_height != Global.HeightEnum.HIGH :
+	if stored_conditions.punch_type_flags & PunchTypeEnum.HIGH_PUNCH and punch_height != KO.Height.HIGH :
 		
 		# If the required punch HAS to be a High punch, but the received punch was not,
 		# then the condition wasn't meant and it returns false.
 		return false
 	
 	# Checks if the required punch has the "Low Punch" flag and if the punch received was a low punch.
-	if stored_conditions.punch_type_flags & PunchTypeEnum.LOW_PUNCH and punch_height != Global.HeightEnum.LOW :
+	if stored_conditions.punch_type_flags & PunchTypeEnum.LOW_PUNCH and punch_height != KO.Height.LOW :
 		
 		# If the required punch HAS to be a Low punch, but the received punch was not,
 		# then the condition wasn't meant and it returns false.

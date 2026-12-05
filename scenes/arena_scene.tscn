@@ -29,9 +29,9 @@
 [ext_resource type="PackedScene" uid="uid://dsg5jx2pjrhbg" path="res://scenes/settings.tscn" id="26_flbdl"]
 
 [sub_resource type="Curve" id="Curve_ildxb"]
-_limits = [0.0, 1.0, 0.0, 0.1]
-_data = [Vector2(0, 1), 0.0, -312.6155, 0, 0, Vector2(0.01, 0.02), -0.53362566, -0.53362566, 0, 0, Vector2(0.014, 0.02), 0.0, 0.0, 0, 0, Vector2(0.07520548, 1), 30.416649, 0.0, 0, 0]
-point_count = 4
+_limits = [0.01, 1.0, 0.0, 0.06]
+_data = [Vector2(0.025233641, 0.01), 0.0, 0.0, 0, 0, Vector2(0.03958878, 1), 109.62023, 0.0, 0, 0]
+point_count = 2
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_m0jec"]
 animations = [{
@@ -58,7 +58,7 @@ length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("UICanvasLayer/Arena UI/MarginContainer/KO:text")
+tracks/0/path = NodePath("UICanvasLayer/ArenaUI/MarginContainer/KO:text")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -74,7 +74,7 @@ length = 2.0
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("UICanvasLayer/Arena UI/MarginContainer/KO:text")
+tracks/0/path = NodePath("UICanvasLayer/ArenaUI/MarginContainer/KO:text")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -119,7 +119,7 @@ length = 12.0
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("UICanvasLayer/Arena UI/MarginContainer/KO:text")
+tracks/0/path = NodePath("UICanvasLayer/ArenaUI/MarginContainer/KO:text")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -294,10 +294,9 @@ metadata/_custom_type_script = "uid://b0rxfyjcmu4si"
 [node name="UICanvasLayer" type="CanvasLayer" parent="." unique_id=1871208143]
 layer = 0
 
-[node name="Arena UI" parent="UICanvasLayer" unique_id=912051865 instance=ExtResource("4_tqdu3")]
+[node name="ArenaUI" parent="UICanvasLayer" unique_id=303261551 instance=ExtResource("4_tqdu3")]
 unique_name_in_owner = true
-z_index = -1
-offset_transform_enabled = true
+z_index = 1
 
 [node name="Control" parent="UICanvasLayer" unique_id=149226997 instance=ExtResource("25_0xaaf")]
 

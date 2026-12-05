@@ -1,6 +1,22 @@
 @abstract class_name SFXPlayer extends RefCounted
 ## Abstract class with static functions incharge of playing sound effects.
 
+static var sfx_library : Dictionary[String, AudioStream] = {
+	"punch_hit": preload("uid://cvaro8jabddtv"),
+	"punch_miss": null,
+	"dodge": preload("uid://dprc3kyxjg5n3"),
+	"star_awarded": preload("uid://6pfk531417bv"),
+	"star_punch": preload("uid://ghulw4avu2eq"),
+	"duck": preload("uid://bvei8do7tp40f"),
+	"block": preload("uid://iy6ipv2pkmm8"),
+	"knockdown": preload("uid://bmdkkm11kix7e"),
+	"parry": preload("uid://d2j7ay5j7gx3p"),
+	"bell": preload("uid://b0b6pqv2u0uw2"),
+	"crowd": preload("uid://b21x6cyk3rtuq"),
+	"fight": preload("uid://de1mdt7i82cr4"),
+	"hardhit" : preload("uid://dl0bea167qcbf"),
+}
+
 ## Static function that plays the given sound effect by creating an Audio Stream Player Node,
 ## playing the sound effect with it, then queue_freeing it once it finishes playing.
 static func play_sound_effect(sound_effect : AudioStream, calling_node : Node):

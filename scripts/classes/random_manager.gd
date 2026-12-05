@@ -26,7 +26,7 @@ static func _get_number() -> int:
 	table_index += 1
 	
 	#print_rich("🎲[b] Returning Random Number: [/b]", RNG_TABLE[table_index], "[b] Index: [/b]", table_index)
-	FightManager.update_ui_signal.emit()
+	ArenaUI.update_ui()
 	
 	return RNG_TABLE[table_index]
 

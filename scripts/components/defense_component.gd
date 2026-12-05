@@ -26,7 +26,7 @@ signal hit_registered_signal
 ## 0 = Neutral; no dodge
 ##-1 = Dodging Left
 ## 1 = Dodging Right
-@export var dodge_position : int = Global.RangeEnum.NEUTRAL
+@export var dodge_position : int = KO.Direction.NEUTRAL
 
 ## Used to multiply damage at specific moments as a way to make weakspots or counter attack options.
 ##
@@ -124,13 +124,13 @@ func check_defense(punch_height : int, punch_range : int, damage_amount : float,
 			# Adds points for succesfully dodging
 			PointsManager.points += PointsManager.DODGE
 			
-		#FightManager.missed_attack_signal.emit()
+		#FightSignals.missed_attack_signal.emit()
 		return false # Returns that the hit was NOT successful. Mainly as an answer to the attacking component.
 		
 	else:
 		match punch_height:
 			# Checks to see if it's an attack that covers both heights.
-			Global.HeightEnum.BOTH: 
+			KO.Height.BOTH: 
 				return choose_hit_region(punch_height, damage_amount, punch_direction, punch_range)
 				
 			_: 
@@ -162,7 +162,8 @@ func check_blocking_status(blocking_status : bool, damage_amount : float, punch_
 			# This is done so that state change functions dont try and check for idle or something and checks on the actual block animation
 			await owner.animation_tree.animation_started 
 			
-			FightManager.successful_block_signal.emit()
+			FightSignals.successful_block_signal.emit()
+			SFXPlayer.play_sound_effect(SFXPlayer.sfx_library["block"], self.owner)
 			return false # Returns that the hit was NOT successful. Mainly as an answer to the attacking component.
 	
 	return false  # Returns that the hit was NOT successful. Mainly as an answer to the attacking component.
@@ -176,15 +177,15 @@ func handle_player_blocking_and_parry(damage_amount : float, punch_height : int,
 		return
 		
 	# Basically, if you're blocking, but the punch isn't straight ahead, you still get hit.
-	if dodge_position == Global.RangeEnum.NEUTRAL:
-		if punch_range != Global.RangeEnum.NEUTRAL:
+	if dodge_position == KO.Direction.NEUTRAL:
+		if punch_range != KO.Direction.NEUTRAL:
 			return choose_hit_region(punch_height, damage_amount, punch_direction, punch_range)
 	
 	# If the parry timer hasn't reached 0, then it's considered a successful parry.
 	if owner.input_component.parry_timer.time_left > 0.0 :
 		
 		# Emits the signal to playe the parry sound effect.
-		FightManager.play_sfx_signal.emit("parry")
+		SFXPlayer.play_sound_effect(SFXPlayer.sfx_library["parry"], self.owner)
 		
 		player_parried_signal.emit()
 		
@@ -198,7 +199,7 @@ func handle_player_blocking_and_parry(damage_amount : float, punch_height : int,
 	else: # If the block wasn't during the parry window, the use the regular block animation.
 		current_block_animation = "block"
 		
-	FightManager.lower_stamina() # Lowers the player stamina after a block.
+	FightValues.lower_stamina() # Lowers the player stamina after a block.
 
 
 ## Chooses which region the attack landed and does calls all of the pertinent functions.
@@ -215,8 +216,6 @@ func choose_hit_region(punch_height : int, damage_amount : float, punch_directio
 		# Turns off the attack flash shader in case it's on.
 		animated_sprite_2d.material.set_shader_parameter("Visible", false)
 		
-		check_for_star_and_stun(punch_height) # Checks the star punch and stun windows
-		
 		#play_impact_effect(punch_height)
 		
 		# If the damage passes a certain amount, then play the final hit animation instead.
@@ -228,9 +227,11 @@ func choose_hit_region(punch_height : int, damage_amount : float, punch_directio
 			owner.hit_by_star_punch_signal.emit() 
 	
 	
-	
 	if owner.health_component.handle_damage_and_knockdown(damage_amount, multiplier_array[punch_height], punch_height, punch_direction) == true:
 		return true # Returns that the hit WAS successful. Mainly as an answer to the attacking component.
+		
+	# Checks the star punch and stun windows AFTER checking for knockdown.
+	check_for_star_and_stun(punch_height) 
 	
 	# Sets the blend of the current hit animation based on the punch height and the direction.
 	AnimationManager.set_animation_2d_blend(current_hit_animation, Vector2i(punch_direction, punch_height), self)
@@ -246,29 +247,12 @@ func choose_hit_region(punch_height : int, damage_amount : float, punch_directio
 ## this is to prevent the player being able to hit the enemy after getting hit due to long animations.
 func shorten_enemy_attack_animation() -> void:
 	if owner is Player:
-		#print("first check: ", owner.anim_state_machine.get_current_node())
-		#if owner.anim_state_machine.get_current_node() != "hit":
-			#await owner.animation_tree.animation_started
-		#print(owner.anim_state_machine.get_current_node())
-		#print(owner.anim_state_machine.get_current_length())
-		#print(owner.anim_state_machine.get_current_play_position())
-		#print(Global.enemy_node.anim_state_machine.get_current_length())
-		#print(Global.enemy_node.anim_state_machine.get_current_play_position())
-		
-		#var player_time_left : float = owner.anim_state_machine.get_current_length() - owner.anim_state_machine.get_current_play_position()
-		#var enemy_time_left : float = Global.enemy_node.anim_state_machine.get_current_length() - Global.enemy_node.anim_state_machine.get_current_play_position()
-		#
-		#print("player time_left: ", player_time_left)
-		#print("enemy time_left: ", enemy_time_left)
-		
-		##if enemy_time_left > (player_time_left * 1.0):
-			##return
-		
+	
 		## Waits until the player's hit animation is finished.
 		await owner.animation_tree.animation_finished
 		
 		## Don't run if the enemy is not in an EnemyState state.
-		if Global.enemy_node.state_machine.current_state is not EnemyState:
+		if Arena.enemy_node.state_machine.current_state is not EnemyState:
 			return
 			
 		# Don't run the function if the enemy's current state is not a simple one.
@@ -277,15 +261,15 @@ func shorten_enemy_attack_animation() -> void:
 		
 		# If the enemy is still invulnerable after the player's hit animation is finished,
 		# then it means the enemy is doing a long attack animation and it shouldn't be shortned yet.
-		if Global.enemy_node.defense_component.upper_invulnerability == true or Global.enemy_node.defense_component.lower_invulnerability == true:
+		if Arena.enemy_node.defense_component.upper_invulnerability == true or Arena.enemy_node.defense_component.lower_invulnerability == true:
 			return
 			
 		# Shortens the attack animation by skipping it.
-		#AnimationManager.skip_current_animation_and_play_new_one("hub_node", Global.enemy_node)
-		Global.enemy_node.anim_state_machine.next()
+		#AnimationManager.skip_current_animation_and_play_new_one("hub_node", Arena.enemy_node)
+		Arena.enemy_node.anim_state_machine.next()
 		
 		# Restarts the attack delay timer, otherwise it'll never attack again.
-		Global.enemy_node.state_machine.current_state.start_attack_delay_timer()
+		Arena.enemy_node.state_machine.current_state.start_attack_delay_timer()
 		return
 
 ## Checks to see if the attack can be rewarded a star and if the [Enemy] enters [StunState]. 
@@ -297,7 +281,7 @@ func check_for_star_and_stun(punch_height : int) -> bool:
 		
 		# Checks to see if the star window of that region is true or false.
 		if star_window_array[punch_height] == true :
-			FightManager.award_star()
+			FightValues.award_star()
 		
 		if stun_window == true : # If the player attacked at a time where the enemy can be stunned, move to the stunned state.
 			stunned_signal.emit()
@@ -309,13 +293,13 @@ func check_for_star_and_stun(punch_height : int) -> bool:
 ## Helper function that makes the vulnurability checking simpler.
 func is_invulnerable(punch_height: int) -> bool:
 	match punch_height:
-		Global.HeightEnum.HIGH:
+		KO.Height.HIGH:
 			return upper_invulnerability
 			
-		Global.HeightEnum.LOW:
+		KO.Height.LOW:
 			return lower_invulnerability
 			
-		Global.HeightEnum.BOTH:
+		KO.Height.BOTH:
 			return lower_invulnerability and upper_invulnerability
 			
 		_: 
@@ -324,9 +308,9 @@ func is_invulnerable(punch_height: int) -> bool:
 ## Helper function that makes the dodge checking simpler.
 func is_punch_dodged(punch_range: int) -> bool:
 	# Checks if the punch is down the middle and if the defender is not in the middle or neutral dodge position.
-	var dodged_neutral = (punch_range == Global.RangeEnum.NEUTRAL and dodge_position != Global.RangeEnum.NEUTRAL)
-	var dodged_right = (punch_range <= Global.RangeEnum.NEUTRAL and dodge_position >= Global.RangeEnum.RIGHT)
-	var dodged_left = (punch_range >= Global.RangeEnum.NEUTRAL and dodge_position <= Global.RangeEnum.LEFT)
+	var dodged_neutral = (punch_range == KO.Direction.NEUTRAL and dodge_position != KO.Direction.NEUTRAL)
+	var dodged_right = (punch_range <= KO.Direction.NEUTRAL and dodge_position >= KO.Direction.RIGHT)
+	var dodged_left = (punch_range >= KO.Direction.NEUTRAL and dodge_position <= KO.Direction.LEFT)
 	
 	# Returns true if any of them are true.
 	return dodged_neutral or dodged_right or dodged_left
@@ -347,23 +331,23 @@ func print_hit_information(punch_height : int, punch_direction : int, punch_rang
 	var hit_text : String = ""
 	
 	match punch_height:
-		Global.HeightEnum.HIGH:
+		KO.Height.HIGH:
 			hit_text += "Upper "
-		Global.HeightEnum.LOW:
+		KO.Height.LOW:
 			hit_text += "Lower "
 		_:
 			hit_text += "Upper and Lower "
 			
 	match punch_direction:
-		Global.RangeEnum.RIGHT:
+		KO.Direction.RIGHT:
 			hit_text += "Right Punch "
-		Global.RangeEnum.LEFT:
+		KO.Direction.LEFT:
 			hit_text += "Left Punch "
 
 	match punch_range:
-		Global.RangeEnum.RIGHT:
+		KO.Direction.RIGHT:
 			hit_text += "Covering the Right"
-		Global.RangeEnum.LEFT:
+		KO.Direction.LEFT:
 			hit_text += "Covering the Left"
 		_:
 			hit_text += "Down the Middle"

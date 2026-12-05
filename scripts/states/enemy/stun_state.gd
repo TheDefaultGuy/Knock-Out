@@ -181,13 +181,13 @@ func _ready() -> void:
 	
 	# Connects the signal that corresponds to each selection reset condition.
 	if reset_conditions & ResetConditionEnum.PLAYER_KNOCKED_DOWN:
-		FightManager.player_knocked_down_signal.connect(reset_stun_length)
+		FightSignals.player_knocked_down_signal.connect(reset_stun_length)
 	
 	if reset_conditions & ResetConditionEnum.ENEMY_KNOCKED_DOWN:
-		FightManager.enemy_knocked_down_signal.connect(reset_stun_length)
+		FightSignals.enemy_knocked_down_signal.connect(reset_stun_length)
 		
 	if reset_conditions & ResetConditionEnum.BLOCK:
-		FightManager.successful_block_signal.connect(reset_stun_length)
+		FightSignals.successful_block_signal.connect(reset_stun_length)
 	
 	if reset_conditions & ResetConditionEnum.STUN_TIMEOUT:
 		stun_timer.timeout.connect(reset_stun_length)
@@ -206,11 +206,11 @@ func enter() -> void: # Blank enter and exit functions that get overridden by ea
 	
 	AnimationManager.set_animation_1d_blend("idle", 1, self)
 	
-	FightManager.enemy_knocked_down_signal.connect(handle_knockdown)
+	FightSignals.enemy_knocked_down_signal.connect(handle_knockdown)
 	
-	FightManager.succesful_hit_signal.connect(increase_punch_count)
+	FightSignals.succesful_hit_signal.connect(increase_punch_count)
 	
-	FightManager.successful_block_signal.connect(set_stun_over)
+	FightSignals.successful_block_signal.connect(set_stun_over)
 	
 	health_component.damage_taken_signal.connect(accumulate_damage)
 	
@@ -220,7 +220,7 @@ func enter() -> void: # Blank enter and exit functions that get overridden by ea
 	
 	animation_tree.animation_finished.connect(check_if_stun_over.unbind(1))
 	
-	dizzy_particles.fade_in()
+	
 	
 	# Resets punch count everytime the enemy enters stun.
 	punch_count = 0
@@ -249,15 +249,17 @@ func enter() -> void: # Blank enter and exit functions that get overridden by ea
 				custom_stun_animation = "stunned"
 			
 			change_stun_animation(custom_stun_animation)
+	
+	dizzy_particles.fade_in()
 
 
 func exit() -> void:
 	
 	AnimationManager.set_animation_1d_blend("idle", 0, self)
 	
-	FightManager.enemy_knocked_down_signal.disconnect(handle_knockdown)
-	FightManager.successful_block_signal.disconnect(set_stun_over)
-	FightManager.succesful_hit_signal.disconnect(increase_punch_count)
+	FightSignals.enemy_knocked_down_signal.disconnect(handle_knockdown)
+	FightSignals.successful_block_signal.disconnect(set_stun_over)
+	FightSignals.succesful_hit_signal.disconnect(increase_punch_count)
 	owner.hit_by_star_punch_signal.disconnect(set_stun_over)
 	health_component.damage_taken_signal.disconnect(accumulate_damage)
 	defense_component.reset_current_animations()
@@ -270,6 +272,9 @@ func exit() -> void:
 
 func handle_knockdown() -> void:
 	dizzy_particles.visible = false
+	
+	dizzy_particles.fade_out()
+	
 	
 	state_machine.interrupted_state.condition_match_change_interrupted_state(EnemyState.StateChangeConditionEnum.AFTER_ENEMY_KNOCKED_DOWN)
 	transition_to_knocked_down()
@@ -312,7 +317,7 @@ func increase_punch_count() -> void:
 			dizzy_particles.fade_out()
 			
 			# Emits the signal that the final stun hit has occured
-			FightManager.final_stun_hit_signal.emit()
+			FightSignals.final_stun_hit_signal.emit()
 			
 			# Sets that the stun is over.
 			stun_over = true

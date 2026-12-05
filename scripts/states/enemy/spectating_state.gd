@@ -21,17 +21,17 @@ class_name EnemySpectating extends State
 func enter() -> void:
 	print_rich("[color=orange][b]Enemy Entered State: [/b][/color]", self.name)
 	
-	FightManager.fighter_got_up_signal.connect(back_to_the_fight)
+	FightSignals.fighter_got_up_signal.connect(back_to_the_fight)
 	
-	FightManager.resume_fighting_signal.connect(transition_to_previous_state)
+	FightSignals.resume_fighting_signal.connect(transition_to_previous_state)
 	
-	FightManager.enemy_ready_status = false
+	FightValues.enemy_ready_status = false
 	
 	animation_tree.animation_finished.connect(check_finished_animation)
 	
 	AnimationManager.set_animation_1d_blend("back_to_the_fight", -1, self)
 	
-	FightManager.fight_is_over_signal.connect(play_outro_animation)
+	FightSignals.fight_is_over_signal.connect(play_outro_animation)
 	
 	await animation_tree.animation_finished
 	
@@ -40,13 +40,13 @@ func enter() -> void:
 	#AnimationManager.force_play_animation("move_to_spectate", self)
 
 func exit() -> void:
-	FightManager.fighter_got_up_signal.disconnect(back_to_the_fight)
+	FightSignals.fighter_got_up_signal.disconnect(back_to_the_fight)
 	
-	FightManager.resume_fighting_signal.disconnect(transition_to_previous_state)
+	FightSignals.resume_fighting_signal.disconnect(transition_to_previous_state)
 	
 	animation_tree.animation_finished.disconnect(check_finished_animation)
 	
-	FightManager.fight_is_over_signal.disconnect(play_outro_animation)
+	FightSignals.fight_is_over_signal.disconnect(play_outro_animation)
 
 func back_to_the_fight() -> void:
 	anim_state_machine.travel("from_spectate")
@@ -58,19 +58,19 @@ func check_finished_animation(animation : String) -> void:
 	
 	match animation:
 		outro_animation:
-			FightManager.go_to_results_screen_signal.emit()
+			FightSignals.go_to_results_screen_signal.emit()
 			print_rich("[color=#orange][b]Enemy Spectating State: [/b][/color]Fight's over for real this time.")
 			return
 		
 		move_to_spectate_animation:
 			print_rich("[color=#orange][b]Enemy Spectating State: [/b][/color]Emitting fighter_can_start_getup_signal...")
-			FightManager.fighter_can_start_getup_signal.emit()
+			FightSignals.fighter_can_start_getup_signal.emit()
 			return
 			
 		"left", "right", "from_spectate":
 			print_rich("[color=#orange][b]Enemy Spectating State: [/b][/color]Enemy is ready to fight.")
-			FightManager.enemy_ready_status = true
-			FightManager.fighter_ready_signal.emit()
+			FightValues.enemy_ready_status = true
+
 			return
 
 func play_outro_animation() -> void:

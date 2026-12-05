@@ -7,6 +7,7 @@ class_name HealthComponent extends Node
 ## Has the responsability of chacking if the [Fighter] is knocked-down or not.
 
 ## Signal emitted when the health value has changed.
+@warning_ignore("unused_signal")
 signal health_changed_signal
 
 ## Signal emitted when the [Fighter] has taken damage.
@@ -23,7 +24,12 @@ signal damage_taken_signal(amount)
 	set(value):
 		# Automatically clamps the HP to be between 0 and max hp
 		hp = clampf(value, 0.0, max_hp)
-		health_changed_signal.emit()
+		
+		if owner is Enemy:
+			ArenaUI.handle_health_change_enemy(hp)
+		elif owner is Player:
+			ArenaUI.handle_health_change_player(hp)
+		#health_changed_signal.emit()
 
 func _ready() -> void:
 	max_hp = hp
@@ -37,7 +43,7 @@ func take_damage(amount : float) -> float:
 func reset_hp() -> void:
 	hp = max_hp
 	print_rich("[color=green][b]Health Component:[/b][/color] ", owner.name, " resetting HP and emitting got up signal...")
-	FightManager.fighter_got_up_signal.emit()
+	FightSignals.fighter_got_up_signal.emit()
 	owner.is_knocked_down = false
 
 ## Heals the fighter by a given amount.
@@ -53,11 +59,14 @@ func deal_damage_and_check_for_knockdown(damage_amount : float, damage_multiplie
 		
 		# Checks to see whether the parent is the enemy or the player and then sends the global signal accordingly.
 		if owner is Player: 
-			FightManager.player_knocked_down_signal.emit()
+			FightSignals.player_knocked_down_signal.emit()
+			FightValues.increase_player_kd_count()
+			
 			print_rich('[color=green][b]Health Component:[/b][/color] Player Knocked Down!')
 			
 		elif owner is Enemy:
-			FightManager.enemy_knocked_down_signal.emit()
+			FightSignals.enemy_knocked_down_signal.emit()
+			FightValues.increase_enemy_kd_count()
 			
 			# Adds points for knockdown
 			PointsManager.points += PointsManager.KNOCKDOWN
@@ -78,7 +87,7 @@ func handle_damage_and_knockdown(damage_amount : float, multiplier : float, punc
 	# checks to see if the defender is the player.
 	# If the player got hit, lower their stamina.
 	if owner is Player: 
-		FightManager.lower_stamina()
+		FightValues.lower_stamina()
 	
 	elif owner is Enemy :
 		
