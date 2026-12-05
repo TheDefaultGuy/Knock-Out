@@ -216,7 +216,7 @@ func choose_hit_region(punch_height : int, damage_amount : float, punch_directio
 		# Turns off the attack flash shader in case it's on.
 		animated_sprite_2d.material.set_shader_parameter("Visible", false)
 		
-		#play_impact_effect(punch_height)
+		play_impact_effect(punch_height, punch_direction)
 		
 		# If the damage passes a certain amount, then play the final hit animation instead.
 		if damage_amount >= 15.0 :
@@ -359,11 +359,14 @@ func print_hit_information(punch_height : int, punch_direction : int, punch_rang
 
 #const IMPACT_EFFECT = preload("uid://mbb7yyvjhw12")
 #const PARRY_EFFECT = preload("uid://c2vbdtoq1noj0")
-#
-#func play_impact_effect(punch_height) -> void:
-	#var impact_effect = IMPACT_EFFECT.instantiate()
-	#impact_effect.position.y = effect_position[punch_height]
-	#owner.add_child(impact_effect)
+const SWEAT_EFFECT = preload("uid://buhol6iaac76y")
+
+func play_impact_effect(punch_height : int, punch_direction : int) -> void:
+	var impact_effect = SWEAT_EFFECT.instantiate()
+	impact_effect.position.y = effect_position[punch_height]
+	
+	impact_effect.direction.x = punch_direction * -0.65
+	owner.add_child(impact_effect)
 	#
 #func play_parry_effect(punch_height) -> void:
 	#var parry_effect = PARRY_EFFECT.instantiate()

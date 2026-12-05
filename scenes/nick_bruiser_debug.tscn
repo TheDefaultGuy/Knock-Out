@@ -9302,14 +9302,11 @@ unique_name_in_owner = true
 script = ExtResource("48_ah88u")
 upper_blocking_status = true
 lower_blocking_status = true
-upper_invulnerability = true
-lower_invulnerability = true
 metadata/_custom_type_script = "uid://dq3iqh3osri6o"
 
 [node name="HealthComponent" type="Node" parent="." unique_id=144358405]
 unique_name_in_owner = true
 script = ExtResource("49_jkvon")
-max_hp = 2.0
 hp = 2.0
 metadata/_custom_type_script = "uid://g56svn272vdm"
 

@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://buhol6iaac76y"]
+
+[ext_resource type="Texture2D" uid="uid://bir3oxvoxu636" path="res://assets/bubble.png" id="1_urdff"]
+[ext_resource type="Script" uid="uid://b6rn88caapdn4" path="res://scripts/particles/impact_effect.gd" id="2_61vd0"]
+
+[sub_resource type="Curve" id="Curve_urdff"]
+_limits = [0.0, 10.0, 0.0, 1.0]
+_data = [Vector2(0, 0), 0.0, 17.635107, 0, 0, Vector2(0.03632887, 0), 0.0, 0.0, 0, 0, Vector2(0.15487573, 2.0982141), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.54298824, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="Gradient" id="Gradient_prsha"]
+interpolation_mode = 2
+offsets = PackedFloat32Array(0, 0.30382293, 1)
+colors = PackedColorArray(0.65882355, 1, 1, 1, 0.64705884, 1, 1, 0.8627451, 1, 1, 1, 0)
+
+[node name="SweatEffect" type="CPUParticles2D" unique_id=1340064102]
+texture_filter = 1
+amount = 7
+texture = ExtResource("1_urdff")
+lifetime = 0.5
+preprocess = 0.02
+explosiveness = 1.0
+particle_flag_align_y = true
+direction = Vector2(0, -1)
+spread = 55.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 125.0
+initial_velocity_max = 170.0
+damping_min = 200.0
+damping_max = 200.0
+damping_curve = SubResource("Curve_urdff")
+scale_amount_min = 0.02
+scale_amount_max = 0.08
+color = Color(1, 1, 1, 0.49803922)
+color_ramp = SubResource("Gradient_prsha")
+script = ExtResource("2_61vd0")
