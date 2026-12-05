@@ -12,13 +12,18 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
 mouse_filter = 1
 script = ExtResource("1_1aubv")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1447477549]
-layout_mode = 0
-offset_right = 1152.0
-offset_bottom = 648.0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 theme_override_constants/margin_left = 32
 theme_override_constants/margin_top = 32
 theme_override_constants/margin_right = 32
@@ -34,6 +39,7 @@ size_flags_stretch_ratio = 3.98
 
 [node name="Label" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=1765992356]
 layout_mode = 2
+size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 33
 text = "Choose your opponent:"
 horizontal_alignment = 1
@@ -41,7 +47,11 @@ vertical_alignment = 1
 
 [node name="Button" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=378937222]
 layout_mode = 2
+size_flags_vertical = 4
 size_flags_stretch_ratio = 0.66
+focus_neighbor_bottom = NodePath("../Button2")
+focus_next = NodePath("../Button2")
+focus_previous = NodePath("../Button4")
 theme_override_font_sizes/font_size = 28
 text = "Nick Bruiser
 (For Experienced Punch-Out Players)"
@@ -50,6 +60,10 @@ icon = ExtResource("2_qma75")
 [node name="Button2" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=1921885383]
 layout_mode = 2
 size_flags_stretch_ratio = 0.66
+focus_neighbor_top = NodePath("../Button")
+focus_neighbor_bottom = NodePath("../Button3")
+focus_next = NodePath("../Button3")
+focus_previous = NodePath("../Button")
 theme_override_font_sizes/font_size = 28
 text = "Rick Bruiser
 (For players new to Punch-Out)"
@@ -57,6 +71,10 @@ icon = ExtResource("3_npab4")
 
 [node name="Button3" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=59943846]
 layout_mode = 2
+focus_neighbor_top = NodePath("../Button2")
+focus_neighbor_bottom = NodePath("../Button4")
+focus_next = NodePath("../Button4")
+focus_previous = NodePath("../Button2")
 theme_override_font_sizes/font_size = 28
 text = "Nick Bruiser (Hard)
 (Nick Bruiser but only the more complicated phases)"
@@ -73,6 +91,9 @@ custom_minimum_size = Vector2(0, 68.33)
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 8
+focus_neighbor_top = NodePath("../Button3")
+focus_next = NodePath("../Button")
+focus_previous = NodePath("../Button3")
 theme_override_font_sizes/font_size = 28
 text = "Play recorded demo"
 

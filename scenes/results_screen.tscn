@@ -11,6 +11,7 @@ grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
+mouse_filter = 1
 script = ExtResource("1_fqf1x")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1536226483]
@@ -29,6 +30,7 @@ layout_mode = 2
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 4.85
+mouse_filter = 2
 
 [node name="Label" type="Label" parent="MarginContainer/VBoxContainer" unique_id=575153796]
 unique_name_in_owner = true
@@ -49,5 +51,6 @@ text = "Return to character select menu"
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 4.85
+mouse_filter = 2
 
 [connection signal="pressed" from="MarginContainer/VBoxContainer/Button2" to="." method="_on_button_2_pressed"]

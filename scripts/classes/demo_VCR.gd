@@ -83,10 +83,9 @@ func _ready() -> void:
 	
 	if status == DemoVCR.RECORD_STATUS_ENUM.PLAYBACK:
 		
-		# Loads the demo file and grabs the data extracted by the demo file.
-		var demo_data : Dictionary = DemoFileManager._load_demo()
+		DemoFileManager._load_demo(self)
 		
-		input_dictionary = demo_data["input_data"]
+		
 		return
 
 

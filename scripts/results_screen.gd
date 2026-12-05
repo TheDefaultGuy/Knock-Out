@@ -2,9 +2,12 @@ extends Control
 
 const CHARACTER_SELECTION_MENU = preload("uid://bvyokq5qbudmq")
 
+@onready var main_menu: Button = %MainMenu
+@onready var demo: Button = %Demo
+
 # Called when the node enters the scene tree for the first time.
 func _enter_tree() -> void:
-	
+	main_menu.grab_focus()
 	# Does the math to convert the seconds to M:SS:MSS format.
 	@warning_ignore("integer_division")
 	var minutes: int = int(TimeKeeper.delta_time) / 60
@@ -23,6 +26,9 @@ func _enter_tree() -> void:
 		_:
 			%Label.text = str("Ran out of time\n Points: ", PointsManager.points)
 
-func _on_button_2_pressed() -> void:
-	print("Pressed button")
+func _on_main_menu_pressed() -> void:
 	SceneChanger.change_scene(load("uid://bvyokq5qbudmq"), self)
+
+
+func _on_demo_pressed() -> void:
+	pass # Replace with function body.

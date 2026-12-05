@@ -294,16 +294,19 @@ metadata/_custom_type_script = "uid://b0rxfyjcmu4si"
 [node name="UICanvasLayer" type="CanvasLayer" parent="." unique_id=1871208143]
 layer = 0
 
-[node name="Settings" parent="UICanvasLayer" unique_id=1582738359 instance=ExtResource("26_flbdl")]
-unique_name_in_owner = true
-visible = false
-
 [node name="Arena UI" parent="UICanvasLayer" unique_id=912051865 instance=ExtResource("4_tqdu3")]
 unique_name_in_owner = true
 z_index = -1
 offset_transform_enabled = true
 
 [node name="Control" parent="UICanvasLayer" unique_id=149226997 instance=ExtResource("25_0xaaf")]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1032048414]
+layer = 2
+
+[node name="Settings" parent="CanvasLayer" unique_id=1582738359 instance=ExtResource("26_flbdl")]
+unique_name_in_owner = true
+visible = false
 
 [node name="DemoVCR" type="Node" parent="." unique_id=49137836]
 unique_name_in_owner = true
