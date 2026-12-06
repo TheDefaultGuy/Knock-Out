@@ -8,8 +8,11 @@ class_name SoundEffectsComponent extends Node
 ## For example, it should be used for sound effects like: succesful hits, dodges, blocks, gaining a star, being stunned, etc...
 
 
-const MATCH_BGM = preload("uid://bxvahixjtads2")
+
 const KO_BGM = preload("uid://cwd0ahjeaqarg")
+const PLAYERKD = preload("uid://bfyleaq7vbuwm")
+const ENEMYKD = preload("uid://b8lrgkks2gpqr")
+const MATCH_BGM = preload("uid://brui86684be3y")
 
 static var background_music : AudioStreamPlayer = null
 

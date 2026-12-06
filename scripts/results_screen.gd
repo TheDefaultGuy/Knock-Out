@@ -7,7 +7,7 @@ const CHARACTER_SELECTION_MENU = preload("uid://bvyokq5qbudmq")
 
 # Called when the node enters the scene tree for the first time.
 func _enter_tree() -> void:
-	main_menu.grab_focus()
+	
 	# Does the math to convert the seconds to M:SS:MSS format.
 	@warning_ignore("integer_division")
 	var minutes: int = int(TimeKeeper.delta_time) / 60
@@ -31,4 +31,7 @@ func _on_main_menu_pressed() -> void:
 
 
 func _on_demo_pressed() -> void:
-	pass # Replace with function body.
+	DemoFileManager._load_demo(self)
+	
+func _ready() -> void:
+	main_menu.grab_focus()

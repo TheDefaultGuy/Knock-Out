@@ -1,5 +1,8 @@
 [gd_resource type="AnimationNodeStateMachine" format=3 uid="uid://qxtkqdire1qx"]
 
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_y0ni0"]
+animation = &"attack/fast_uppercut_right"
+
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_j2lv7"]
 animation = &"attack/flurry_intro"
 
@@ -23,6 +26,9 @@ animation = &"attack/fast_uppercut_right"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_7e36h"]
 animation = &"attack/fast_uppercut_right"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_5ihg6"]
+animation = &"attack/flurry_intro"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_p30eh"]
 animation = &"attack/fast_uppercut_left"
@@ -51,6 +57,9 @@ animation = &"attack/fast_uppercut_left"
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_3lfaa"]
 animation = &"attack/fast_uppercut_left"
 
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_saha1"]
+animation = &"attack/fast_uppercut_right"
+
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_7geqk"]
 animation = &"attack/fast_uppercut_left"
 
@@ -78,6 +87,9 @@ animation = &"attack/fast_uppercut_right"
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_k0xx6"]
 animation = &"attack/fast_uppercut_right"
 
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_oi1iv"]
+animation = &"attack/fast_uppercut_left"
+
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_tld0c"]
 animation = &"attack/fast_uppercut_left"
 
@@ -88,6 +100,9 @@ animation = &"attack/fast_uppercut_right"
 animation = &"attack/fast_uppercut_right"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_vrtra"]
+animation = &"attack/fast_uppercut_right"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_oekmf"]
 animation = &"attack/fast_uppercut_right"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_s7e6n"]
@@ -710,7 +725,29 @@ advance_mode = 2
 switch_mode = 2
 advance_mode = 2
 
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_715s6"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_xsy32"]
+switch_mode = 2
+advance_mode = 0
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_rq53j"]
+switch_mode = 2
+advance_mode = 0
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_6e86q"]
+switch_mode = 2
+advance_mode = 0
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_1nex6"]
+switch_mode = 2
+advance_mode = 0
+
 [resource]
+states/1_10_fast_uppercut_right/node = SubResource("AnimationNodeAnimation_y0ni0")
+states/1_10_fast_uppercut_right/position = Vector2(750, -660)
 states/1_10_flurry_intro/node = SubResource("AnimationNodeAnimation_j2lv7")
 states/1_10_flurry_intro/position = Vector2(750, -740)
 states/1_11_fast_uppercut_right/node = SubResource("AnimationNodeAnimation_xwdrh")
@@ -727,6 +764,8 @@ states/1_14_fast_uppercut_right/node = SubResource("AnimationNodeAnimation_txm2y
 states/1_14_fast_uppercut_right/position = Vector2(1450, -660)
 states/1_15_fast_uppercut_right/node = SubResource("AnimationNodeAnimation_7e36h")
 states/1_15_fast_uppercut_right/position = Vector2(1625, -660)
+states/1_9_flurry_intro/node = SubResource("AnimationNodeAnimation_5ihg6")
+states/1_9_flurry_intro/position = Vector2(575, -740)
 states/2_10_fast_uppercut_left/node = SubResource("AnimationNodeAnimation_p30eh")
 states/2_10_fast_uppercut_left/position = Vector2(750, -660)
 states/2_10_fast_uppercut_right/node = SubResource("AnimationNodeAnimation_1xdvo")
@@ -745,6 +784,8 @@ states/2_14_fast_uppercut_left/node = SubResource("AnimationNodeAnimation_w06rx"
 states/2_14_fast_uppercut_left/position = Vector2(1450, -580)
 states/2_15_fast_uppercut_left/node = SubResource("AnimationNodeAnimation_3lfaa")
 states/2_15_fast_uppercut_left/position = Vector2(1625, -580)
+states/2_9_fast_uppercut_right/node = SubResource("AnimationNodeAnimation_saha1")
+states/2_9_fast_uppercut_right/position = Vector2(575, -660)
 states/3_10_fast_uppercut_left/node = SubResource("AnimationNodeAnimation_7geqk")
 states/3_10_fast_uppercut_left/position = Vector2(750, -580)
 states/3_10_fast_uppercut_right/node = SubResource("AnimationNodeAnimation_wpng7")
@@ -763,6 +804,8 @@ states/3_14_fast_uppercut_right/node = SubResource("AnimationNodeAnimation_17ux5
 states/3_14_fast_uppercut_right/position = Vector2(1450, -500)
 states/3_15_fast_uppercut_right/node = SubResource("AnimationNodeAnimation_k0xx6")
 states/3_15_fast_uppercut_right/position = Vector2(1625, -500)
+states/3_9_fast_uppercut_left/node = SubResource("AnimationNodeAnimation_oi1iv")
+states/3_9_fast_uppercut_left/position = Vector2(575, -580)
 states/4_10_fast_uppercut_left/node = SubResource("AnimationNodeAnimation_tld0c")
 states/4_10_fast_uppercut_left/position = Vector2(750, -500)
 states/4_10_fast_uppercut_right/node = SubResource("AnimationNodeAnimation_7pbqv")
@@ -771,6 +814,8 @@ states/4_11_fast_uppercut_right/node = SubResource("AnimationNodeAnimation_e307x
 states/4_11_fast_uppercut_right/position = Vector2(925, -500)
 states/4_12_fast_uppercut_right/node = SubResource("AnimationNodeAnimation_vrtra")
 states/4_12_fast_uppercut_right/position = Vector2(1100, -500)
+states/4_9_fast_uppercut_right/node = SubResource("AnimationNodeAnimation_oekmf")
+states/4_9_fast_uppercut_right/position = Vector2(575, -500)
 states/End/position = Vector2(678.8, -249.04001)
 states/RESET/node = SubResource("AnimationNodeAnimation_s7e6n")
 states/RESET/position = Vector2(320.07172, -161.02399)
@@ -863,5 +908,5 @@ states/taunt/node = SubResource("AnimationNodeAnimation_gaaju")
 states/taunt/position = Vector2(575, -500)
 states/uppercut/node = SubResource("AnimationNodeAnimation_synql")
 states/uppercut/position = Vector2(-475, -680)
-transitions = ["move_to_spectate", "spectating", SubResource("AnimationNodeStateMachineTransition_30ln2"), "RESET", "idle", SubResource("AnimationNodeStateMachineTransition_f4x83"), "intro", "RESET", SubResource("AnimationNodeStateMachineTransition_tc7v8"), "Start", "RESET", SubResource("AnimationNodeStateMachineTransition_sul60"), "stun_hit", "RESET", SubResource("AnimationNodeStateMachineTransition_nhemk"), "hit", "RESET", SubResource("AnimationNodeStateMachineTransition_ktr1x"), "final_hit", "RESET", SubResource("AnimationNodeStateMachineTransition_p46k8"), "block", "RESET", SubResource("AnimationNodeStateMachineTransition_1vi08"), "get_up", "back_to_the_fight", SubResource("AnimationNodeStateMachineTransition_txm2y"), "back_to_the_fight", "RESET", SubResource("AnimationNodeStateMachineTransition_7e36h"), "hub_node", "idle", SubResource("AnimationNodeStateMachineTransition_ds1d8"), "dodge", "RESET", SubResource("AnimationNodeStateMachineTransition_tld0c"), "from_spectate", "RESET", SubResource("AnimationNodeStateMachineTransition_3vuo5"), "great_tiger_uppercut", "hub_node", SubResource("AnimationNodeStateMachineTransition_j2lv7"), "great_tiger_uppercut_2", "hub_node", SubResource("AnimationNodeStateMachineTransition_xwdrh"), "double_jab_combo", "hub_node", SubResource("AnimationNodeStateMachineTransition_ceijx"), "jab_high_combo", "hub_node", SubResource("AnimationNodeStateMachineTransition_p30eh"), "great_tiger_fakeout", "hub_node", SubResource("AnimationNodeStateMachineTransition_1xdvo"), "hook_right", "hub_node", SubResource("AnimationNodeStateMachineTransition_lwqmd"), "hook_left", "hub_node", SubResource("AnimationNodeStateMachineTransition_pqjge"), "fakeout_uppercut", "hub_node", SubResource("AnimationNodeStateMachineTransition_7geqk"), "uppercut", "hub_node", SubResource("AnimationNodeStateMachineTransition_wpng7"), "elbow", "hub_node", SubResource("AnimationNodeStateMachineTransition_1txqu"), "heal_intro", "hub_node", SubResource("AnimationNodeStateMachineTransition_p7520"), "heal_failed", "hub_node", SubResource("AnimationNodeStateMachineTransition_7pbqv"), "heal_successful", "hub_node", SubResource("AnimationNodeStateMachineTransition_66ifb"), "fakeout", "hub_node", SubResource("AnimationNodeStateMachineTransition_qe6oq"), "attack", "hub_node", SubResource("AnimationNodeStateMachineTransition_oi1iv"), "restart_2", "hub_node", SubResource("AnimationNodeStateMachineTransition_oekmf"), "idle_loop", "hub_node", SubResource("AnimationNodeStateMachineTransition_x27ot"), "restart", "hub_node", SubResource("AnimationNodeStateMachineTransition_apbns"), "taunt", "hub_node", SubResource("AnimationNodeStateMachineTransition_4maqs"), "counter_uppercut", "hub_node", SubResource("AnimationNodeStateMachineTransition_h4mww"), "4_11_fast_uppercut_right", "hub_node", SubResource("AnimationNodeStateMachineTransition_4caxv"), "3_11_fast_uppercut_left", "hub_node", SubResource("AnimationNodeStateMachineTransition_lcvw7"), "2_11_fast_uppercut_right", "hub_node", SubResource("AnimationNodeStateMachineTransition_tiqfk"), "1_11_flurry_intro", "hub_node", SubResource("AnimationNodeStateMachineTransition_nguxf"), "4_12_fast_uppercut_right", "hub_node", SubResource("AnimationNodeStateMachineTransition_alnml"), "3_12_fast_uppercut_left", "hub_node", SubResource("AnimationNodeStateMachineTransition_nqm6p"), "2_12_fast_uppercut_right", "hub_node", SubResource("AnimationNodeStateMachineTransition_lelnq"), "1_12_flurry_intro", "hub_node", SubResource("AnimationNodeStateMachineTransition_rn5y1"), "3_13_fast_uppercut_right", "hub_node", SubResource("AnimationNodeStateMachineTransition_h2gwx"), "2_13_fast_uppercut_left", "hub_node", SubResource("AnimationNodeStateMachineTransition_v5qxv"), "1_13_fast_uppercut_right", "hub_node", SubResource("AnimationNodeStateMachineTransition_bx1cd"), "3_14_fast_uppercut_right", "hub_node", SubResource("AnimationNodeStateMachineTransition_impo7"), "2_14_fast_uppercut_left", "hub_node", SubResource("AnimationNodeStateMachineTransition_ssrbw"), "1_14_fast_uppercut_right", "hub_node", SubResource("AnimationNodeStateMachineTransition_31yby"), "3_15_fast_uppercut_right", "hub_node", SubResource("AnimationNodeStateMachineTransition_hjeus"), "2_15_fast_uppercut_left", "hub_node", SubResource("AnimationNodeStateMachineTransition_abs6u"), "1_15_fast_uppercut_right", "hub_node", SubResource("AnimationNodeStateMachineTransition_k6us4"), "jab_high_2", "hub_node", SubResource("AnimationNodeStateMachineTransition_eya4v"), "jab_high", "hub_node", SubResource("AnimationNodeStateMachineTransition_m4wx2"), "4_10_fast_uppercut_left", "hub_node", SubResource("AnimationNodeStateMachineTransition_fyf83"), "3_10_fast_uppercut_right", "hub_node", SubResource("AnimationNodeStateMachineTransition_1gy2d"), "2_10_fast_uppercut_left", "hub_node", SubResource("AnimationNodeStateMachineTransition_5u2qc"), "1_10_flurry_intro", "hub_node", SubResource("AnimationNodeStateMachineTransition_2aljf"), "jab_low", "hub_node", SubResource("AnimationNodeStateMachineTransition_nq21m"), "4_10_fast_uppercut_right", "hub_node", SubResource("AnimationNodeStateMachineTransition_8y0es"), "3_10_fast_uppercut_left", "hub_node", SubResource("AnimationNodeStateMachineTransition_shk86"), "2_10_fast_uppercut_right", "hub_node", SubResource("AnimationNodeStateMachineTransition_3n8xu"), "3_11_fast_uppercut_right", "hub_node", SubResource("AnimationNodeStateMachineTransition_eatks"), "2_11_fast_uppercut_left", "hub_node", SubResource("AnimationNodeStateMachineTransition_awpdv"), "1_11_fast_uppercut_right", "hub_node", SubResource("AnimationNodeStateMachineTransition_670yn"), "3_12_fast_uppercut_right", "hub_node", SubResource("AnimationNodeStateMachineTransition_1d5fk"), "2_12_fast_uppercut_left", "hub_node", SubResource("AnimationNodeStateMachineTransition_qvhta"), "1_12_fast_uppercut_right", "hub_node", SubResource("AnimationNodeStateMachineTransition_blbu5"), "counter_jab", "hub_node", SubResource("AnimationNodeStateMachineTransition_saha1"), "punish_duck", "hub_node", SubResource("AnimationNodeStateMachineTransition_5ihg6"), "punish_right", "hub_node", SubResource("AnimationNodeStateMachineTransition_y0ni0"), "punish_left", "hub_node", SubResource("AnimationNodeStateMachineTransition_o6n4s")]
+transitions = ["move_to_spectate", "spectating", SubResource("AnimationNodeStateMachineTransition_30ln2"), "RESET", "idle", SubResource("AnimationNodeStateMachineTransition_f4x83"), "intro", "RESET", SubResource("AnimationNodeStateMachineTransition_tc7v8"), "Start", "RESET", SubResource("AnimationNodeStateMachineTransition_sul60"), "stun_hit", "RESET", SubResource("AnimationNodeStateMachineTransition_nhemk"), "hit", "RESET", SubResource("AnimationNodeStateMachineTransition_ktr1x"), "final_hit", "RESET", SubResource("AnimationNodeStateMachineTransition_p46k8"), "block", "RESET", SubResource("AnimationNodeStateMachineTransition_1vi08"), "get_up", "back_to_the_fight", SubResource("AnimationNodeStateMachineTransition_txm2y"), "back_to_the_fight", "RESET", SubResource("AnimationNodeStateMachineTransition_7e36h"), "hub_node", "idle", SubResource("AnimationNodeStateMachineTransition_ds1d8"), "dodge", "RESET", SubResource("AnimationNodeStateMachineTransition_tld0c"), "from_spectate", "RESET", SubResource("AnimationNodeStateMachineTransition_3vuo5"), "great_tiger_uppercut", "hub_node", SubResource("AnimationNodeStateMachineTransition_j2lv7"), "great_tiger_uppercut_2", "hub_node", SubResource("AnimationNodeStateMachineTransition_xwdrh"), "double_jab_combo", "hub_node", SubResource("AnimationNodeStateMachineTransition_ceijx"), "jab_high_combo", "hub_node", SubResource("AnimationNodeStateMachineTransition_p30eh"), "great_tiger_fakeout", "hub_node", SubResource("AnimationNodeStateMachineTransition_1xdvo"), "hook_right", "hub_node", SubResource("AnimationNodeStateMachineTransition_lwqmd"), "hook_left", "hub_node", SubResource("AnimationNodeStateMachineTransition_pqjge"), "fakeout_uppercut", "hub_node", SubResource("AnimationNodeStateMachineTransition_7geqk"), "uppercut", "hub_node", SubResource("AnimationNodeStateMachineTransition_wpng7"), "elbow", "hub_node", SubResource("AnimationNodeStateMachineTransition_1txqu"), "heal_intro", "hub_node", SubResource("AnimationNodeStateMachineTransition_p7520"), "heal_failed", "hub_node", SubResource("AnimationNodeStateMachineTransition_7pbqv"), "heal_successful", "hub_node", SubResource("AnimationNodeStateMachineTransition_66ifb"), "fakeout", "hub_node", SubResource("AnimationNodeStateMachineTransition_qe6oq"), "attack", "hub_node", SubResource("AnimationNodeStateMachineTransition_oi1iv"), "restart_2", "hub_node", SubResource("AnimationNodeStateMachineTransition_oekmf"), "idle_loop", "hub_node", SubResource("AnimationNodeStateMachineTransition_x27ot"), "restart", "hub_node", SubResource("AnimationNodeStateMachineTransition_apbns"), "taunt", "hub_node", SubResource("AnimationNodeStateMachineTransition_4maqs"), "counter_uppercut", "hub_node", SubResource("AnimationNodeStateMachineTransition_h4mww"), "4_11_fast_uppercut_right", "hub_node", SubResource("AnimationNodeStateMachineTransition_4caxv"), "3_11_fast_uppercut_left", "hub_node", SubResource("AnimationNodeStateMachineTransition_lcvw7"), "2_11_fast_uppercut_right", "hub_node", SubResource("AnimationNodeStateMachineTransition_tiqfk"), "1_11_flurry_intro", "hub_node", SubResource("AnimationNodeStateMachineTransition_nguxf"), "4_12_fast_uppercut_right", "hub_node", SubResource("AnimationNodeStateMachineTransition_alnml"), "3_12_fast_uppercut_left", "hub_node", SubResource("AnimationNodeStateMachineTransition_nqm6p"), "2_12_fast_uppercut_right", "hub_node", SubResource("AnimationNodeStateMachineTransition_lelnq"), "1_12_flurry_intro", "hub_node", SubResource("AnimationNodeStateMachineTransition_rn5y1"), "3_13_fast_uppercut_right", "hub_node", SubResource("AnimationNodeStateMachineTransition_h2gwx"), "2_13_fast_uppercut_left", "hub_node", SubResource("AnimationNodeStateMachineTransition_v5qxv"), "1_13_fast_uppercut_right", "hub_node", SubResource("AnimationNodeStateMachineTransition_bx1cd"), "3_14_fast_uppercut_right", "hub_node", SubResource("AnimationNodeStateMachineTransition_impo7"), "2_14_fast_uppercut_left", "hub_node", SubResource("AnimationNodeStateMachineTransition_ssrbw"), "1_14_fast_uppercut_right", "hub_node", SubResource("AnimationNodeStateMachineTransition_31yby"), "3_15_fast_uppercut_right", "hub_node", SubResource("AnimationNodeStateMachineTransition_hjeus"), "2_15_fast_uppercut_left", "hub_node", SubResource("AnimationNodeStateMachineTransition_abs6u"), "1_15_fast_uppercut_right", "hub_node", SubResource("AnimationNodeStateMachineTransition_k6us4"), "jab_high_2", "hub_node", SubResource("AnimationNodeStateMachineTransition_eya4v"), "jab_high", "hub_node", SubResource("AnimationNodeStateMachineTransition_m4wx2"), "4_10_fast_uppercut_left", "hub_node", SubResource("AnimationNodeStateMachineTransition_fyf83"), "3_10_fast_uppercut_right", "hub_node", SubResource("AnimationNodeStateMachineTransition_1gy2d"), "2_10_fast_uppercut_left", "hub_node", SubResource("AnimationNodeStateMachineTransition_5u2qc"), "1_10_flurry_intro", "hub_node", SubResource("AnimationNodeStateMachineTransition_2aljf"), "jab_low", "hub_node", SubResource("AnimationNodeStateMachineTransition_nq21m"), "4_10_fast_uppercut_right", "hub_node", SubResource("AnimationNodeStateMachineTransition_8y0es"), "3_10_fast_uppercut_left", "hub_node", SubResource("AnimationNodeStateMachineTransition_shk86"), "2_10_fast_uppercut_right", "hub_node", SubResource("AnimationNodeStateMachineTransition_3n8xu"), "3_11_fast_uppercut_right", "hub_node", SubResource("AnimationNodeStateMachineTransition_eatks"), "2_11_fast_uppercut_left", "hub_node", SubResource("AnimationNodeStateMachineTransition_awpdv"), "1_11_fast_uppercut_right", "hub_node", SubResource("AnimationNodeStateMachineTransition_670yn"), "3_12_fast_uppercut_right", "hub_node", SubResource("AnimationNodeStateMachineTransition_1d5fk"), "2_12_fast_uppercut_left", "hub_node", SubResource("AnimationNodeStateMachineTransition_qvhta"), "1_12_fast_uppercut_right", "hub_node", SubResource("AnimationNodeStateMachineTransition_blbu5"), "counter_jab", "hub_node", SubResource("AnimationNodeStateMachineTransition_saha1"), "punish_duck", "hub_node", SubResource("AnimationNodeStateMachineTransition_5ihg6"), "punish_right", "hub_node", SubResource("AnimationNodeStateMachineTransition_y0ni0"), "punish_left", "hub_node", SubResource("AnimationNodeStateMachineTransition_o6n4s"), "4_9_fast_uppercut_right", "hub_node", SubResource("AnimationNodeStateMachineTransition_715s6"), "3_9_fast_uppercut_left", "hub_node", SubResource("AnimationNodeStateMachineTransition_xsy32"), "2_9_fast_uppercut_right", "hub_node", SubResource("AnimationNodeStateMachineTransition_rq53j"), "1_9_flurry_intro", "hub_node", SubResource("AnimationNodeStateMachineTransition_6e86q"), "1_10_fast_uppercut_right", "hub_node", SubResource("AnimationNodeStateMachineTransition_1nex6")]
 graph_offset = Vector2(-324.20947, -429.29797)

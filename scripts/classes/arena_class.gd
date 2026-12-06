@@ -78,8 +78,10 @@ func _physics_process(delta: float) -> void:
 		Engine.time_scale = slow_motion_curve.sample(slow_mo_time_passed)
 		# If time scale is back to normal, then it's no longer slow motion.
 		if Engine.time_scale == 1.0: 
-			
-			SoundEffectsComponent.change_BGM(preload("uid://cwd0ahjeaqarg"))
+			if Arena.player_node.is_knocked_down == true and Arena.enemy_node.is_knocked_down == false:
+				SoundEffectsComponent.change_BGM(preload("uid://bfyleaq7vbuwm"))
+			elif Arena.enemy_node.is_knocked_down == true and Arena.player_node.is_knocked_down == false:
+				SoundEffectsComponent.change_BGM(preload("uid://b8lrgkks2gpqr"))
 			SoundEffectsComponent.background_music.play()
 			SFXPlayer.play_sound_effect(SFXPlayer.sfx_library["knockdown"], self)
 			is_slow_motion = false
