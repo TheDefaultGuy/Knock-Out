@@ -1,6 +1,5 @@
 [gd_scene format=3 uid="uid://bj8nea7mg1hsi"]
 
-[ext_resource type="Script" uid="uid://cl2bfibqm14vu" path="res://scripts/ui/ko_counters.gd" id="1_o6qmt"]
 [ext_resource type="Script" uid="uid://c7he3uglxhsv2" path="res://scripts/ui/arena_ui.gd" id="1_q80ng"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_q80ng"]
@@ -192,7 +191,6 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 2
 size_flags_vertical = 0
-script = ExtResource("1_o6qmt")
 
 [node name="CheckBox" type="CheckBox" parent="MarginContainer/HBoxContainer/VBoxContainer/Ko Counters/Player" unique_id=624119842]
 custom_minimum_size = Vector2(60, 60)
@@ -239,7 +237,6 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 0
-script = ExtResource("1_o6qmt")
 
 [node name="CheckBox" type="CheckBox" parent="MarginContainer/HBoxContainer/VBoxContainer/Ko Counters/Enemy" unique_id=2119304470]
 custom_minimum_size = Vector2(60, 60)

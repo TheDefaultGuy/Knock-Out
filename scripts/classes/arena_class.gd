@@ -87,10 +87,8 @@ func _physics_process(delta: float) -> void:
 			is_slow_motion = false
 			return
 
-func _exit_tree() -> void:
-	FightSignals.enemy_knocked_down_signal.disconnect(slow_down_effect)
-	FightSignals.player_knocked_down_signal.disconnect(slow_down_effect)
-	FightSignals.go_to_results_screen_signal.disconnect(SceneChanger.change_scene.bind(RESULTS_SCREEN, self))
+#func _exit_tree() -> void:
+	#FightSignals.go_to_results_screen_signal.disconnect(SceneChanger.change_scene.bind(RESULTS_SCREEN, self))
 
 ## Sets [member is_slow_motion] to [code]true[/code] and resets [member slow_mo_time_passed] back to 0.0 so that the [member slow_motion_curve] can be sampled.
 func slow_down_effect() -> void:

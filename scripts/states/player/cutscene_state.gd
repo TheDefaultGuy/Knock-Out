@@ -45,13 +45,10 @@ func check_finished_animation(animation : String) -> void:
 
 
 func play_intro() -> void:
-	print('play intro')
 	if owner is Enemy:
-		print("ENEMY")
 		#Dialogic.start("nick_test")
 		#await Dialogic.timeline_ended
 		if skip_cutscene == true:
-			print("SKIP")
 			await get_tree().create_timer(0.4).timeout
 			FightValues.enemy_ready_status = true
 			return

@@ -73,7 +73,8 @@ func _ready() -> void:
 	# Resets these values just in case.
 	tick = 0
 	dictionary_index = 0
-	input_dictionary = {}
+	if status == DemoVCR.RECORD_STATUS_ENUM.RECORDING:
+		input_dictionary = {}
 	
 	stored_action_pressed_status = action_pressed_status.duplicate()
 	
@@ -81,12 +82,9 @@ func _ready() -> void:
 	FightSignals.pause_game_signal.connect(handle_pause)
 	
 	
-	if status == DemoVCR.RECORD_STATUS_ENUM.PLAYBACK:
-		
-		DemoFileManager._load_demo(self)
-		
-		
-		return
+	#if status == DemoVCR.RECORD_STATUS_ENUM.PLAYBACK:
+		#DemoFileManager._load_demo(self)
+		#return
 
 
 func _physics_process(_delta: float) -> void:
@@ -145,7 +143,7 @@ func check_new_inputs() -> void:
 ## Function that handles recording inputs when the game gets paused.
 func handle_pause() -> void:
 	
-	print("Demo Recorder: Pause toggled at tick: ", tick)
+	print("DemoVCR: Pause toggled at tick: ", tick)
 	
 	# Resets input_array to be empty
 	input_array = []
@@ -159,7 +157,7 @@ func handle_pause() -> void:
 		# then record it in the input_dictionary, since it was an input that happened during the pause.
 		action_pressed_status[action] = false
 
-	print("Demo Recorder: handle_pause(): Inputs changed during pause: ", input_array)
+	print("DemoVCR: handle_pause(): Inputs changed during pause: ", input_array)
 	
 	check_new_inputs()
 	add_inputs_to_dictionary()
@@ -194,12 +192,12 @@ func replay_inputs() -> void:
 	
 	# Don't run the function if there are no entries in the input dictionary.
 	if input_dictionary.is_empty() == true:
-		printerr("Demo Recorder: No Entries in input dictionary.")
+		printerr("DemoVCR: No Entries in input dictionary.")
 		return
 		
 	
 	if dictionary_index == input_dictionary.keys().size():
-		push_warning("Demo Recorder: End of the Demo; no more inputs.")
+		push_warning("DemoVCR: End of the Demo; no more inputs.")
 		return
 	
 	var tick_entry = (input_dictionary.keys()[dictionary_index])
@@ -235,7 +233,7 @@ func simulate_input(input : String) -> void:
 	event.device = SIMULATED_DEVICE_ID
 	
 	if event.pressed == true:
-		print("Demo Recorder: Pressing Input: ", input)
+		print("DemoVCR: Pressing Input: ", input)
 	Input.parse_input_event(event)
 	return
 #endregion

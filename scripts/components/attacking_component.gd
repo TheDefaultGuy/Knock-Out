@@ -8,8 +8,6 @@ class_name AttackingComponent extends Node
 ## The range it covers, the height it covers, the amount of damage and the punch direction.
 ## The defense then checks against the defense variables it has and returns whether or not the attack landed.
 
-signal attack_multiplier_changed_signal
-
 ## Multiplier for the attack's damage. mainly used by the [Player].
 @export_custom(PROPERTY_HINT_NONE, "suffix:x") var attack_multiplier : float = 1.0:
 	set(value):
@@ -20,7 +18,7 @@ signal attack_multiplier_changed_signal
 			if OS.is_debug_build() == true:
 				print_rich("[color=red][b]⚔️ Attacking Multiplier: [/b][/color] Attack multiplier: ", attack_multiplier)
 				if owner is Player:
-					attack_multiplier_changed_signal.emit()
+					ArenaUI.update_attack_multiplier_label()
 
 
 ## Curve used to extrapolate the damage bonus over time after a parry has been performed.

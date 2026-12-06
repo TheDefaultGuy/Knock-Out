@@ -42,8 +42,9 @@ func _physics_process(delta: float) -> void:
 		delta_time_pause = true
 		delta_time = owner.match_settings.round_length
 		time_is_up_signal.emit()
-		
-	update_timer_label(delta_time)
+	
+	# Updates the time left label in the Arena UI
+	ArenaUI.time_left_label.text = format_time(delta_time)
 
 ## Just toggles [member current_pause]
 func toggle_pause() -> void:
@@ -70,10 +71,12 @@ func toggle_round_timer() -> void:
 	# If the timer has been started already, then toggle the pause.
 	delta_time_pause = !delta_time_pause
 
-func update_timer_label(round_time : float) -> void:
-	# Does the math to convert the seconds to M:SS:MSS format.
+## Convert the given time in seconds to a string with the M:SS:MSS format.
+static func format_time(time_seconds : float) -> String:
+	
 	@warning_ignore("integer_division")
-	var minutes: int = int(round_time) / 60
-	var seconds: int = int(fmod(round_time, 60))
-	var milliseconds : int = int((round_time - int(round_time)) * 1000)
-	ArenaUI.time_left_label.text = str( "%d'%02d\"%03d" % [minutes, seconds, milliseconds])
+	var minutes: int = int(time_seconds) / 60
+	var seconds: int = int(fmod(time_seconds, 60))
+	var milliseconds : int = int((time_seconds - int(time_seconds)) * 1000)
+	var time_left = str( "%d'%02d\"%03d" % [minutes, seconds, milliseconds])
+	return time_left

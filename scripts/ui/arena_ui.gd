@@ -76,15 +76,9 @@ func _ready() -> void:
 # Called when the node enters the scene tree for the first time.
 func connect_signals() -> void:
 	
-	Arena.player_node.health_component.health_changed_signal.connect(handle_health_change_player)
-	Arena.enemy_node.health_component.health_changed_signal.connect(handle_health_change_enemy)
-	#FightSignals.update_ui_signal.connect(update_ui)
 	
-	FightSignals.enemy_knocked_down_signal.connect(enemy_ko_counter.update_ko_counters)
-	FightSignals.player_knocked_down_signal.connect(player_ko_counter.update_ko_counters)
-	
-	Arena.player_node.attacking_component.attack_multiplier_changed_signal.connect(update_attack_multiplier_label)
-	
+	FightSignals.enemy_knocked_down_signal.connect(update_enemy_counters)
+	FightSignals.player_knocked_down_signal.connect(update_player_counters)
 	
 	Arena.player_node.health_component.damage_taken_signal.connect(update_player_damage_label)
 	Arena.enemy_node.health_component.damage_taken_signal.connect(update_enemy_damage_label)
@@ -100,8 +94,11 @@ func connect_signals() -> void:
 	player_back_bar.max_value = Arena.player_node.health_component.max_hp
 	enemy_front_bar.max_value = Arena.enemy_node.health_component.max_hp
 	enemy_back_bar.max_value = Arena.enemy_node.health_component.max_hp
+	
+	#Arena.player_node.health_component.health_changed_signal.connect(handle_health_change_player)
+	#Arena.enemy_node.health_component.health_changed_signal.connect(handle_health_change_enemy)
 
-func _process(_delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	if Arena.enemy_node != null:
 		state_label.text = Arena.enemy_node.state_machine.current_state.name
 
@@ -174,3 +171,20 @@ static func animate_bar(bar : ProgressBar, duration : float, hp_value : float) -
 		tween.tween_property(bar, "value", hp_value , duration).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUINT)
 		return
 	tween.tween_property(bar, "value", hp_value , duration).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
+
+func update_enemy_counters() -> void:
+	
+	var counters : Array[Node] = enemy_ko_counter.get_children()
+	
+	counters.reverse()
+	
+	for child in counters:
+		if child.button_pressed == false:
+			child.button_pressed = true
+			return
+
+func update_player_counters() -> void:
+	for child in player_ko_counter.get_children():
+		if child.button_pressed == false:
+			child.button_pressed = true
+			return

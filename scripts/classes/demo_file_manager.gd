@@ -92,14 +92,13 @@ static func _load_demo(calling_node : Node) -> void:
 	# Grabs the whole demo file as text/string
 	var json_string : String = demo_file.get_as_text()
 	
-	
 	# Closes the demo file
 	demo_file.close()
 	
-	var json := JSON.new()
+	var json : JSON = JSON.new()
 	
 	# Parses the json string
-	var parse_result := json.parse(json_string)
+	var parse_result : Error = json.parse(json_string)
 	
 	# If there was an error parsing, then stop running the function.
 	if parse_result != OK:
@@ -115,15 +114,13 @@ static func _load_demo(calling_node : Node) -> void:
 	RandomManager.rng_table_seed = fight_data["rng_table_seed"]
 	
 	# Changes the scene to the arena scene using the fighter that was in the demo file.
-	SceneChanger.change_to_arena(load(fight_data["fighter"]), calling_node, true)
-	
-	# Resets everything in the fight manager
-	#FightValues.reset_everything()
+	SceneChanger.change_to_arena(load(str(fight_data["fighter"])), calling_node, true)
 	
 	# Sets DemoVCR to playback.
 	DemoVCR.status = DemoVCR.RECORD_STATUS_ENUM.PLAYBACK
 	
 	# Set the input dictionary as the one extracted from the demo file.
 	DemoVCR.input_dictionary = Compressor.extract(json.data["input_data"])
+	
 	
 	return
