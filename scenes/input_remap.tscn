@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://bg6j0ss2qnid6"]
+
+[ext_resource type="Script" uid="uid://csqwj4v2gar74" path="res://scripts/ui/input_remap_button.gd" id="1_lu3uo"]
+
+[node name="InputRemap" type="HBoxContainer" unique_id=283181241]
+
+[node name="ActionLabel" type="Label" parent="." unique_id=442979122]
+layout_mode = 2
+size_flags_horizontal = 10
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 24
+text = "Attack Name"
+vertical_alignment = 1
+
+[node name="InputRemapButton" type="Button" parent="." unique_id=1657794489]
+layout_mode = 2
+script = ExtResource("1_lu3uo")
+metadata/_custom_type_script = "uid://csqwj4v2gar74"

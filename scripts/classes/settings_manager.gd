@@ -1,62 +1,107 @@
 @abstract class_name SettingsManager extends RefCounted
+## In charge of both saving and loading settings into a persistent .cfg file.
 
 ## The file path where the demo file will be saved.
-const SAVE_PATH = "user://settings.json"
+const SAVE_PATH = "user://settings.cfg"
 
-static var settings_values : Dictionary = {
+## Dictionary that holds the values for the volume settings.
+static var volume_settings : Dictionary[String, float] = {
 	"master_volume" : 0.0,
 	"music_volume" : 0.0,
 	"sfx_volume" : 0.0,
 }
+## Dictionary that holds the input bindings for each action.
+static var input_settings : Dictionary = {}
+
 
 static func save_settings() -> void:
 	
-	var settings_file = FileAccess.open(SAVE_PATH, FileAccess.WRITE)
+	print("Saving Settings...")
+	
+	var config : ConfigFile = ConfigFile.new()
 	
 	_update_stored_settings()
+	_update_stored_input_map()
 	
-	var string_data : String = JSON.stringify(settings_values.duplicate(), "\t")
+	for volume in volume_settings.keys():
+		config.set_value("Volume", volume, volume_settings[volume])
 	
-	# Stores the settings_values dictionary as a string in the JSON demo file.
-	settings_file.store_string(string_data)
+	for input in input_settings.keys():
+		config.set_value("Input Mapping", input, input_settings[input])
 	
-	# Closes the settings file
-	settings_file.close()
+	config.save(SAVE_PATH)
 
 static func load_settings() -> void:
 	
-	var settings_file = FileAccess.open(SAVE_PATH, FileAccess.READ)
+	var config : ConfigFile = ConfigFile.new()
 	
-	# Grabs the whole demo file as text/string
-	var json_string : String = settings_file.get_as_text()
+	var load_result : Error = config.load(SAVE_PATH)
 	
-	# Closes the settings file
-	settings_file.close()
+	if load_result != OK:
+		printerr("Failed to load settings.cfg file.")
+		match load_result:
+			ERR_FILE_NOT_FOUND:
+				printerr("No settings.cfg file exists; creating one...")
+				save_settings()
+				return
+			ERR_CANT_OPEN:
+				printerr("Can't open settings.cfg file.")
+				return
+			ERR_INVALID_DATA:
+				printerr("settings.cfg has invalid data.")
+				return
+			ERR_FILE_CORRUPT:
+				printerr("settings.cfg file is corrupt.")
+				return
+			#ERR_INVALID_DATA:
+				#printerr()
+				#return
+			_:
+				printerr("Unknown error")
+		return
 	
-	var json : JSON = JSON.new()
+	for volume in volume_settings.keys():
+		volume_settings[volume] = config.get_value("Volume", volume)
 	
-	# Parses the json string
-	var parse_result : Error = json.parse(json_string)
-	
-	# If there was an error parsing, then stop running the function.
-	if parse_result != OK:
-		printerr("Settings Manager: JSON PARSE ERROR")
-		return 
+	for input in input_settings.keys():
+		input_settings[input] = config.get_value("Input Mapping", input)
 		
 	print_rich("[b]Settings Manager: [/b]Successfully loaded settings file.")
-	
-	# Updates the settings value dictionary to match the values that were stored in the json file.
-	settings_values = json.data
 
 	_apply_saved_settings()
+	_apply_saved_input_map()
 
 static func _update_stored_settings() -> void:
-	settings_values["master_volume"] = AudioServer.get_bus_volume_linear(AudioServer.get_bus_index("Master"))
-	settings_values["music_volume"] = AudioServer.get_bus_volume_linear(AudioServer.get_bus_index("Music"))
-	settings_values["sfx_volume"] = AudioServer.get_bus_volume_linear(AudioServer.get_bus_index("SFX"))
+	volume_settings["master_volume"] = AudioServer.get_bus_volume_linear(AudioServer.get_bus_index("Master"))
+	volume_settings["music_volume"] = AudioServer.get_bus_volume_linear(AudioServer.get_bus_index("Music"))
+	volume_settings["sfx_volume"] = AudioServer.get_bus_volume_linear(AudioServer.get_bus_index("SFX"))
+
+static func _update_stored_input_map() -> void:
+	var input_map_dict : Dictionary = {}
+	
+	# Grabs all of the actions in the InputMap
+	for action in InputMap.get_actions():
+		
+		# Adds an entry to the input_map_dict of each action and the events associated with the action.
+		input_map_dict[action] = InputMap.action_get_events(action)
+	
+	input_settings = input_map_dict
+
+static func _apply_saved_input_map() -> void:
+	
+	for action in input_settings.keys():
+		
+		InputMap.action_erase_events(action)
+		
+		var input_event_array : Array = input_settings[action]
+		
+		for input_event in input_event_array:
+			InputMap.action_add_event(action, input_event)
+	
+	return
 
 ## Applies of all the settings that were in the settings json file.
 static func _apply_saved_settings() -> void:
-	AudioServer.set_bus_volume_linear(AudioServer.get_bus_index("Master"), settings_values["master_volume"])
-	AudioServer.set_bus_volume_linear(AudioServer.get_bus_index("Music"), settings_values["music_volume"])
-	AudioServer.set_bus_volume_linear(AudioServer.get_bus_index("SFX"), settings_values["sfx_volume"])
+	AudioServer.set_bus_volume_linear(AudioServer.get_bus_index("Master"), volume_settings["master_volume"])
+	AudioServer.set_bus_volume_linear(AudioServer.get_bus_index("Music"), volume_settings["music_volume"])
+	AudioServer.set_bus_volume_linear(AudioServer.get_bus_index("SFX"), volume_settings["sfx_volume"])
