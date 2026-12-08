@@ -93,6 +93,10 @@ folder_colors={
 "res://scripts/ui/": "green"
 }
 
+[global_group]
+
+InputRemapButton="The buttons used for remapping inputs"
+
 [input]
 
 ui_focus_next={

@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/Knockout.mp3-2f8f325fe39a857fa7837ec2665a745b
 [params]
 
 loop=true
-loop_offset=0.025
+loop_offset=0.0
 bpm=165.0
 beat_count=128
 bar_beats=32

@@ -31,7 +31,7 @@ static func save_settings() -> void:
 	
 	config.save(SAVE_PATH)
 
-static func load_settings() -> void:
+static func load_settings(calling_node : Node) -> void:
 	
 	var config : ConfigFile = ConfigFile.new()
 	
@@ -58,7 +58,7 @@ static func load_settings() -> void:
 				#return
 			_:
 				printerr("Unknown error")
-		return
+				return
 	
 	for volume in volume_settings.keys():
 		volume_settings[volume] = config.get_value("Volume", volume)
@@ -67,9 +67,14 @@ static func load_settings() -> void:
 		input_settings[input] = config.get_value("Input Mapping", input)
 		
 	print_rich("[b]Settings Manager: [/b]Successfully loaded settings file.")
-
+	
 	_apply_saved_settings()
 	_apply_saved_input_map()
+	
+	calling_node.get_tree().call_group("InputRemapButton", "update_input_labels")
+	
+	return 
+
 
 static func _update_stored_settings() -> void:
 	volume_settings["master_volume"] = AudioServer.get_bus_volume_linear(AudioServer.get_bus_index("Master"))
@@ -83,7 +88,7 @@ static func _update_stored_input_map() -> void:
 	for action in InputMap.get_actions():
 		
 		# Adds an entry to the input_map_dict of each action and the events associated with the action.
-		input_map_dict[action] = InputMap.action_get_events(action)
+		input_map_dict[StringName(action)] = InputMap.action_get_events(StringName(action))
 	
 	input_settings = input_map_dict
 
@@ -91,12 +96,12 @@ static func _apply_saved_input_map() -> void:
 	
 	for action in input_settings.keys():
 		
-		InputMap.action_erase_events(action)
+		InputMap.action_erase_events(StringName(action))
 		
-		var input_event_array : Array = input_settings[action]
+		var input_event_array : Array[InputEvent] = input_settings[StringName(action)]
 		
 		for input_event in input_event_array:
-			InputMap.action_add_event(action, input_event)
+			InputMap.action_add_event(StringName(action), input_event)
 	
 	return
 

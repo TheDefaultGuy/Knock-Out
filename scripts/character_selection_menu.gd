@@ -8,7 +8,7 @@ var NICK_BRUISER_DEBUG = load("uid://ci641r2v5mxlg")
 @onready var button: Button = $MarginContainer/HBoxContainer/VBoxContainer/Button
 
 func _ready() -> void:
-	SettingsManager.load_settings()
+	SettingsManager.load_settings(self)
 	button.grab_focus()
 	#if OS.is_debug_build() == true:
 		#SceneChanger.change_scene(arena_scene, self)

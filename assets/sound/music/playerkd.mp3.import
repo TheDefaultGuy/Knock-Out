@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/playerkd.mp3-d4745c227c66175dd1e99215cafb99f6
 [params]
 
 loop=true
-loop_offset=0.025
+loop_offset=0.0
 bpm=165.0
 beat_count=32
 bar_beats=4

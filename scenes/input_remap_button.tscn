@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://be432awlg8md7"]
+
+[ext_resource type="Script" uid="uid://csqwj4v2gar74" path="res://scripts/ui/input_remap_button.gd" id="1_ekvnv"]
+[ext_resource type="Script" uid="uid://d0aqeelnmqdj3" path="res://scripts/ui/input_remap.gd" id="1_fypb8"]
+
+[node name="InputRemap" type="HBoxContainer" unique_id=253975299]
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -21.0
+offset_bottom = 21.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+script = ExtResource("1_fypb8")
+
+[node name="ActionLabel" type="Label" parent="." unique_id=777993010]
+layout_mode = 2
+size_flags_horizontal = 10
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 20
+text = "Attack Name"
+vertical_alignment = 1
+
+[node name="InputRemapButton" type="Button" parent="." unique_id=1540150559 groups=["InputRemapButton"]]
+layout_mode = 2
+size_flags_horizontal = 2
+text = "sdsdsd"
+script = ExtResource("1_ekvnv")
+metadata/_custom_type_script = "uid://csqwj4v2gar74"

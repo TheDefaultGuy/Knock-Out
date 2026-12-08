@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/enemykd.mp3-6967c96037ba0b2f3728fb76bc4b7491.
 [params]
 
 loop=true
-loop_offset=0.025
+loop_offset=0.0
 bpm=165.0
 beat_count=32
 bar_beats=4
