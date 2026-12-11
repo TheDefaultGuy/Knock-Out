@@ -5643,6 +5643,20 @@ tracks/6/keys = {
 "times": PackedFloat32Array(0, 0.26666668, 0.76666665)
 }
 tracks/6/use_blend = true
+tracks/7/type = "method"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath(".")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0.76666665),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"shake_screen"
+}]
+}
 
 [sub_resource type="Animation" id="Animation_60s24"]
 resource_name = "right"
@@ -5818,6 +5832,20 @@ tracks/6/keys = {
 "times": PackedFloat32Array(0, 0.26666668, 0.76666665)
 }
 tracks/6/use_blend = true
+tracks/7/type = "method"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath(".")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0.76666665),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"shake_screen"
+}]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_3jrpy"]
 _data = {
@@ -7001,6 +7029,20 @@ tracks/9/keys = {
 "times": PackedFloat32Array(0, 0.06977039, 1.4023256)
 }
 tracks/9/use_blend = true
+tracks/10/type = "method"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath(".")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(1.4),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"shake_screen"
+}]
+}
 
 [sub_resource type="Animation" id="Animation_0o403"]
 resource_name = "lower_right"
@@ -7108,6 +7150,20 @@ tracks/7/keys = {
 "times": PackedFloat32Array(0.06977039, 1.4023256)
 }
 tracks/7/use_blend = true
+tracks/8/type = "method"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath(".")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(1.4),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"shake_screen"
+}]
+}
 
 [sub_resource type="Animation" id="Animation_uh3is"]
 resource_name = "upper_left"
@@ -7215,6 +7271,20 @@ tracks/7/keys = {
 "times": PackedFloat32Array(0.06977039, 1.4023256)
 }
 tracks/7/use_blend = true
+tracks/8/type = "method"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath(".")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(1.4),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"shake_screen"
+}]
+}
 
 [sub_resource type="Animation" id="Animation_nii6q"]
 resource_name = "upper_right"
@@ -7322,6 +7392,20 @@ tracks/7/keys = {
 "times": PackedFloat32Array(0.06977039, 1.4023256)
 }
 tracks/7/use_blend = true
+tracks/8/type = "method"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath(".")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(1.4),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"shake_screen"
+}]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_uh3is"]
 _data = {
@@ -8926,6 +9010,7 @@ texture_filter = 1
 material = ExtResource("2_u5lb0")
 sprite_frames = SubResource("SpriteFrames_m0jec")
 animation = &"idle"
+frame = 1
 
 [node name="DefenseComponent" type="Node" parent="." unique_id=2045134485]
 unique_name_in_owner = true
@@ -9094,7 +9179,7 @@ primary_condition = 4
 secondary_condition = 0
 time_to_change_state = 12.0
 moveset_type = 2
-moveset_array = Array[String](["taunt", "counter_uppercut"])
+moveset_array = Array[String](["taunt"])
 block_behavior = 2
 max_delay_time = 2.0
 metadata/_custom_type_script = "uid://c4q24a656iry7"

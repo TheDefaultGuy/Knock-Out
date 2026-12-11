@@ -30,8 +30,9 @@ enum ControllerBrandEnum {
 	GENERIC,
 }
 
-
+## Enum that holds the values for the 2 kinds of input methods/devices.
 enum DeviceTypeEnum {
+	
 	CONTROLLER,
 	
 	MOUSE_AND_KEYBOARD,

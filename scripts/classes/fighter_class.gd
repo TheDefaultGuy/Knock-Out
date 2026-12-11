@@ -26,3 +26,6 @@ var is_knocked_down : bool = false
 
 ## The [StateMachine] assigned to the [Fighter].
 @onready var state_machine: StateMachine = %StateMachine
+
+func shake_screen() -> void:
+	FightSignals.shake_screen_signal.emit()

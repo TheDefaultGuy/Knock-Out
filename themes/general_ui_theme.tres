@@ -1,0 +1,18 @@
+[gd_resource type="Theme" format=3 uid="uid://bgk4otdmdgcw3"]
+
+[resource]
+Button/font_sizes/font_size = 32
+GridContainer/constants/h_separation = 8
+GridContainer/constants/v_separation = 8
+HBoxContainer/constants/separation = 16
+Label/font_sizes/font_size = 32
+MarginContainer/constants/margin_bottom = 16
+MarginContainer/constants/margin_left = 16
+MarginContainer/constants/margin_right = 16
+MarginContainer/constants/margin_top = 16
+TabBar/constants/h_separation = 8
+TabBar/font_sizes/font_size = 24
+TabContainer/constants/side_margin = 0
+TabContainer/constants/tab_separation = 8
+TabContainer/font_sizes/font_size = 24
+VBoxContainer/constants/separation = 16

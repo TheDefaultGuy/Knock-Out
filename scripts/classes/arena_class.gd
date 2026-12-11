@@ -99,7 +99,7 @@ func slow_down_effect() -> void:
 	is_slow_motion = true
 
 func _input(_event: InputEvent) -> void:
-	if Input.is_action_just_pressed("esc"):
+	if Input.is_action_just_pressed("pause"):
 		pause_fight()
 
 func pause_fight() -> void:

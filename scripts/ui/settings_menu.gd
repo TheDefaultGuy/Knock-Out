@@ -5,9 +5,6 @@ extends Control
 @onready var sfx_slider: HSlider = %SFXSlider
 @onready var main_menu: Button = %MainMenu
 @onready var retry_fight: Button = %RetryFight
-@onready var input_grid: GridContainer = %InputGrid
-
-const INPUT_REMAP_BUTTON = preload("uid://be432awlg8md7")
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -18,18 +15,7 @@ func _ready() -> void:
 	
 	SettingsManager.load_settings(self)
 
-	var custom_actions : Array[StringName] = []
-	
-	for action in InputMap.get_actions():
-		if action.contains("ui_") == false:
-			
-			
-			custom_actions.append(action)
-	
-	for action in custom_actions:
-		var remap_button : Node = INPUT_REMAP_BUTTON.instantiate()
-		remap_button.action = action
-		input_grid.add_child(remap_button)
+
 
 func _on_master_slider_value_changed(value: float) -> void:
 	AudioServer.set_bus_volume_linear(AudioServer.get_bus_index("Master"), value)

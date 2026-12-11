@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b8hpc7yt7os74" path="res://addons/InputRemapper/demo/movment.gd" id="1_75spp"]
 [ext_resource type="Texture2D" uid="uid://dwk630lqtr0d8" path="res://addons/InputRemapper/demo/icon.svg" id="1_iuo0a"]
-[ext_resource type="PackedScene" uid="uid://k5hv1cqpwwyh" path="res://addons/InputRemapper/inuput_remap.tscn" id="3_tjukh"]
+[ext_resource type="PackedScene" uid="uid://k5hv1cqpwwyh" path="res://addons/InputRemapper/input_remapping.tscn" id="3_tjukh"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tjukh"]
 content_margin_left = 10.0

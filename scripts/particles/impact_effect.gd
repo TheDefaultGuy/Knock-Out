@@ -1,3 +1,4 @@
+@icon("res://assets/icons/HugeiconsFireworks.svg")
 class_name OneShotEffect extends CPUParticles2D
 
 func _ready() -> void:

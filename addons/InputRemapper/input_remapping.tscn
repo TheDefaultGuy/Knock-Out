@@ -1,0 +1,115 @@
+[gd_scene format=3 uid="uid://k5hv1cqpwwyh"]
+
+[ext_resource type="Theme" uid="uid://bgk4otdmdgcw3" path="res://themes/general_ui_theme.tres" id="1_6dvwd"]
+[ext_resource type="Script" uid="uid://djrog7b7vkcqs" path="res://addons/InputRemapper/input_mapping.gd" id="2_rpj5w"]
+
+[node name="InputRemap" type="Control" unique_id=800974976]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+theme = ExtResource("1_6dvwd")
+script = ExtResource("2_rpj5w")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=2122407678]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+theme = ExtResource("1_6dvwd")
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer" unique_id=93449139]
+layout_mode = 2
+theme = ExtResource("1_6dvwd")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer" unique_id=1537545849]
+layout_mode = 2
+theme = ExtResource("1_6dvwd")
+
+[node name="TabContainer" type="TabContainer" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1467783522]
+layout_mode = 2
+size_flags_vertical = 3
+theme = ExtResource("1_6dvwd")
+current_tab = 0
+tab_0/title = "Keyboard"
+tab_1/title = "Joystick"
+
+[node name="keyboard" type="ScrollContainer" parent="PanelContainer/MarginContainer/VBoxContainer/TabContainer" unique_id=804196729]
+layout_mode = 2
+theme = ExtResource("1_6dvwd")
+metadata/_tab_index = 0
+metadata/_tab_name = "Keyboard"
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer/TabContainer/keyboard" unique_id=1903674557]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme = ExtResource("1_6dvwd")
+
+[node name="all_inputs_k" type="GridContainer" parent="PanelContainer/MarginContainer/VBoxContainer/TabContainer/keyboard/MarginContainer" unique_id=1010595802]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 19
+size_flags_vertical = 19
+theme = ExtResource("1_6dvwd")
+columns = 3
+
+[node name="joystick" type="ScrollContainer" parent="PanelContainer/MarginContainer/VBoxContainer/TabContainer" unique_id=1411160524]
+visible = false
+layout_mode = 2
+theme = ExtResource("1_6dvwd")
+metadata/_tab_index = 1
+metadata/_tab_name = "Joystick"
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer/TabContainer/joystick" unique_id=168133705]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme = ExtResource("1_6dvwd")
+
+[node name="all_inputs_c" type="GridContainer" parent="PanelContainer/MarginContainer/VBoxContainer/TabContainer/joystick/MarginContainer" unique_id=2089440744]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 19
+size_flags_vertical = 19
+theme = ExtResource("1_6dvwd")
+columns = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=160546950]
+layout_mode = 2
+theme = ExtResource("1_6dvwd")
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="save" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1374775752]
+layout_mode = 2
+theme = ExtResource("1_6dvwd")
+text = "Save"
+
+[node name="load" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=148746694]
+layout_mode = 2
+theme = ExtResource("1_6dvwd")
+text = "Load"
+
+[node name="reset" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1187999248]
+layout_mode = 2
+theme = ExtResource("1_6dvwd")
+text = "Reset"
+
+[node name="back" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=2007190527]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 4
+theme = ExtResource("1_6dvwd")
+text = "Return"
+
+[connection signal="pressed" from="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/save" to="." method="_on_save_pressed"]
+[connection signal="pressed" from="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/load" to="." method="_on_load_pressed"]
+[connection signal="pressed" from="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/reset" to="." method="_on_reset_pressed"]
+[connection signal="pressed" from="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/back" to="." method="_on_back_pressed"]

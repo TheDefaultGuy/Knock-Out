@@ -38,6 +38,7 @@ blend_point_2/name = &"attack_left_upper"
 blend_point_3/node = SubResource("AnimationNodeAnimation_sunxu")
 blend_point_3/pos = Vector2(-1, 0)
 blend_point_3/name = &"attack_left_lower"
+triangles = PackedInt32Array(0, 1, 2, 0, 2, 3)
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_60mlk"]
 animation = &"back_to_the_fight"
@@ -73,6 +74,7 @@ blend_point_2/name = &"block_lower"
 blend_point_3/node = SubResource("AnimationNodeAnimation_44dyb")
 blend_point_3/pos = Vector2(-1, 0)
 blend_point_3/name = &"block_lower 2"
+triangles = PackedInt32Array(0, 1, 2, 0, 2, 3)
 
 [sub_resource type="AnimationNodeBlendSpace1D" id="AnimationNodeBlendSpace1D_sw5rj"]
 value_label = "dodge_direction"
@@ -114,6 +116,7 @@ blend_point_2/name = &"block_lower_fast"
 blend_point_3/node = SubResource("AnimationNodeAnimation_o82pc")
 blend_point_3/pos = Vector2(-1, 0)
 blend_point_3/name = &"block_lower_fast 2"
+triangles = PackedInt32Array(0, 1, 2, 0, 2, 3)
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_i7tyl"]
 animation = &"get_up_start"
@@ -159,6 +162,7 @@ blend_point_2/name = &"hit_lower_left"
 blend_point_3/node = SubResource("AnimationNodeAnimation_ydqeh")
 blend_point_3/pos = Vector2(1, 0)
 blend_point_3/name = &"hit_lower_right"
+triangles = PackedInt32Array(0, 1, 2, 1, 2, 3)
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_gylsl"]
 animation = &"hook_left"
@@ -208,6 +212,7 @@ blend_point_2/name = &"knockdown_upper_right"
 blend_point_3/node = SubResource("AnimationNodeAnimation_a3cut")
 blend_point_3/pos = Vector2(-1, 1)
 blend_point_3/name = &"knockdown_upper_left"
+triangles = PackedInt32Array(0, 1, 2, 0, 2, 3)
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_hjkvg"]
 animation = &"tired"
@@ -234,6 +239,7 @@ blend_point_1/name = &"guard_upper"
 blend_point_2/node = SubResource("AnimationNodeAnimation_21d0b")
 blend_point_2/pos = Vector2(1, 0)
 blend_point_2/name = &"guard_lower"
+triangles = PackedInt32Array(0, 1, 2)
 
 [sub_resource type="AnimationNodeBlendSpace1D" id="AnimationNodeBlendSpace1D_v1587"]
 min_space = 0.0

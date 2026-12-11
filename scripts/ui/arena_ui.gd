@@ -1,3 +1,4 @@
+@icon("res://assets/icons/ArenaUI.svg")
 class_name ArenaUI extends Control
 
 const HP_BAR_TWEEN_DURATION_SHORT : float = 0.075

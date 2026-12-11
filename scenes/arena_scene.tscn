@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://ci641r2v5mxlg" path="res://scenes/nick_bruiser_debug.tscn" id="3_c5qw3"]
 [ext_resource type="Script" uid="uid://lks1t1wg7nna" path="res://scripts/components/particle_effect_component.gd" id="4_4wfwo"]
 [ext_resource type="Script" uid="uid://c8kyx1g3lvmgb" path="res://scripts/components/sfx_component.gd" id="4_8k0nb"]
+[ext_resource type="Script" uid="uid://badnr1gmewxq0" path="res://scripts/arena_camera.gd" id="4_73lm7"]
 [ext_resource type="Texture2D" uid="uid://ujuvvpjfs7ty" path="res://assets/ring1.png" id="4_p4q4o"]
 [ext_resource type="PackedScene" uid="uid://bj8nea7mg1hsi" path="res://scenes/arena_ui.tscn" id="4_tqdu3"]
 [ext_resource type="Texture2D" uid="uid://dbrq43tue7gf2" path="res://assets/ring2.png" id="5_or0bq"]
@@ -216,6 +217,7 @@ metadata/_edit_vertical_guides_ = [-271.0]
 [node name="Camera2D" type="Camera2D" parent="." unique_id=664736061]
 position = Vector2(0, -28)
 zoom = Vector2(3, 3)
+script = ExtResource("4_73lm7")
 metadata/_edit_lock_ = true
 
 [node name="Background" type="AnimatedSprite2D" parent="Camera2D" unique_id=564253712]

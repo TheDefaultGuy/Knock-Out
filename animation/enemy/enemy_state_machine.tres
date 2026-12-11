@@ -153,6 +153,7 @@ blend_point_2/name = &"block_lower_right"
 blend_point_3/node = SubResource("AnimationNodeAnimation_hw0ki")
 blend_point_3/pos = Vector2(-1, 0)
 blend_point_3/name = &"block_lower_left"
+triangles = PackedInt32Array(0, 1, 2, 0, 2, 3)
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_cpuhn"]
 animation = &"reactionary/counter_jab"
@@ -188,6 +189,7 @@ blend_point_2/name = &"dodge_lower_right"
 blend_point_3/node = SubResource("AnimationNodeAnimation_lqdfj")
 blend_point_3/pos = Vector2(-1, 0)
 blend_point_3/name = &"dodge_lower_left"
+triangles = PackedInt32Array(0, 1, 2, 0, 2, 3)
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_nc6ne"]
 animation = &"attack/double_jab_combo"
@@ -230,6 +232,7 @@ blend_point_2/name = &"final_hit_lower_right"
 blend_point_3/node = SubResource("AnimationNodeAnimation_lstam")
 blend_point_3/pos = Vector2(-1, 0)
 blend_point_3/name = &"final_hit_lower_left"
+triangles = PackedInt32Array(0, 1, 2, 0, 2, 3)
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_5bug1"]
 animation = &"return_to_fight/from_spectate"
@@ -310,6 +313,7 @@ blend_point_2/name = &"hit_lower_right"
 blend_point_3/node = SubResource("AnimationNodeAnimation_0himb")
 blend_point_3/pos = Vector2(-1, 0)
 blend_point_3/name = &"hit_lower_left"
+triangles = PackedInt32Array(0, 1, 2, 0, 2, 3)
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_jqsqu"]
 animation = &"attack/hook_left"
@@ -385,6 +389,7 @@ blend_point_2/name = &"knockdown_upper_right"
 blend_point_3/node = SubResource("AnimationNodeAnimation_jgm8d")
 blend_point_3/pos = Vector2(1, 0)
 blend_point_3/name = &"knockdown_lower_right"
+triangles = PackedInt32Array(0, 1, 2, 0, 2, 3)
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_jr1li"]
 animation = &"move_to_spectate"
@@ -439,6 +444,7 @@ blend_point_2/name = &"stun_hit_upper_left"
 blend_point_3/node = SubResource("AnimationNodeAnimation_pkcvl")
 blend_point_3/pos = Vector2(1, 1)
 blend_point_3/name = &"stun_hit_upper_right"
+triangles = PackedInt32Array(0, 1, 2, 1, 2, 3)
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_gaaju"]
 animation = &"taunt"

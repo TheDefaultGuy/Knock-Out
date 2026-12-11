@@ -66,4 +66,7 @@ signal player_dodged_signal(direction)
 
 @warning_ignore("unused_signal")
 signal go_to_results_screen_signal
+
+@warning_ignore("unused_signal")
+signal shake_screen_signal
 #endregion
