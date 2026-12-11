@@ -8,6 +8,8 @@ class_name FightLogicComponent extends Node
 const RESULTS_SCREEN = preload("uid://b4unduv261ia0")
 const CHARACTER_SELECTION_MENU = preload("uid://bvyokq5qbudmq")
 
+var kd_count : int = 1
+var stop_count : bool = false
 
 @onready var time_keeper: TimeKeeper = %TimeKeeper
 
@@ -21,16 +23,26 @@ func _ready() -> void:
 	
 	FightSignals.pause_ko_count_signal.connect(pause_ko_count)
 	time_keeper.time_is_up_signal.connect(_on_round_timer_timeout)
+	animation_player.animation_finished.connect(next_count)
 
-
+func next_count(anim_name : StringName) -> void:
+	
+	if anim_name.is_valid_int() == false:
+		return
+	if stop_count == true:
+		return
+	
+	kd_count += 1
+	animation_player.play(str(kd_count))
 
 ## Plays the KO Count animation in the animation player.
 func start_ko_count() -> void:
-	
+	kd_count = 1
+	stop_count = false
 	# If the fight's still going, play the regular KO count animation.
 	if FightValues.is_fight_over == false:
 		print_rich("[b]🧠 Fight Logic Component:[/b] Starting KO count...")
-		animation_player.play("ko_count")
+		animation_player.play("1")
 		
 	# If one of the fighters has 3 Knockdowns, meaning the fight is already over,
 	# then play the TKO animation.
@@ -47,9 +59,9 @@ func pause_ko_count() -> void:
 
 ## Stops the KO Count animation.
 func stop_ko_count() -> void:
-	
+	stop_count = true
 	# Waits a little to avoid cutting the voicelines.
-	await get_tree().create_timer(0.5).timeout
+	await get_tree().create_timer(1.5).timeout
 	animation_player.play("RESET")
 
 ## Functions called be the TKO and KO Count animations.

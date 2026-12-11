@@ -39,6 +39,8 @@ var slow_mo_time_passed : float = 0.0
 @onready var arena_ui: ArenaUI = %ArenaUI
 @onready var sound_effects_component: SoundEffectsComponent = %SoundEffectsComponent
 
+
+
 ## Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	

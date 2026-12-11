@@ -9449,12 +9449,13 @@ texture_filter = 1
 material = ExtResource("2_gthl3")
 sprite_frames = SubResource("SpriteFrames_m0jec")
 animation = &"idle"
+frame = 1
 
 [node name="DefenseComponent" type="Node" parent="." unique_id=2045134485]
 unique_name_in_owner = true
 script = ExtResource("48_ah88u")
-upper_invulnerability = true
-lower_invulnerability = true
+upper_blocking_status = true
+lower_blocking_status = true
 metadata/_custom_type_script = "uid://dq3iqh3osri6o"
 
 [node name="HealthComponent" type="Node" parent="." unique_id=144358405]
@@ -9509,8 +9510,7 @@ metadata/_custom_type_script = "uid://lrug82hg7rrf"
 [node name="KnockedDown" type="Node" parent="StateMachine/Round 1/Required States" unique_id=1631047957]
 script = ExtResource("57_evcao")
 min_getup_time = 1.5
-max_getup_time = 6.0
-chance_for_failed_attempt = 10.0
+max_getup_time = 7.0
 metadata/_custom_type_script = "uid://bxdm4cxh3jw0n"
 
 [node name="CutSceneState" type="Node" parent="StateMachine/Round 1/Required States" unique_id=334701676 node_paths=PackedStringArray("next_state")]
@@ -9677,7 +9677,7 @@ time_to_change_state = 10.0
 override_idle_animation = true
 custom_idle_animation = "idle_guard"
 moveset_type = 2
-moveset_array = Array[String](["taunt"])
+moveset_array = Array[String](["taunt", "counter_uppercut"])
 block_behavior = 2
 max_delay_time = 2.0
 metadata/_custom_type_script = "uid://c4q24a656iry7"
@@ -9694,7 +9694,7 @@ time_to_change_state = 9.0
 override_idle_animation = true
 custom_idle_animation = "idle_guard"
 moveset_type = 2
-moveset_array = Array[String](["taunt"])
+moveset_array = Array[String](["taunt", "counter_uppercut"])
 block_behavior = 2
 metadata/_custom_type_script = "uid://c4q24a656iry7"
 

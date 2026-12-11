@@ -36,23 +36,21 @@ theme = ExtResource("1_6dvwd")
 layout_mode = 2
 size_flags_vertical = 3
 theme = ExtResource("1_6dvwd")
-current_tab = 0
-tab_0/title = "Keyboard"
-tab_1/title = "Joystick"
+current_tab = 1
 
-[node name="keyboard" type="ScrollContainer" parent="PanelContainer/MarginContainer/VBoxContainer/TabContainer" unique_id=804196729]
+[node name="Mouse & Keyboard" type="ScrollContainer" parent="PanelContainer/MarginContainer/VBoxContainer/TabContainer" unique_id=804196729]
+visible = false
 layout_mode = 2
 theme = ExtResource("1_6dvwd")
 metadata/_tab_index = 0
-metadata/_tab_name = "Keyboard"
 
-[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer/TabContainer/keyboard" unique_id=1903674557]
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Mouse & Keyboard" unique_id=1903674557]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 theme = ExtResource("1_6dvwd")
 
-[node name="all_inputs_k" type="GridContainer" parent="PanelContainer/MarginContainer/VBoxContainer/TabContainer/keyboard/MarginContainer" unique_id=1010595802]
+[node name="all_inputs_k" type="GridContainer" parent="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Mouse & Keyboard/MarginContainer" unique_id=1010595802]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 19
@@ -60,20 +58,18 @@ size_flags_vertical = 19
 theme = ExtResource("1_6dvwd")
 columns = 3
 
-[node name="joystick" type="ScrollContainer" parent="PanelContainer/MarginContainer/VBoxContainer/TabContainer" unique_id=1411160524]
-visible = false
+[node name="Controller" type="ScrollContainer" parent="PanelContainer/MarginContainer/VBoxContainer/TabContainer" unique_id=1411160524]
 layout_mode = 2
 theme = ExtResource("1_6dvwd")
 metadata/_tab_index = 1
-metadata/_tab_name = "Joystick"
 
-[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer/TabContainer/joystick" unique_id=168133705]
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Controller" unique_id=168133705]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 theme = ExtResource("1_6dvwd")
 
-[node name="all_inputs_c" type="GridContainer" parent="PanelContainer/MarginContainer/VBoxContainer/TabContainer/joystick/MarginContainer" unique_id=2089440744]
+[node name="all_inputs_c" type="GridContainer" parent="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Controller/MarginContainer" unique_id=2089440744]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 19

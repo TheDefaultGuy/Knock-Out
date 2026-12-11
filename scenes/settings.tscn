@@ -36,53 +36,41 @@ theme = ExtResource("1_6wm04")
 layout_mode = 2
 size_flags_vertical = 3
 theme = ExtResource("1_6wm04")
-current_tab = 0
+current_tab = 1
 
 [node name="Volume" type="MarginContainer" parent="MarginContainer/VBoxContainer/TabContainer" unique_id=1766083340]
+visible = false
 layout_mode = 2
 theme = ExtResource("1_6wm04")
 metadata/_tab_index = 0
 
-[node name="PanelContainer" type="PanelContainer" parent="MarginContainer/VBoxContainer/TabContainer/Volume" unique_id=1991028751]
+[node name="Volume Sliders" type="VBoxContainer" parent="MarginContainer/VBoxContainer/TabContainer/Volume" unique_id=1406748518]
 layout_mode = 2
-theme = ExtResource("1_6wm04")
-theme_override_styles/panel = SubResource("StyleBoxFlat_m0jec")
-
-[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/TabContainer/Volume/PanelContainer" unique_id=907692085]
-layout_mode = 2
+size_flags_vertical = 2
 theme = ExtResource("1_6wm04")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/TabContainer/Volume/PanelContainer/MarginContainer" unique_id=1502020654]
-layout_mode = 2
-theme = ExtResource("1_6wm04")
-
-[node name="Volume Sliders" type="VBoxContainer" parent="MarginContainer/VBoxContainer/TabContainer/Volume/PanelContainer/MarginContainer/VBoxContainer" unique_id=1406748518]
-layout_mode = 2
-size_flags_vertical = 6
-theme = ExtResource("1_6wm04")
-
-[node name="MasterVolume" type="Label" parent="MarginContainer/VBoxContainer/TabContainer/Volume/PanelContainer/MarginContainer/VBoxContainer/Volume Sliders" unique_id=827875138]
+[node name="MasterVolume" type="Label" parent="MarginContainer/VBoxContainer/TabContainer/Volume/Volume Sliders" unique_id=827875138]
 layout_mode = 2
 theme = ExtResource("1_6wm04")
 text = "Master Volume"
 
-[node name="MasterSlider" type="HSlider" parent="MarginContainer/VBoxContainer/TabContainer/Volume/PanelContainer/MarginContainer/VBoxContainer/Volume Sliders" unique_id=1316294463]
+[node name="MasterSlider" type="HSlider" parent="MarginContainer/VBoxContainer/TabContainer/Volume/Volume Sliders" unique_id=1316294463]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 4
 focus_neighbor_bottom = NodePath("../MusicSlider")
 focus_next = NodePath("../MusicSlider")
-focus_previous = NodePath("../../../../../../../Bottom Buttons/RetryFight")
+focus_previous = NodePath("../../../../Bottom Buttons/RetryFight")
 theme = ExtResource("1_6wm04")
 max_value = 1.25
 step = 0.05
 
-[node name="Label2" type="Label" parent="MarginContainer/VBoxContainer/TabContainer/Volume/PanelContainer/MarginContainer/VBoxContainer/Volume Sliders" unique_id=541401221]
+[node name="Label2" type="Label" parent="MarginContainer/VBoxContainer/TabContainer/Volume/Volume Sliders" unique_id=541401221]
 layout_mode = 2
 theme = ExtResource("1_6wm04")
 text = "Music Volume"
 
-[node name="MusicSlider" type="HSlider" parent="MarginContainer/VBoxContainer/TabContainer/Volume/PanelContainer/MarginContainer/VBoxContainer/Volume Sliders" unique_id=2132456881]
+[node name="MusicSlider" type="HSlider" parent="MarginContainer/VBoxContainer/TabContainer/Volume/Volume Sliders" unique_id=2132456881]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 4
@@ -94,27 +82,54 @@ theme = ExtResource("1_6wm04")
 max_value = 1.25
 step = 0.05
 
-[node name="Label3" type="Label" parent="MarginContainer/VBoxContainer/TabContainer/Volume/PanelContainer/MarginContainer/VBoxContainer/Volume Sliders" unique_id=181794607]
+[node name="Label3" type="Label" parent="MarginContainer/VBoxContainer/TabContainer/Volume/Volume Sliders" unique_id=181794607]
 layout_mode = 2
 theme = ExtResource("1_6wm04")
 text = "SFX Volume"
 
-[node name="SFXSlider" type="HSlider" parent="MarginContainer/VBoxContainer/TabContainer/Volume/PanelContainer/MarginContainer/VBoxContainer/Volume Sliders" unique_id=1817231766]
+[node name="SFXSlider" type="HSlider" parent="MarginContainer/VBoxContainer/TabContainer/Volume/Volume Sliders" unique_id=1817231766]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 4
 focus_neighbor_top = NodePath("../MusicSlider")
-focus_neighbor_bottom = NodePath("../../../../../../../Bottom Buttons/MainMenu")
-focus_next = NodePath("../../../../../../../Bottom Buttons/MainMenu")
+focus_neighbor_bottom = NodePath("../../../../Bottom Buttons/MainMenu")
+focus_next = NodePath("../../../../Bottom Buttons/MainMenu")
 focus_previous = NodePath("../MusicSlider")
 theme = ExtResource("1_6wm04")
 max_value = 1.25
 step = 0.05
 
 [node name="Controls" parent="MarginContainer/VBoxContainer/TabContainer" unique_id=800974976 instance=ExtResource("3_6wm04")]
-visible = false
 layout_mode = 2
 metadata/_tab_index = 1
+
+[node name="Video" type="MarginContainer" parent="MarginContainer/VBoxContainer/TabContainer" unique_id=249903788]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/TabContainer/Video" unique_id=1395312874]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/TabContainer/Video/VBoxContainer" unique_id=834757471]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 3
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/TabContainer/Video/VBoxContainer/HBoxContainer" unique_id=415070247]
+layout_mode = 2
+size_flags_horizontal = 2
+text = "Vsync"
+
+[node name="CheckBox" type="CheckBox" parent="MarginContainer/VBoxContainer/TabContainer/Video/VBoxContainer/HBoxContainer" unique_id=1362868584]
+layout_mode = 2
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="MarginContainer/VBoxContainer/TabContainer/Video/VBoxContainer" unique_id=155785209]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/TabContainer/Video/VBoxContainer/HBoxContainer2" unique_id=51065059]
+layout_mode = 2
 
 [node name="Bottom Buttons" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=585321220]
 layout_mode = 2
@@ -139,8 +154,8 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 4
 focus_neighbor_left = NodePath("../MainMenu")
-focus_neighbor_top = NodePath("../../TabContainer/Volume/PanelContainer/MarginContainer/VBoxContainer/Volume Sliders/SFXSlider")
-focus_next = NodePath("../../TabContainer/Volume/PanelContainer/MarginContainer/VBoxContainer/Volume Sliders/MasterSlider")
+focus_neighbor_top = NodePath("../../TabContainer/Volume/Volume Sliders/SFXSlider")
+focus_next = NodePath("../../TabContainer/Volume/Volume Sliders/MasterSlider")
 focus_previous = NodePath("../MainMenu")
 theme = ExtResource("1_6wm04")
 text = "Retry Fight"
@@ -214,9 +229,9 @@ size_flags_vertical = 4
 theme_override_font_sizes/font_size = 32
 text = "Cancel"
 
-[connection signal="value_changed" from="MarginContainer/VBoxContainer/TabContainer/Volume/PanelContainer/MarginContainer/VBoxContainer/Volume Sliders/MasterSlider" to="." method="_on_master_slider_value_changed"]
-[connection signal="value_changed" from="MarginContainer/VBoxContainer/TabContainer/Volume/PanelContainer/MarginContainer/VBoxContainer/Volume Sliders/MusicSlider" to="." method="_on_music_slider_value_changed"]
-[connection signal="value_changed" from="MarginContainer/VBoxContainer/TabContainer/Volume/PanelContainer/MarginContainer/VBoxContainer/Volume Sliders/SFXSlider" to="." method="_on_sfx_slider_value_changed"]
+[connection signal="value_changed" from="MarginContainer/VBoxContainer/TabContainer/Volume/Volume Sliders/MasterSlider" to="." method="_on_master_slider_value_changed"]
+[connection signal="value_changed" from="MarginContainer/VBoxContainer/TabContainer/Volume/Volume Sliders/MusicSlider" to="." method="_on_music_slider_value_changed"]
+[connection signal="value_changed" from="MarginContainer/VBoxContainer/TabContainer/Volume/Volume Sliders/SFXSlider" to="." method="_on_sfx_slider_value_changed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/Bottom Buttons/MainMenu" to="." method="_on_main_menu_pressed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/Bottom Buttons/RetryFight" to="." method="_on_retry_fight_pressed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/Bottom Buttons/Apply1" to="." method="_on_apply_1_pressed"]
