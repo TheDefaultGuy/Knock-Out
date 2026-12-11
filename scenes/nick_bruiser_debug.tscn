@@ -9619,15 +9619,25 @@ callback_mode_process = 0
 tree_root = ExtResource("74_dawdu")
 anim_player = NodePath("../AnimationPlayer")
 parameters/back_to_the_fight/blend_position = -0.00054496527
+parameters/back_to_the_fight/observer = null
 parameters/block/blend_position = Vector2(0, 0)
+parameters/block/observer = null
 parameters/dodge/blend_position = Vector2(0, 0)
+parameters/dodge/observer = null
 parameters/final_hit/blend_position = Vector2(-1.2386009, 2.2694063)
+parameters/final_hit/observer = null
 parameters/get_up/blend_position = -1.0043597
+parameters/get_up/observer = null
 parameters/get_up_failed/blend_position = 0.0
+parameters/get_up_failed/observer = null
 parameters/hit/blend_position = Vector2(1.4105186, 1.3653846)
+parameters/hit/observer = null
 parameters/idle/blend_position = 0.0
+parameters/idle/observer = null
 parameters/knockdown/blend_position = Vector2(-1.0533643, 1.0897703)
+parameters/knockdown/observer = null
 parameters/stun_hit/blend_position = Vector2(-0.9225484, 0.86757994)
+parameters/stun_hit/observer = null
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1565675371]
 unique_name_in_owner = true

@@ -9365,12 +9365,13 @@ texture_filter = 1
 material = ExtResource("2_v64oh")
 sprite_frames = SubResource("SpriteFrames_m0jec")
 animation = &"idle"
+frame = 1
 
 [node name="DefenseComponent" type="Node" parent="." unique_id=2045134485]
 unique_name_in_owner = true
 script = ExtResource("12_qdshv")
-upper_invulnerability = true
-lower_invulnerability = true
+upper_blocking_status = true
+lower_blocking_status = true
 metadata/_custom_type_script = "uid://dq3iqh3osri6o"
 
 [node name="HealthComponent" type="Node" parent="." unique_id=144358405]
@@ -9606,7 +9607,7 @@ time_to_change_state = 8.0
 override_idle_animation = true
 custom_idle_animation = "idle_guard"
 moveset_type = 2
-moveset_array = Array[String](["taunt"])
+moveset_array = Array[String](["taunt", "counter_uppercut"])
 block_behavior = 2
 max_delay_time = 2.0
 metadata/_custom_type_script = "uid://c4q24a656iry7"
@@ -9621,7 +9622,7 @@ time_to_change_state = 6.0
 override_idle_animation = true
 custom_idle_animation = "idle_guard"
 moveset_type = 2
-moveset_array = Array[String](["taunt"])
+moveset_array = Array[String](["taunt", "counter_uppercut"])
 block_behavior = 2
 min_delay_time = 0.5
 max_delay_time = 2.0
@@ -9681,15 +9682,25 @@ callback_mode_process = 0
 tree_root = ExtResource("62_v64oh")
 anim_player = NodePath("../AnimationPlayer")
 parameters/back_to_the_fight/blend_position = -0.00054496527
+parameters/back_to_the_fight/observer = null
 parameters/block/blend_position = Vector2(0, 0)
+parameters/block/observer = null
 parameters/dodge/blend_position = Vector2(0, 0)
+parameters/dodge/observer = null
 parameters/final_hit/blend_position = Vector2(-1.2386009, 2.2694063)
+parameters/final_hit/observer = null
 parameters/get_up/blend_position = -1.0043597
+parameters/get_up/observer = null
 parameters/get_up_failed/blend_position = 0.0
+parameters/get_up_failed/observer = null
 parameters/hit/blend_position = Vector2(1.4105186, 1.3653846)
+parameters/hit/observer = null
 parameters/idle/blend_position = 0.0
+parameters/idle/observer = null
 parameters/knockdown/blend_position = Vector2(-1.0533643, 1.0897703)
+parameters/knockdown/observer = null
 parameters/stun_hit/blend_position = Vector2(-0.9225484, 0.86757994)
+parameters/stun_hit/observer = null
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1565675371]
 unique_name_in_owner = true
