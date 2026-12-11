@@ -25,6 +25,7 @@ buses/default_bus_layout="uid://dcttlqxn8r0fe"
 
 FightSignals="*uid://gxuvijllc8s4"
 Dialogic="*uid://ds2q0uclmolvu"
+DeviceDetector="*uid://x6i1b2n324ro"
 
 [dialogic]
 
