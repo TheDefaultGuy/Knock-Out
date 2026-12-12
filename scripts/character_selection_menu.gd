@@ -5,7 +5,9 @@ var arena_scene = load("uid://b2o12w57mpc12")
 var RICK_BRUISER = load("uid://c4mjuykvitlyo")
 var NICK_BRUISER = load("uid://7858o2inqkak")
 var NICK_BRUISER_DEBUG = load("uid://ci641r2v5mxlg")
-@onready var button: Button = $MarginContainer/HBoxContainer/VBoxContainer/Button
+
+@onready var settings: Control = %Settings
+@onready var button: Button = %Button
 
 func _ready() -> void:
 	SettingsManager.load_settings(self)
@@ -14,7 +16,8 @@ func _ready() -> void:
 		#SceneChanger.change_scene(arena_scene, self)
 		#FightValues.reset_everything()
 		#return
-
+	settings.retry_fight.visible = false
+	settings.visible = false
 
 func _on_button_pressed() -> void: # Nick
 	SceneChanger.change_to_arena(NICK_BRUISER, self, false)
@@ -34,3 +37,7 @@ func _on_button_3_pressed() -> void:
 
 func _on_button_4_pressed() -> void:
 	DemoFileManager._load_demo(self)
+
+
+func _on_settings_pressed() -> void:
+	settings.visible = true

@@ -71,7 +71,6 @@ func _ready() -> void:
 	rng_index.visible = OS.is_debug_build() and !OS.has_feature("mobile")
 	accumulation_timer = TimerCreator.create_timer_and_add_as_child("Acc Timer", true, ACCUMULATION_WAIT_TIME, false, self)
 	accumulation_timer.timeout.connect(_on_timer_timeout)
-	
 
 
 # Called when the node enters the scene tree for the first time.
@@ -109,7 +108,7 @@ func _on_timer_timeout() -> void:
 
 static func update_player_damage_label(amount : float) -> void:
 	player_damage.text = str(snappedf(amount, 0.01))
-	
+
 static func update_enemy_damage_label(amount : float) -> void:
 	enemy_damage.text = str(snappedf(amount, 0.01))
 
@@ -135,19 +134,22 @@ static func handle_health_change_player(hp_value : float) -> void:
 	animate_bar(player_back_bar, HP_BAR_TWEEN_DURATION_LONG, hp_value)
 
 static func handle_health_change_enemy(hp_value : float) -> void:
-	if enemy_front_bar.value < hp_value:
+	
+	# Don't Tween if the it's a knockdown.
+	if hp_value == 0.0 or Arena.enemy_node.is_knocked_down == true:
+		enemy_front_bar.value = 0.0
+		await enemy_front_bar.get_tree().create_timer(0.2).timeout
+		animate_bar(enemy_back_bar, 1.0, 0.0)
+		return
+	
+	elif enemy_front_bar.value < hp_value:
 		animate_bar(enemy_back_bar, HP_BAR_TWEEN_DURATION_SHORT, hp_value)
 		
 		await enemy_front_bar.get_tree().create_timer(0.1).timeout
 		animate_bar(enemy_front_bar, HP_BAR_TWEEN_DURATION_KNOCKDOWN, hp_value)
 		return
 	
-	# Don't Tween if the it's a knockdown.
-	if hp_value == 0.0:
-		enemy_front_bar.value = hp_value
-		await enemy_front_bar.get_tree().create_timer(0.2).timeout
-		animate_bar(enemy_back_bar, 1.0, Arena.enemy_node.health_component.hp)
-		return
+	
 	
 	animate_bar(enemy_front_bar, HP_BAR_TWEEN_DURATION_SHORT, hp_value)
 	

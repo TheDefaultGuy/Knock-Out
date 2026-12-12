@@ -8,46 +8,25 @@ var action_event_index : int = 0
 const MNK_EVENT_INDEX : int = 0
 const CONTROLLER_EVENT_INDEX : int = 1
 
-const CONTROLLER_LABELS: Dictionary = {
-	JoyButton.JOY_BUTTON_A: "A",
-	JoyButton.JOY_BUTTON_B: "B",
-	JoyButton.JOY_BUTTON_X: "X",
-	JoyButton.JOY_BUTTON_Y: "Y",
-	JoyButton.JOY_BUTTON_LEFT_SHOULDER: "LB",
-	JoyButton.JOY_BUTTON_RIGHT_SHOULDER: "RB",
-	JoyButton.JOY_BUTTON_LEFT_STICK: "L3",
-	JoyButton.JOY_BUTTON_RIGHT_STICK: "R3",
-	JoyButton.JOY_BUTTON_DPAD_UP: "↑",
-	JoyButton.JOY_BUTTON_DPAD_DOWN: "↓",
-	JoyButton.JOY_BUTTON_DPAD_LEFT: "←",
-	JoyButton.JOY_BUTTON_DPAD_RIGHT: "→",
-	JoyButton.JOY_BUTTON_START: "Start",
-	JoyButton.JOY_BUTTON_GUIDE: "Select"
-}
-
-const MOUSE_LABELS: Dictionary = {
-	MouseButton.MOUSE_BUTTON_LEFT: "Mouse 1",
-	MouseButton.MOUSE_BUTTON_RIGHT: "Mouse 2",
-	MouseButton.MOUSE_BUTTON_MIDDLE: "Mouse 3",
-	MouseButton.MOUSE_BUTTON_XBUTTON1: "Mouse 4",
-	MouseButton.MOUSE_BUTTON_XBUTTON2: "Mouse 5",
-	MouseButton.MOUSE_BUTTON_WHEEL_UP: "MWheel Up",
-	MouseButton.MOUSE_BUTTON_WHEEL_DOWN: "MWheel Down",
-}
+var controller_icon : ControllerIconTexture
 
 func _ready() -> void:
 	toggle_mode = true
 	#_toggled(false)
+	controller_icon = ControllerIconTexture.new()
+	update_input_labels()
+
 
 func _toggled(toggled_on: bool) -> void:
 	
 	
 	# Don't run the function if the action hasn't been set OR if an action with that name doesn't exist in the InputMap.
 	if action.is_empty() == true or InputMap.has_action(StringName(action)) == false:
-		print("EMPTY: ", action)
 		return
 	
 	if toggled_on == true:
+		
+		controller_icon.path = ""
 		text = "Press Key..."
 		disabled = true
 		#mouse_filter = Control.MOUSE_FILTER_PASS
@@ -57,53 +36,8 @@ func _toggled(toggled_on: bool) -> void:
 		text = "Unassigned"
 		return
 		
-	
-	var input_event : InputEvent = InputMap.action_get_events(action)[action_event_index]
-	
-	change_label(input_event)
+	update_input_labels()
 
-func change_label(input_event : InputEvent) -> void:
-	
-	print("change_label: ", input_event)
-	
-	match input_event:
-	
-	# Checks if the input event was a controller button press.
-		_ when input_event is InputEventJoypadButton:
-			if CONTROLLER_LABELS.has(input_event.button_index) == true:
-				text = CONTROLLER_LABELS[input_event.button_index]
-			else:
-				text = "Button " + str(input_event.button_index)
-		
-		# Checks if the input event was a keyboard key press.
-		_ when input_event is InputEventKey:
-			if input_event.physical_keycode != 0:
-				text = OS.get_keycode_string(input_event.physical_keycode)
-			else:
-				text = OS.get_keycode_string(input_event.keycode)
-		
-		# Checks if the input event was a mouse button press.
-		_ when input_event is InputEventMouseButton:
-			
-			text = MOUSE_LABELS[input_event.button_index]
-			#match input_event.button_index:
-				#MouseButton.MOUSE_BUTTON_LEFT:
-					#text = MOUSE_LABELS[MouseButton.MOUSE_BUTTON_LEFT]
-					#
-				#MouseButton.MOUSE_BUTTON_RIGHT:
-					#text = MOUSE_LABELS[MouseButton.MOUSE_BUTTON_RIGHT]
-					#
-				#MouseButton.MOUSE_BUTTON_MIDDLE:
-					#text = MOUSE_LABELS[MouseButton.MOUSE_BUTTON_MIDDLE]
-					#
-				#MouseButton.MOUSE_BUTTON_XBUTTON1:
-					#text = MOUSE_LABELS[MouseButton.MOUSE_BUTTON_XBUTTON1]
-					#
-				#MouseButton.MOUSE_BUTTON_XBUTTON2:
-					#text = MOUSE_LABELS[MouseButton.MOUSE_BUTTON_XBUTTON2]
-				#_:
-					#text = "ERROR"
-	return
 
 func _input(event: InputEvent) -> void:
 	
@@ -133,12 +67,12 @@ func _input(event: InputEvent) -> void:
 		button_pressed = false
 		disabled = false
 		#mouse_filter = Control.MOUSE_FILTER_STOP
-		release_focus()
+		#release_focus()
+		update_input_labels()
 		return
 
 func update_input_labels() -> void:
-	var input_event_array : Array[InputEvent] = InputMap.action_get_events(action)
-	if input_event_array.is_empty() == true:
-		return
-	change_label(input_event_array[MNK_EVENT_INDEX])
-	print(input_event_array[MNK_EVENT_INDEX])
+	controller_icon.path = action
+	text = ""
+	icon = controller_icon
+	return

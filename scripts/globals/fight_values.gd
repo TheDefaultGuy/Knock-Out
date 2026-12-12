@@ -103,7 +103,8 @@ static var stars_used : int = 0
 
 ## Keeps track of the amount of star punches the [Player] has used.
 ## Used mainly by the [InstantKDComponent].
-var star_punches_landed : int = 0
+static var star_punches_landed : int = 0
+
 #endregion
 
 func _ready() -> void:

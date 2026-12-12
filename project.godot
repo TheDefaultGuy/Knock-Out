@@ -25,7 +25,6 @@ buses/default_bus_layout="uid://dcttlqxn8r0fe"
 
 FightSignals="*uid://gxuvijllc8s4"
 Dialogic="*res://addons/dialogic/Core/DialogicGameHandler.gd"
-DeviceDetector="*uid://x6i1b2n324ro"
 LivePaletteRuntime="*res://addons/live_palette/palette_runtime.gd"
 ControllerIcons="*res://addons/controller_icons/ControllerIcons.gd"
 
@@ -87,6 +86,7 @@ folder_colors={
 "res://addons/": "gray",
 "res://animation/": "purple",
 "res://assets/": "orange",
+"res://live_palette/": "gray",
 "res://scripts/": "blue",
 "res://scripts/classes/": "red",
 "res://scripts/components/": "gray",
@@ -94,7 +94,8 @@ folder_colors={
 "res://scripts/resources/": "green",
 "res://scripts/shaders/": "pink",
 "res://scripts/states/": "yellow",
-"res://scripts/ui/": "green"
+"res://scripts/ui/": "green",
+"res://themes/": "green"
 }
 
 [global_group]
@@ -553,6 +554,14 @@ block={
 "location": 0,
 "echo": false,
 "script": null
+), Object(InputEventJoypadButton,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": -1,
+"button_index": 2,
+"pressure": 0.0,
+"pressed": true,
+"script": null
 )]
 }
 block_upper={
@@ -598,26 +607,13 @@ pause={
 "location": 0,
 "echo": false,
 "script": null
-)]
-}
-save={
-"deadzone": 0.2,
-"events": [Object(InputEventKey,
+), Object(InputEventJoypadButton,
 "resource_local_to_scene": false,
 "resource_name": "",
 "device": -1,
-"window_id": 0,
-"alt_pressed": false,
-"shift_pressed": false,
-"ctrl_pressed": false,
-"meta_pressed": false,
-"pressed": false,
-"keycode": 0,
-"physical_keycode": 4194312,
-"key_label": 0,
-"unicode": 0,
-"location": 0,
-"echo": false,
+"button_index": 4,
+"pressure": 0.0,
+"pressed": true,
 "script": null
 )]
 }

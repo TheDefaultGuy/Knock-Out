@@ -8,8 +8,14 @@ class_name FightLogicComponent extends Node
 const RESULTS_SCREEN = preload("uid://b4unduv261ia0")
 const CHARACTER_SELECTION_MENU = preload("uid://bvyokq5qbudmq")
 
+## Stores which number Animation the KD count is at.
 var kd_count : int = 1
+
+## Stores whether the KO Count is stopped.
 var stop_count : bool = false
+
+## Stores whether the KO Count is paused or not.
+var pause_count : bool = false
 
 @onready var time_keeper: TimeKeeper = %TimeKeeper
 
@@ -27,6 +33,11 @@ func _ready() -> void:
 
 func next_count(anim_name : StringName) -> void:
 	
+	# If the ko count has been paused,
+	# then wait for the pause signal before playing the next count animation
+	if pause_count == true:
+		await FightSignals.pause_ko_count_signal
+	
 	if anim_name.is_valid_int() == false:
 		return
 	if stop_count == true:
@@ -39,6 +50,7 @@ func next_count(anim_name : StringName) -> void:
 func start_ko_count() -> void:
 	kd_count = 1
 	stop_count = false
+	pause_count = false
 	# If the fight's still going, play the regular KO count animation.
 	if FightValues.is_fight_over == false:
 		print_rich("[b]🧠 Fight Logic Component:[/b] Starting KO count...")
@@ -51,15 +63,13 @@ func start_ko_count() -> void:
 
 ## Pauses the KO count animation. Used for failed get ups.
 func pause_ko_count() -> void:
-	if animation_player.is_playing() == true:
-		animation_player.pause()
-	
-	elif animation_player.is_playing() == false:
-		animation_player.play()
+	pause_count = !pause_count
+
 
 ## Stops the KO Count animation.
 func stop_ko_count() -> void:
 	stop_count = true
+	pause_count = false
 	# Waits a little to avoid cutting the voicelines.
 	await get_tree().create_timer(1.5).timeout
 	animation_player.play("RESET")

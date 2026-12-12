@@ -17,6 +17,10 @@ static var sfx_library : Dictionary[String, AudioStream] = {
 	"hardhit" : preload("uid://dl0bea167qcbf"),
 }
 
+func _init() -> void:
+	FightSignals.star_awarded_signal.connect(SFXPlayer.play_sound_effect.bind(SFXPlayer.sfx_library["star_awarded"], self))
+	FightSignals.resume_fighting_signal.connect(SFXPlayer.play_sound_effect.bind(SFXPlayer.sfx_library["fight"], self))
+
 ## Static function that plays the given sound effect by creating an Audio Stream Player Node,
 ## playing the sound effect with it, then queue_freeing it once it finishes playing.
 static func play_sound_effect(sound_effect : AudioStream, calling_node : Node):

@@ -187,7 +187,7 @@ func check_for_instant_knockdown(damage_amount : float, punch_height : int) -> b
 				return run_required_checks(stored_conditions, punch_height)
 				
 		KDConditionTypeEnum.STAR_PUNCHES_RECEIVED:
-			if FightSignals.star_punches_landed >= stored_conditions.star_punches_received:
+			if FightValues.star_punches_landed >= stored_conditions.star_punches_received:
 				return run_required_checks(stored_conditions, punch_height)
 				
 		KDConditionTypeEnum.KNOCKDOWNS_BEFORE_ROUND_TIME:

@@ -13,6 +13,12 @@ static var volume_settings : Dictionary[String, float] = {
 ## Dictionary that holds the input bindings for each action.
 static var input_settings : Dictionary[StringName, Array] = {}
 
+## Dictionary that holds the input bindings for each action.
+static var display_settings : Dictionary[StringName, Variant] = {
+	"vsync" : null,
+	"max_fps" : null,
+	"display_mode" : null,
+}
 
 static func save_settings() -> void:
 	
@@ -29,9 +35,12 @@ static func save_settings() -> void:
 	for action in InputMap.get_actions():
 		config.set_value("Input Mapping", action, input_settings[action])
 	
+	for setting in display_settings.keys():
+		config.set_value("Display", setting, display_settings[setting])
+	
 	config.save(SAVE_PATH)
 
-static func load_settings(_calling_node : Node) -> void:
+static func load_settings(calling_node : Node) -> void:
 	
 	input_settings.clear()
 	
@@ -63,17 +72,20 @@ static func load_settings(_calling_node : Node) -> void:
 				return
 	
 	for volume in volume_settings.keys():
-		volume_settings[volume] = config.get_value("Volume", volume, [])
+		volume_settings[volume] = config.get_value("Volume", volume)
 	
 	for action in InputMap.get_actions():
-		input_settings[action] = config.get_value("Input Mapping", action, [])
-		
+		input_settings[action] = config.get_value("Input Mapping", action)
+	
+	for setting in display_settings.keys():
+		display_settings[setting] = config.get_value("Display", setting)
+	
 	print_rich("[b]Settings Manager: [/b]Successfully loaded settings file.")
 	
 	_apply_saved_settings()
 	_apply_saved_input_map()
 	
-	#calling_node.get_tree().call_group("InputRemapButton", "update_input_labels")
+	calling_node.get_tree().call_group("InputRemapButton", "update_input_labels")
 	
 	return 
 
@@ -82,6 +94,10 @@ static func _update_stored_settings() -> void:
 	volume_settings["master_volume"] = AudioServer.get_bus_volume_linear(AudioServer.get_bus_index("Master"))
 	volume_settings["music_volume"] = AudioServer.get_bus_volume_linear(AudioServer.get_bus_index("Music"))
 	volume_settings["sfx_volume"] = AudioServer.get_bus_volume_linear(AudioServer.get_bus_index("SFX"))
+	
+	display_settings["vsync"] = DisplayServer.window_get_vsync_mode()
+	display_settings["max_fps"] = Engine.max_fps
+	display_settings["display_mode"] = DisplayServer.window_get_mode()
 
 static func _update_stored_input_map() -> void:
 	var input_map_dict : Dictionary[StringName, Array] = {}
@@ -108,45 +124,12 @@ static func _apply_saved_input_map() -> void:
 	
 	return
 
-	
-	## 1. Rebuild the physical input events from the saved plain data data structures
-	#if received_data.has("raw_input_events"):
-	#	var loaded_events: Dictionary = received_data["raw_input_events"]
-	#	
-	#	for action_name in loaded_events:
-	#		if not InputMap.has_action(action_name):
-	#			continue
-	#			
-	#		InputMap.action_erase_events(action_name)
-	#		
-	#		for event_data in loaded_events[action_name]:
-	#			var new_event: InputEvent = null
-	#			
-	#			match event_data.get("type", ""):
-	#				"key":
-	#					new_event = InputEventKey.new()
-	#					new_event.keycode = event_data["keycode"]
-	#					new_event.physical_keycode = event_data["physical_keycode"]
-	#					
-	#				"mouse":
-	#					new_event = InputEventMouseButton.new()
-	#					new_event.button_index = event_data["button_index"]
-	#					
-	#				"joy_button":
-	#					new_event = InputEventJoypadButton.new()
-	#					new_event.button_index = event_data["button_index"]
-	#					
-	#				"joy_motion":
-	#					new_event = InputEventJoypadMotion.new()
-	#					new_event.axis = event_data["axis"]
-	#					new_event.axis_value = event_data["axis_value"]
-	#					
-	#			if new_event:
-	#				InputMap.action_add_event(action_name, new_event)
-
-
 ## Applies of all the settings that were in the settings json file.
 static func _apply_saved_settings() -> void:
 	AudioServer.set_bus_volume_linear(AudioServer.get_bus_index("Master"), volume_settings["master_volume"])
 	AudioServer.set_bus_volume_linear(AudioServer.get_bus_index("Music"), volume_settings["music_volume"])
 	AudioServer.set_bus_volume_linear(AudioServer.get_bus_index("SFX"), volume_settings["sfx_volume"])
+	
+	DisplayServer.window_set_vsync_mode(display_settings["vsync"])
+	Engine.max_fps = display_settings["max_fps"]
+	DisplayServer.window_set_mode(display_settings["display_mode"])

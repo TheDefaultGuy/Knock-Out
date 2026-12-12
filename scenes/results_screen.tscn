@@ -68,5 +68,19 @@ size_flags_stretch_ratio = 4.85
 mouse_filter = 2
 theme = ExtResource("1_j5vbe")
 
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1990307968]
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.06666667, 0.18431373, 0.17254902, 1)
+metadata/_live_palette_bindings = {
+"color": "4r612"
+}
+
 [connection signal="pressed" from="MarginContainer/VBoxContainer/MainMenu" to="." method="_on_main_menu_pressed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/Demo" to="." method="_on_demo_pressed"]

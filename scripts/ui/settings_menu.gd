@@ -13,20 +13,31 @@ const RESOLUTIONS : Array = [Vector2i(1280, 720), Vector2i(1600, 900), Vector2i(
 @onready var sfx_slider: HSlider = %SFXSlider
 @onready var main_menu: Button = %MainMenu
 @onready var retry_fight: Button = %RetryFight
-@onready var resolution: OptionButton = %Resolution
+
+
+@onready var v_sync: CheckBox = %VSync
+@onready var display_mode: OptionButton = %DisplayMode
+@onready var max_fps: SpinBox = %"Max FPS"
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	
+	SettingsManager.load_settings(self)
+	update_ui_values()
+	
+func update_ui_values() -> void:
 	master_slider.value = AudioServer.get_bus_volume_linear(AudioServer.get_bus_index("Master"))
 	music_slider.value = AudioServer.get_bus_volume_linear(AudioServer.get_bus_index("Music"))
 	sfx_slider.value = AudioServer.get_bus_volume_linear(AudioServer.get_bus_index("SFX"))
 	master_slider.grab_focus()
 	
-	SettingsManager.load_settings(self)
+	v_sync.button_pressed = DisplayServer.window_get_vsync_mode()
+	display_mode.selected = display_mode.get_item_index(DisplayServer.window_get_mode())
+	max_fps.value = Engine.max_fps
 	
-	resolution.clear()
-	for entry in RESOLUTIONS:
-		resolution.add_item(str(entry.x) + "×" + str(entry.y))
+	#resolution.clear()
+	#for entry in RESOLUTIONS:
+	#	resolution.add_item(str(entry.x) + "×" + str(entry.y))
 	
 
 func _on_master_slider_value_changed(value: float) -> void:
@@ -53,7 +64,7 @@ func _on_apply_2_pressed() -> void:
 
 func _on_load_pressed() -> void:
 	SettingsManager.load_settings(self)
-
+	update_ui_values()
 
 func _on_display_mode_item_selected(index: int) -> void:
 	match index:

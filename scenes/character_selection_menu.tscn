@@ -4,7 +4,64 @@
 [ext_resource type="Theme" uid="uid://bgk4otdmdgcw3" path="res://themes/general_ui_theme.tres" id="1_npab4"]
 [ext_resource type="Texture2D" uid="uid://2dpi7133uaol" path="res://assets/nick_portrait.png" id="2_qma75"]
 [ext_resource type="Texture2D" uid="uid://caf00njq2f2j4" path="res://assets/rick_portrait.png" id="3_npab4"]
-[ext_resource type="Texture2D" uid="uid://g11ebud3tjcc" path="res://assets/controller scheme.svg" id="4_qma75"]
+[ext_resource type="PackedScene" uid="uid://dsg5jx2pjrhbg" path="res://scenes/settings.tscn" id="6_5cgid"]
+[ext_resource type="Script" uid="uid://cl0p0p2yp6h08" path="res://addons/controller_icons/objects/ControllerIconTexture.gd" id="6_kxokm"]
+
+[sub_resource type="Texture2D" id="Texture2D_5cgid"]
+resource_local_to_scene = false
+resource_name = ""
+script = ExtResource("6_kxokm")
+path = "left_punch"
+metadata/_custom_type_script = "uid://cl0p0p2yp6h08"
+
+[sub_resource type="Texture2D" id="Texture2D_p8lu4"]
+resource_local_to_scene = false
+resource_name = ""
+script = ExtResource("6_kxokm")
+path = "right_punch"
+metadata/_custom_type_script = "uid://cl0p0p2yp6h08"
+
+[sub_resource type="Texture2D" id="Texture2D_lllg3"]
+resource_local_to_scene = false
+resource_name = ""
+script = ExtResource("6_kxokm")
+path = "up"
+metadata/_custom_type_script = "uid://cl0p0p2yp6h08"
+
+[sub_resource type="Texture2D" id="Texture2D_4r612"]
+resource_local_to_scene = false
+resource_name = ""
+script = ExtResource("6_kxokm")
+path = "left"
+metadata/_custom_type_script = "uid://cl0p0p2yp6h08"
+
+[sub_resource type="Texture2D" id="Texture2D_1budy"]
+resource_local_to_scene = false
+resource_name = ""
+script = ExtResource("6_kxokm")
+path = "right"
+metadata/_custom_type_script = "uid://cl0p0p2yp6h08"
+
+[sub_resource type="Texture2D" id="Texture2D_frhkx"]
+resource_local_to_scene = false
+resource_name = ""
+script = ExtResource("6_kxokm")
+path = "down"
+metadata/_custom_type_script = "uid://cl0p0p2yp6h08"
+
+[sub_resource type="Texture2D" id="Texture2D_l4765"]
+resource_local_to_scene = false
+resource_name = ""
+script = ExtResource("6_kxokm")
+path = "block"
+metadata/_custom_type_script = "uid://cl0p0p2yp6h08"
+
+[sub_resource type="Texture2D" id="Texture2D_b8442"]
+resource_local_to_scene = false
+resource_name = ""
+script = ExtResource("6_kxokm")
+path = "star_punch"
+metadata/_custom_type_script = "uid://cl0p0p2yp6h08"
 
 [node name="CharacterSelect" type="Control" unique_id=1479655235]
 layout_mode = 3
@@ -13,43 +70,11 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
+size_flags_horizontal = 4
+size_flags_vertical = 4
 mouse_filter = 1
 theme = ExtResource("1_npab4")
 script = ExtResource("1_1aubv")
-
-[node name="TextureRect" type="TextureRect" parent="." unique_id=1008836303]
-layout_mode = 0
-offset_left = 289.0
-offset_top = 369.0
-offset_right = 1136.9791
-offset_bottom = 844.24097
-scale = Vector2(0.7511978, 0.7511978)
-theme = ExtResource("1_npab4")
-texture = ExtResource("4_qma75")
-expand_mode = 5
-stretch_mode = 5
-
-[node name="ColorRect" type="ColorRect" parent="." unique_id=792568519]
-visible = false
-z_index = -1
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0.19607843, 0.0627451, 0.0627451, 1)
-
-[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1188287198]
-visible = false
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1447477549]
 layout_mode = 0
@@ -71,21 +96,11 @@ size_flags_horizontal = 3
 size_flags_stretch_ratio = 3.98
 theme = ExtResource("1_npab4")
 
-[node name="Label" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=1765992356]
-layout_mode = 2
-size_flags_horizontal = 4
-theme = ExtResource("1_npab4")
-text = "Choose your opponent:"
-horizontal_alignment = 1
-vertical_alignment = 1
-
 [node name="Button" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=378937222]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 4
 size_flags_stretch_ratio = 0.66
-focus_neighbor_bottom = NodePath("../Button2")
-focus_next = NodePath("../Button2")
-focus_previous = NodePath("../Button4")
 theme = ExtResource("1_npab4")
 text = "Nick Bruiser
 (For Experienced Punch-Out Players)"
@@ -95,9 +110,6 @@ icon = ExtResource("2_qma75")
 layout_mode = 2
 size_flags_stretch_ratio = 0.66
 focus_neighbor_top = NodePath("../Button")
-focus_neighbor_bottom = NodePath("../Button3")
-focus_next = NodePath("../Button3")
-focus_previous = NodePath("../Button")
 theme = ExtResource("1_npab4")
 text = "Rick Bruiser
 (For players new to Punch-Out)"
@@ -105,34 +117,237 @@ icon = ExtResource("3_npab4")
 
 [node name="Button3" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=59943846]
 layout_mode = 2
-focus_neighbor_top = NodePath("../Button2")
-focus_neighbor_bottom = NodePath("../Button4")
-focus_next = NodePath("../Button4")
-focus_previous = NodePath("../Button2")
 theme = ExtResource("1_npab4")
 text = "Nick Bruiser (Hard)
 (Nick Bruiser but only the more complicated phases)"
 icon = ExtResource("2_qma75")
 
-[node name="Control2" type="Control" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=1550732919]
+[node name="GridContainer" type="GridContainer" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=408493969]
 layout_mode = 2
+size_flags_horizontal = 4
 size_flags_vertical = 3
-size_flags_stretch_ratio = 14.69
-mouse_filter = 2
 theme = ExtResource("1_npab4")
+columns = 3
 
-[node name="Button4" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=89235711]
-custom_minimum_size = Vector2(0, 68.33)
+[node name="InputBinding" type="HBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/GridContainer" unique_id=1383765910]
 layout_mode = 2
 size_flags_horizontal = 0
+size_flags_vertical = 4
+theme_override_constants/separation = 4
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/HBoxContainer/VBoxContainer/GridContainer/InputBinding" unique_id=940918983]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 4
+texture = SubResource("Texture2D_5cgid")
+expand_mode = 5
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer/GridContainer/InputBinding" unique_id=969155040]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Left Punch"
+minimum_font_size = 24
+maximum_font_size = 48
+
+[node name="InputBinding2" type="HBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/GridContainer" unique_id=1563304229]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+theme_override_constants/separation = 4
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/HBoxContainer/VBoxContainer/GridContainer/InputBinding2" unique_id=1443079582]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 4
+texture = SubResource("Texture2D_p8lu4")
+expand_mode = 5
+stretch_mode = 4
+
+[node name="Label" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer/GridContainer/InputBinding2" unique_id=1303757661]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Right Punch"
+minimum_font_size = 24
+maximum_font_size = 48
+
+[node name="InputBinding3" type="HBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/GridContainer" unique_id=535783113]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+theme_override_constants/separation = 4
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/HBoxContainer/VBoxContainer/GridContainer/InputBinding3" unique_id=2094603364]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 4
+texture = SubResource("Texture2D_lllg3")
+expand_mode = 5
+stretch_mode = 4
+
+[node name="Label" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer/GridContainer/InputBinding3" unique_id=1950419644]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Modify Height"
+minimum_font_size = 24
+maximum_font_size = 48
+
+[node name="InputBinding5" type="HBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/GridContainer" unique_id=1526673713]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+theme_override_constants/separation = 4
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/HBoxContainer/VBoxContainer/GridContainer/InputBinding5" unique_id=551002882]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 4
+texture = SubResource("Texture2D_4r612")
+expand_mode = 5
+stretch_mode = 4
+
+[node name="Label" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer/GridContainer/InputBinding5" unique_id=230896531]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Dodge Right"
+minimum_font_size = 24
+maximum_font_size = 48
+
+[node name="InputBinding6" type="HBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/GridContainer" unique_id=1250352463]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+theme_override_constants/separation = 4
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/HBoxContainer/VBoxContainer/GridContainer/InputBinding6" unique_id=1205871102]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 4
+texture = SubResource("Texture2D_1budy")
+expand_mode = 5
+stretch_mode = 4
+
+[node name="Label" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer/GridContainer/InputBinding6" unique_id=1749470599]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Dodge Right"
+minimum_font_size = 24
+maximum_font_size = 48
+
+[node name="InputBinding4" type="HBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/GridContainer" unique_id=2035838971]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+theme_override_constants/separation = 4
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/HBoxContainer/VBoxContainer/GridContainer/InputBinding4" unique_id=645290584]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 4
+texture = SubResource("Texture2D_frhkx")
+expand_mode = 5
+stretch_mode = 4
+
+[node name="Label" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer/GridContainer/InputBinding4" unique_id=1179578659]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Duck"
+minimum_font_size = 24
+maximum_font_size = 48
+
+[node name="InputBinding7" type="HBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/GridContainer" unique_id=359104047]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+theme_override_constants/separation = 4
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/HBoxContainer/VBoxContainer/GridContainer/InputBinding7" unique_id=2024959716]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 4
+texture = SubResource("Texture2D_l4765")
+expand_mode = 5
+stretch_mode = 4
+
+[node name="Label" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer/GridContainer/InputBinding7" unique_id=362117006]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Block"
+minimum_font_size = 24
+maximum_font_size = 48
+
+[node name="InputBinding8" type="HBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/GridContainer" unique_id=1424955259]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+theme_override_constants/separation = 4
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/HBoxContainer/VBoxContainer/GridContainer/InputBinding8" unique_id=284544616]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 4
+texture = SubResource("Texture2D_b8442")
+expand_mode = 5
+stretch_mode = 4
+
+[node name="Label" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer/GridContainer/InputBinding8" unique_id=594945825]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Star Punch"
+minimum_font_size = 24
+maximum_font_size = 48
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=2054916075]
+layout_mode = 2
 size_flags_vertical = 8
-focus_neighbor_top = NodePath("../Button3")
-focus_next = NodePath("../Button")
-focus_previous = NodePath("../Button3")
+
+[node name="Demo" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2" unique_id=89235711]
+custom_minimum_size = Vector2(0, 68.33)
+layout_mode = 2
+size_flags_horizontal = 2
+size_flags_vertical = 8
+focus_neighbor_right = NodePath("../SettingsButton")
 theme = ExtResource("1_npab4")
 text = "Play recorded demo"
+
+[node name="SettingsButton" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2" unique_id=1550596258]
+custom_minimum_size = Vector2(0, 68.33)
+layout_mode = 2
+size_flags_horizontal = 10
+size_flags_vertical = 8
+focus_neighbor_left = NodePath("../Demo")
+theme = ExtResource("1_npab4")
+text = "Settings"
+
+[node name="Settings" parent="." unique_id=1582738359 instance=ExtResource("6_5cgid")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1034065205]
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.06666667, 0.18431373, 0.17254902, 1)
+metadata/_live_palette_bindings = {
+"color": "4r612"
+}
 
 [connection signal="pressed" from="MarginContainer/HBoxContainer/VBoxContainer/Button" to="." method="_on_button_pressed"]
 [connection signal="pressed" from="MarginContainer/HBoxContainer/VBoxContainer/Button2" to="." method="_on_button_2_pressed"]
 [connection signal="pressed" from="MarginContainer/HBoxContainer/VBoxContainer/Button3" to="." method="_on_button_3_pressed"]
-[connection signal="pressed" from="MarginContainer/HBoxContainer/VBoxContainer/Button4" to="." method="_on_button_4_pressed"]
+[connection signal="pressed" from="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/Demo" to="." method="_on_button_4_pressed"]
+[connection signal="pressed" from="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/SettingsButton" to="." method="_on_settings_pressed"]

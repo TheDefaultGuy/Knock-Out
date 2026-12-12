@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bj8nea7mg1hsi"]
 
 [ext_resource type="Script" uid="uid://c7he3uglxhsv2" path="res://scripts/ui/arena_ui.gd" id="1_q80ng"]
+[ext_resource type="FontFile" uid="uid://dfv6oivt4mxxa" path="res://assets/fonts/RobotoSlab-Black.ttf" id="2_q80ng"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_q80ng"]
 font_size = 32
@@ -40,9 +41,13 @@ base_scale = 3.0
 font_size = 45
 
 [sub_resource type="LabelSettings" id="LabelSettings_t4otl"]
+font = ExtResource("2_q80ng")
 font_size = 420
 outline_size = 16
 outline_color = Color(0, 0, 0, 1)
+metadata/_live_palette_bindings = {
+"font_color": "qmfcp"
+}
 
 [sub_resource type="LabelSettings" id="LabelSettings_f37jm"]
 font_size = 59
@@ -283,7 +288,6 @@ size_flags_horizontal = 8
 size_flags_vertical = 0
 text = "0'00\"000"
 label_settings = SubResource("LabelSettings_01yfm")
-horizontal_alignment = 2
 
 [node name="KO" type="Label" parent="MarginContainer" unique_id=636008840]
 unique_name_in_owner = true
