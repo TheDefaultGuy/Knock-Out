@@ -26,6 +26,8 @@ buses/default_bus_layout="uid://dcttlqxn8r0fe"
 FightSignals="*uid://gxuvijllc8s4"
 Dialogic="*res://addons/dialogic/Core/DialogicGameHandler.gd"
 DeviceDetector="*uid://x6i1b2n324ro"
+LivePaletteRuntime="*res://addons/live_palette/palette_runtime.gd"
+ControllerIcons="*res://addons/controller_icons/ControllerIcons.gd"
 
 [dialogic]
 
@@ -71,12 +73,13 @@ audio/channel_defaults={
 
 [display]
 
+window/size/resizable=false
+window/size/maximize_disabled=true
 window/stretch/mode="canvas_items"
-window/stretch/aspect="expand"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/dialogic/plugin.cfg", "res://addons/scene-graphs/plugin.cfg")
+enabled=PackedStringArray("res://addons/controller_icons/plugin.cfg", "res://addons/dialogic/plugin.cfg", "res://addons/live_palette/plugin.cfg", "res://addons/scene-graphs/plugin.cfg")
 
 [file_customization]
 
@@ -101,6 +104,7 @@ InputRemapButton="The buttons used for remapping inputs"
 [gui]
 
 theme/custom="uid://bgk4otdmdgcw3"
+theme/custom_font="uid://bdr72spt3oxcj"
 
 [input]
 

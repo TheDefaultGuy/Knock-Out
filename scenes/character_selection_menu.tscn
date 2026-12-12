@@ -19,11 +19,44 @@ mouse_filter = 1
 theme = ExtResource("1_npab4")
 script = ExtResource("1_1aubv")
 
-[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1447477549]
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1008836303]
+layout_mode = 0
+offset_left = 289.0
+offset_top = 369.0
+offset_right = 1136.9791
+offset_bottom = 844.24097
+scale = Vector2(0.7511978, 0.7511978)
+theme = ExtResource("1_npab4")
+texture = ExtResource("4_qma75")
+expand_mode = 5
+stretch_mode = 5
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=792568519]
+visible = false
+z_index = -1
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.19607843, 0.0627451, 0.0627451, 1)
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1188287198]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1447477549]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = 1149.0
+offset_bottom = 645.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_npab4")
@@ -98,18 +131,6 @@ focus_next = NodePath("../Button")
 focus_previous = NodePath("../Button3")
 theme = ExtResource("1_npab4")
 text = "Play recorded demo"
-
-[node name="TextureRect" type="TextureRect" parent="." unique_id=1008836303]
-layout_mode = 0
-offset_left = 289.0
-offset_top = 369.0
-offset_right = 1136.9791
-offset_bottom = 844.24097
-scale = Vector2(0.7511978, 0.7511978)
-theme = ExtResource("1_npab4")
-texture = ExtResource("4_qma75")
-expand_mode = 5
-stretch_mode = 5
 
 [connection signal="pressed" from="MarginContainer/HBoxContainer/VBoxContainer/Button" to="." method="_on_button_pressed"]
 [connection signal="pressed" from="MarginContainer/HBoxContainer/VBoxContainer/Button2" to="." method="_on_button_2_pressed"]

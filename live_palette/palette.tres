@@ -1,0 +1,56 @@
+[gd_resource type="Resource" script_class="LivePaletteData" format=3 uid="uid://mtv38ur1jyjy"]
+
+[ext_resource type="Script" uid="uid://dsi5a626rvsik" path="res://addons/live_palette/palette.gd" id="1_53wvu"]
+
+[resource]
+script = ExtResource("1_53wvu")
+entries = Array[Dictionary]([{
+"colors": {
+"Default": Color(0.9882353, 0.7019608, 0.08235294, 1)
+},
+"id": "p8lu4",
+"name": "Orange Yellow"
+}, {
+"colors": {
+"Default": Color(0.654902, 0.12941177, 0.26666668, 1)
+},
+"id": "53wvu",
+"name": "Red"
+}, {
+"colors": {
+"Default": Color(0.20392157, 0.27058825, 0.29803923, 1)
+},
+"id": "lllg3",
+"name": "Slate"
+}, {
+"colors": {
+"Default": Color(0, 0.30980393, 0.27450982, 1)
+},
+"id": "frhkx",
+"name": "Dusky Green"
+}, {
+"colors": {
+"Default": Color(0.06666667, 0.07450981, 0.078431375, 1)
+},
+"id": "ggf58",
+"name": "Black"
+}, {
+"colors": {
+"Default": Color(1, 1, 1, 1)
+},
+"id": "qmfcp",
+"name": "White"
+}, {
+"colors": {
+"Default": Color(0.06666667, 0.18431373, 0.17254902, 1)
+},
+"id": "4r612",
+"name": "Deep Slate Green"
+}, {
+"colors": {
+"Default": Color(0.49019608, 0.07450981, 0.22745098, 1)
+},
+"id": "1budy",
+"name": "Pansy Purple"
+}])
+variants = PackedStringArray("Default")
