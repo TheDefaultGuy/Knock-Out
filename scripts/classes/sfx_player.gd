@@ -2,24 +2,25 @@
 ## Abstract class with static functions incharge of playing sound effects.
 
 static var sfx_library : Dictionary[String, AudioStream] = {
-	"punch_hit": preload("uid://cvaro8jabddtv"),
+	"punch_hit": preload("uid://dnox3r77tood5"),
 	"punch_miss": null,
-	"dodge": preload("uid://dprc3kyxjg5n3"),
-	"star_awarded": preload("uid://6pfk531417bv"),
+	"dodge": preload("uid://oo3wi4pl23r1"),
+	"star_awarded": preload("uid://kgf1pvppaqr3"),
 	"star_punch": preload("uid://ghulw4avu2eq"),
 	"duck": preload("uid://bvei8do7tp40f"),
-	"block": preload("uid://iy6ipv2pkmm8"),
-	"knockdown": preload("uid://bmdkkm11kix7e"),
-	"parry": preload("uid://d2j7ay5j7gx3p"),
+	"block": preload("uid://hvfh1s7vq1rb"),
+	"knockdown": preload("uid://b24p04i2cfh5l"),
+	"parry": preload("uid://rssany5jp5ix"),
 	"bell": preload("uid://b0b6pqv2u0uw2"),
 	"crowd": preload("uid://b21x6cyk3rtuq"),
 	"fight": preload("uid://de1mdt7i82cr4"),
-	"hardhit" : preload("uid://dl0bea167qcbf"),
+	"hardhit" : preload("uid://dyfm20ushinnj"),
+	"hard_hit" : preload("uid://das0fj65x7bfv"),
 }
-
-func _init() -> void:
-	FightSignals.star_awarded_signal.connect(SFXPlayer.play_sound_effect.bind(SFXPlayer.sfx_library["star_awarded"], self))
-	FightSignals.resume_fighting_signal.connect(SFXPlayer.play_sound_effect.bind(SFXPlayer.sfx_library["fight"], self))
+#
+#func _init() -> void:
+#	FightSignals.star_awarded_signal.connect(SFXPlayer.play_sound_effect.bind(SFXPlayer.sfx_library["star_awarded"], self))
+#	FightSignals.resume_fighting_signal.connect(SFXPlayer.play_sound_effect.bind(SFXPlayer.sfx_library["fight"], self))
 
 ## Static function that plays the given sound effect by creating an Audio Stream Player Node,
 ## playing the sound effect with it, then queue_freeing it once it finishes playing.

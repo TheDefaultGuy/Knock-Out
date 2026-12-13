@@ -9467,8 +9467,6 @@ metadata/_custom_type_script = "uid://g56svn272vdm"
 [node name="AttackingComponent" type="Node" parent="." unique_id=46393510]
 unique_name_in_owner = true
 script = ExtResource("50_i2cdf")
-attack_multiplier = null
-parry_bonus_duration = null
 metadata/_custom_type_script = "uid://by7b3lklkcynb"
 
 [node name="InstantKDComponent" type="Node" parent="." unique_id=81177286 node_paths=PackedStringArray("expected_state", "active_conditions_dictionary")]
@@ -9680,7 +9678,7 @@ time_to_change_state = 10.0
 override_idle_animation = true
 custom_idle_animation = "idle_guard"
 moveset_type = 2
-moveset_array = Array[String](["taunt"])
+moveset_array = Array[String](["taunt", "counter_uppercut"])
 block_behavior = 2
 max_delay_time = 2.0
 metadata/_custom_type_script = "uid://c4q24a656iry7"
@@ -9697,7 +9695,7 @@ time_to_change_state = 9.0
 override_idle_animation = true
 custom_idle_animation = "idle_guard"
 moveset_type = 2
-moveset_array = Array[String](["taunt"])
+moveset_array = Array[String](["taunt", "counter_uppercut"])
 block_behavior = 2
 metadata/_custom_type_script = "uid://c4q24a656iry7"
 

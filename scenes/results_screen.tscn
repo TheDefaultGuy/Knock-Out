@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://binggwc27nybp" path="res://scripts/results_screen.gd" id="1_fqf1x"]
 [ext_resource type="Theme" uid="uid://bgk4otdmdgcw3" path="res://themes/general_ui_theme.tres" id="1_j5vbe"]
+[ext_resource type="FontFile" uid="uid://dfv6oivt4mxxa" path="res://assets/fonts/RobotoSlab-Black.ttf" id="3_d57yd"]
 
 [node name="Results Screen" type="Control" unique_id=1469122375]
 layout_mode = 3
@@ -29,19 +30,35 @@ theme = ExtResource("1_j5vbe")
 layout_mode = 2
 theme = ExtResource("1_j5vbe")
 
-[node name="Spacer" type="Control" parent="MarginContainer/VBoxContainer" unique_id=105853094]
-layout_mode = 2
-size_flags_vertical = 3
-size_flags_stretch_ratio = 4.85
-mouse_filter = 2
-theme = ExtResource("1_j5vbe")
-
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer" unique_id=575153796]
+[node name="WinStatus" type="Label" parent="MarginContainer/VBoxContainer" unique_id=575153796]
 unique_name_in_owner = true
 layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme = ExtResource("1_j5vbe")
+theme_override_fonts/font = ExtResource("3_d57yd")
+theme_override_font_sizes/font_size = 200
+text = "Winner"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Points" type="Label" parent="MarginContainer/VBoxContainer" unique_id=2114024866]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
 size_flags_vertical = 3
 theme = ExtResource("1_j5vbe")
-text = "Results Screen:"
+text = "Points: 10303"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Time" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1177374509]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
+theme = ExtResource("1_j5vbe")
+text = "Time:"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -60,13 +77,6 @@ size_flags_vertical = 3
 theme = ExtResource("1_j5vbe")
 theme_override_font_sizes/font_size = 32
 text = "Play Demo Recording"
-
-[node name="Spacer2" type="Control" parent="MarginContainer/VBoxContainer" unique_id=125519710]
-layout_mode = 2
-size_flags_vertical = 3
-size_flags_stretch_ratio = 4.85
-mouse_filter = 2
-theme = ExtResource("1_j5vbe")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1990307968]
 z_index = -1

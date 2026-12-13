@@ -117,18 +117,20 @@ static func update_attack_multiplier_label() -> void:
 
 static func handle_health_change_player(hp_value : float) -> void:
 	
+	# Don't Tween if the it's a knockdown.
+	if hp_value == 0.0:
+		player_front_bar.value = 0.0
+		await player_front_bar.get_tree().create_timer(0.2).timeout
+		animate_bar(player_back_bar, HP_BAR_TWEEN_DURATION_LONG, 0.0)
+		# Starts the accumulation_timer after storing the HP.
+		return
+	
 	if player_front_bar.value < hp_value:
 		animate_bar(player_back_bar, HP_BAR_TWEEN_DURATION_SHORT, hp_value)
 		await player_front_bar.get_tree().create_timer(0.1).timeout
 		animate_bar(player_front_bar, HP_BAR_TWEEN_DURATION_KNOCKDOWN, hp_value)
 		return
-	# Don't Tween if the it's a knockdown.
-	if hp_value == 0.0:
-		player_front_bar.value = hp_value
-		await player_front_bar.get_tree().create_timer(0.2).timeout
-		animate_bar(player_back_bar, HP_BAR_TWEEN_DURATION_LONG, hp_value)
-		# Starts the accumulation_timer after storing the HP.
-		return
+	
 	animate_bar(player_front_bar, HP_BAR_TWEEN_DURATION_SHORT, hp_value)
 	await player_front_bar.get_tree().create_timer(0.1).timeout
 	animate_bar(player_back_bar, HP_BAR_TWEEN_DURATION_LONG, hp_value)
@@ -136,20 +138,18 @@ static func handle_health_change_player(hp_value : float) -> void:
 static func handle_health_change_enemy(hp_value : float) -> void:
 	
 	# Don't Tween if the it's a knockdown.
-	if hp_value == 0.0 or Arena.enemy_node.is_knocked_down == true:
+	if hp_value == 0.0:
 		enemy_front_bar.value = 0.0
 		await enemy_front_bar.get_tree().create_timer(0.2).timeout
 		animate_bar(enemy_back_bar, 1.0, 0.0)
 		return
 	
-	elif enemy_front_bar.value < hp_value:
+	if enemy_front_bar.value < hp_value:
 		animate_bar(enemy_back_bar, HP_BAR_TWEEN_DURATION_SHORT, hp_value)
 		
 		await enemy_front_bar.get_tree().create_timer(0.1).timeout
 		animate_bar(enemy_front_bar, HP_BAR_TWEEN_DURATION_KNOCKDOWN, hp_value)
 		return
-	
-	
 	
 	animate_bar(enemy_front_bar, HP_BAR_TWEEN_DURATION_SHORT, hp_value)
 	

@@ -29,23 +29,63 @@ theme = ExtResource("1_jltf1")
 layout_mode = 2
 theme = ExtResource("1_jltf1")
 
-[node name="PanelContainer" type="PanelContainer" parent="MarginContainer/VBoxContainer" unique_id=1954251782]
+[node name="TabContainer" type="TabContainer" parent="MarginContainer/VBoxContainer" unique_id=1524246308]
 layout_mode = 2
 size_flags_vertical = 3
+current_tab = 1
 
-[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/VBoxContainer/PanelContainer" unique_id=1149611995]
+[node name="Bindings" type="ScrollContainer" parent="MarginContainer/VBoxContainer/TabContainer" unique_id=1149611995]
+visible = false
 layout_mode = 2
 focus_neighbor_bottom = NodePath("../../reset")
+metadata/_tab_index = 0
 
-[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/PanelContainer/ScrollContainer" unique_id=1095790004]
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/TabContainer/Bindings" unique_id=1095790004]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="InputsContainer" type="GridContainer" parent="MarginContainer/VBoxContainer/PanelContainer/ScrollContainer/MarginContainer" unique_id=1028470631]
+[node name="InputsContainer" type="GridContainer" parent="MarginContainer/VBoxContainer/TabContainer/Bindings/MarginContainer" unique_id=1028470631]
 unique_name_in_owner = true
 layout_mode = 2
 columns = 4
+
+[node name="Setup" type="MarginContainer" parent="MarginContainer/VBoxContainer/TabContainer" unique_id=395374816]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+metadata/_tab_index = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/TabContainer/Setup" unique_id=1848381502]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/TabContainer/Setup/VBoxContainer" unique_id=1917503191]
+layout_mode = 2
+tooltip_text = "Have seperate buttons/keys for blocking
+in the upper and lower regions
+instead of just having one block button."
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/TabContainer/Setup/VBoxContainer/HBoxContainer" unique_id=1218207378]
+layout_mode = 2
+text = "Separate Block Heights"
+
+[node name="BlockHeights" type="CheckBox" parent="MarginContainer/VBoxContainer/TabContainer/Setup/VBoxContainer/HBoxContainer" unique_id=102257810]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="MarginContainer/VBoxContainer/TabContainer/Setup/VBoxContainer" unique_id=521590879]
+layout_mode = 2
+tooltip_text = "Have seperate buttons/keys for punching
+in the upper and lower regions
+instead of just having 2 punch buttons."
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/TabContainer/Setup/VBoxContainer/HBoxContainer2" unique_id=187045191]
+layout_mode = 2
+text = "Separate Punch Heights"
+
+[node name="PunchHeights" type="CheckBox" parent="MarginContainer/VBoxContainer/TabContainer/Setup/VBoxContainer/HBoxContainer2" unique_id=1895927600]
+unique_name_in_owner = true
+layout_mode = 2
 
 [node name="reset" type="Button" parent="MarginContainer/VBoxContainer" unique_id=1187999248]
 unique_name_in_owner = true
@@ -82,6 +122,8 @@ theme = ExtResource("1_jltf1")
 text = "Return"
 
 [connection signal="visibility_changed" from="." to="." method="_on_visibility_changed"]
+[connection signal="toggled" from="MarginContainer/VBoxContainer/TabContainer/Setup/VBoxContainer/HBoxContainer/BlockHeights" to="." method="_on_block_heights_toggled"]
+[connection signal="toggled" from="MarginContainer/VBoxContainer/TabContainer/Setup/VBoxContainer/HBoxContainer2/PunchHeights" to="." method="_on_punch_heights_toggled"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/reset" to="." method="_on_reset_pressed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer/save" to="." method="_on_save_pressed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer/load" to="." method="_on_load_pressed"]

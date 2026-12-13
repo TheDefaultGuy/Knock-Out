@@ -96,14 +96,11 @@ func punch(input_node : Node2D, punch_height : int, punch_range : int, attack_da
 	
 	match defense_response: 
 		true: # Hit landed/was successful
-			if owner.anim_state_machine.get_current_node().contains("star") == true: # Checks if it was a star punch animation.
-				FightValues.star_punches_landed += 1  # If it was a star punch and the hit was true, then increase the star punch landed variable
-				
-				if owner is Player: # Adds points for landing a Star punch
+			if owner is Player: # Checks to see if the attacker is the player.
+				if owner.anim_state_machine.get_current_node().contains("star") == true: # Checks if it was a star punch animation.
+					FightValues.star_punches_landed += 1  # If it was a star punch and the hit was true, then increase the star punch landed variable
 					PointsManager.points += PointsManager.STAR_PUNCH * FightValues.stars_used # Multiplied by the amount of stars used.
 					
-			if owner is Player: # Checks to see if the attacker is the player.
-				
 				# Resets the number of stars used back to zero
 				FightValues.stars_used = 0
 				
@@ -111,7 +108,6 @@ func punch(input_node : Node2D, punch_height : int, punch_range : int, attack_da
 				PointsManager.points += PointsManager.REGULAR_PUNCH
 			
 			FightSignals.succesful_hit_signal.emit() 
-			SFXPlayer.play_sound_effect(SFXPlayer.sfx_library["punch_hit"], self.owner)
 			return defense_response
 		
 		false: # Punch missed or was blocked.

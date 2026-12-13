@@ -60,6 +60,9 @@ func _ready() -> void:
 	FightSignals.go_to_results_screen_signal.connect(SceneChanger.change_scene.bind(RESULTS_SCREEN, self))
 	FightSignals.star_awarded_signal.connect(SFXPlayer.play_sound_effect.bind(SFXPlayer.sfx_library["star_awarded"], self))
 	FightSignals.resume_fighting_signal.connect(SFXPlayer.play_sound_effect.bind(SFXPlayer.sfx_library["fight"], self))
+	FightSignals.star_awarded_signal.connect(SFXPlayer.play_sound_effect.bind(SFXPlayer.sfx_library["star_awarded"], self))
+	FightSignals.resume_fighting_signal.connect(SFXPlayer.play_sound_effect.bind(SFXPlayer.sfx_library["fight"], self))
+	
 	FightValues.is_fight_over = false
 	
 	
@@ -69,6 +72,13 @@ func _ready() -> void:
 		printerr(self.name, ": Fight Logic Component has not been assigned.")
 	
 	arena_ui.connect_signals()
+
+func _exit_tree() -> void:
+	FightSignals.go_to_results_screen_signal.disconnect(SceneChanger.change_scene)
+	FightSignals.star_awarded_signal.disconnect(SFXPlayer.play_sound_effect)
+	FightSignals.resume_fighting_signal.disconnect(SFXPlayer.play_sound_effect)
+	FightSignals.star_awarded_signal.disconnect(SFXPlayer.play_sound_effect)
+	FightSignals.resume_fighting_signal.disconnect(SFXPlayer.play_sound_effect)
 
 func _physics_process(delta: float) -> void:
 	if is_slow_motion == true:

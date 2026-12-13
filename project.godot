@@ -617,6 +617,22 @@ pause={
 "script": null
 )]
 }
+left_punch_upper={
+"deadzone": 0.2,
+"events": []
+}
+left_punch_lower={
+"deadzone": 0.2,
+"events": []
+}
+right_punch_upper={
+"deadzone": 0.2,
+"events": []
+}
+right_punch_lower={
+"deadzone": 0.2,
+"events": []
+}
 
 [input_devices]
 

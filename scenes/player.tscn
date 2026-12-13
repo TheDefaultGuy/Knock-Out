@@ -45,7 +45,7 @@
 [ext_resource type="AudioStream" uid="uid://dk4m0ir8p5ns2" path="res://assets/sound/sfx/39.wav" id="38_j2b1d"]
 [ext_resource type="Script" uid="uid://bd3i8gnmviajw" path="res://scripts/states/player/cutscene_state.gd" id="38_t4otl"]
 [ext_resource type="AudioStream" uid="uid://cj2whkvaqwy33" path="res://assets/sound/sfx/uppercut.wav" id="43_6e8lb"]
-[ext_resource type="AudioStream" uid="uid://ghulw4avu2eq" path="res://assets/sound/sfx/star_punch_start.wav" id="43_holxr"]
+[ext_resource type="AudioStream" uid="uid://8pq2hmib1l7x" path="res://assets/sound/sfx/reload.mp3" id="43_holxr"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_poxia"]
 shader = ExtResource("1_j2b1d")
@@ -744,11 +744,15 @@ tracks/9/interp = 1
 tracks/9/loop_wrap = true
 tracks/9/keys = {
 "clips": [{
-"end_offset": 0.9966527,
-"start_offset": 0.22386703,
+"end_offset": 0.4093197,
+"start_offset": 0.0,
+"stream": ExtResource("43_holxr")
+}, {
+"end_offset": 0.13023809,
+"start_offset": 0.13954079,
 "stream": ExtResource("43_holxr")
 }],
-"times": PackedFloat32Array(0)
+"times": PackedFloat32Array(0, 0.07906467)
 }
 tracks/9/use_blend = true
 tracks/10/type = "value"
@@ -889,25 +893,22 @@ tracks/8/keys = {
 "update": 1,
 "values": [false, true, false]
 }
-tracks/9/type = "audio"
+tracks/9/type = "value"
 tracks/9/imported = false
 tracks/9/enabled = true
-tracks/9/path = NodePath("AudioStreamPlayer")
+tracks/9/path = NodePath("DefenseComponent:upper_damage_multiplier")
 tracks/9/interp = 1
 tracks/9/loop_wrap = true
 tracks/9/keys = {
-"clips": [{
-"end_offset": 0.9966527,
-"start_offset": 0.22386703,
-"stream": ExtResource("43_holxr")
-}],
-"times": PackedFloat32Array(0)
+"times": PackedFloat32Array(0, 0.8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.25, 1.0]
 }
-tracks/9/use_blend = true
 tracks/10/type = "value"
 tracks/10/imported = false
 tracks/10/enabled = true
-tracks/10/path = NodePath("DefenseComponent:upper_damage_multiplier")
+tracks/10/path = NodePath("DefenseComponent:lower_damage_multiplier")
 tracks/10/interp = 1
 tracks/10/loop_wrap = true
 tracks/10/keys = {
@@ -916,18 +917,25 @@ tracks/10/keys = {
 "update": 0,
 "values": [1.25, 1.0]
 }
-tracks/11/type = "value"
+tracks/11/type = "audio"
 tracks/11/imported = false
 tracks/11/enabled = true
-tracks/11/path = NodePath("DefenseComponent:lower_damage_multiplier")
+tracks/11/path = NodePath("AudioStreamPlayer")
 tracks/11/interp = 1
 tracks/11/loop_wrap = true
 tracks/11/keys = {
-"times": PackedFloat32Array(0, 0.8),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [1.25, 1.0]
+"clips": [{
+"end_offset": 0.4093197,
+"start_offset": 0.0,
+"stream": ExtResource("43_holxr")
+}, {
+"end_offset": 0.13023809,
+"start_offset": 0.13954079,
+"stream": ExtResource("43_holxr")
+}],
+"times": PackedFloat32Array(0, 0.07906467)
 }
+tracks/11/use_blend = true
 
 [sub_resource type="Animation" id="Animation_oprun"]
 resource_name = "idle"

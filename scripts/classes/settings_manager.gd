@@ -71,12 +71,24 @@ static func load_settings(calling_node : Node) -> void:
 				printerr("Unknown error")
 				return
 	
+	# Grabs all of the values for the volume settings and then updates the volume_settings dictionary with those values.
 	for volume in volume_settings.keys():
 		volume_settings[volume] = config.get_value("Volume", volume)
-	
+		
+	# Grabs all of the values for the input settings and then updates the input_settings dictionary with those values.
 	for action in InputMap.get_actions():
-		input_settings[action] = config.get_value("Input Mapping", action)
-	
+		
+		var retrieved_value = config.get_value("Input Mapping", action)
+		
+		# Checks if there's no data assigned to the action.
+		if retrieved_value == null:
+			printerr("Settings Manager: Action in InputMap doesn't have a value set in the cfg file. Giving it an empty array...")
+			input_settings[action] = []
+			continue
+		
+		input_settings[action] = retrieved_value
+		
+	# Grabs all of the values for the display settings and then updates the display_settings dictionary with those values.
 	for setting in display_settings.keys():
 		display_settings[setting] = config.get_value("Display", setting)
 	

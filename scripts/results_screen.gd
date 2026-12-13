@@ -5,6 +5,10 @@ const CHARACTER_SELECTION_MENU = preload("uid://bvyokq5qbudmq")
 @onready var main_menu: Button = %MainMenu
 @onready var demo: Button = %Demo
 
+@onready var win_status: Label = %WinStatus
+@onready var points: Label = %Points
+@onready var time: Label = %Time
+
 # Called when the node enters the scene tree for the first time.
 func _enter_tree() -> void:
 	
@@ -12,13 +16,19 @@ func _enter_tree() -> void:
 	
 	match KO.winner:
 		KO.WinnerEnum.PLAYER:
-			%Label.text = str("You won!\n Points: ", PointsManager.points, "\n", str(time_left))
+			%WinStatus.text = "Winner" # PointsManager.points, "\n", str(time_left))
+			%Points.text = "Points: " + str(PointsManager.points)
+			%Time.text = "Time: " + str(time_left)
 			
 		KO.WinnerEnum.ENEMY:
-			%Label.text = str("You Lost :(\n Points: ", PointsManager.points)
-		
+			%WinStatus.text = "Looser"
+			%Points.text = "Points: " + str(PointsManager.points)
+			%Time.text = "Time: " + str(time_left)
+			
 		_:
-			%Label.text = str("Ran out of time\n Points: ", PointsManager.points)
+			%WinStatus.text = "Timeout"
+			%Points.text = "Points: " + str(PointsManager.points)
+			%Time.text = "Time: " + str(time_left)
 
 func _on_main_menu_pressed() -> void:
 	SceneChanger.change_scene(load("uid://bvyokq5qbudmq"), self)

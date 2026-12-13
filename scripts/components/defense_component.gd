@@ -211,6 +211,9 @@ func choose_hit_region(punch_height : int, damage_amount : float, punch_directio
 	
 	print_hit_information(punch_height, punch_direction, punch_range)
 	
+	
+	var hit_sfx : String = "punch_hit"
+	
 	if owner is Enemy:
 	
 		# Turns off the attack flash shader in case it's on.
@@ -225,7 +228,9 @@ func choose_hit_region(punch_height : int, damage_amount : float, punch_directio
 			
 			# Punches dealing more than 15.0 are considered star punches for sake of simplicity.
 			owner.hit_by_star_punch_signal.emit() 
-	
+			
+		if damage_amount >= 5.0 :
+			hit_sfx = "hard_hit"
 	
 	if owner.health_component.handle_damage_and_knockdown(damage_amount, multiplier_array[punch_height], punch_height, punch_direction) == true:
 		return true # Returns that the hit WAS successful. Mainly as an answer to the attacking component.
@@ -238,6 +243,8 @@ func choose_hit_region(punch_height : int, damage_amount : float, punch_directio
 	
 	# Actually starts the hit animation.
 	AnimationManager.force_play_animation(current_hit_animation, self)
+	
+	SFXPlayer.play_sound_effect(SFXPlayer.sfx_library[hit_sfx], self.owner)
 	
 	shorten_enemy_attack_animation()
 	

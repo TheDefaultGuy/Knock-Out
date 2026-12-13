@@ -90,7 +90,6 @@ corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 expand_margin_left = 4.0
 expand_margin_right = 4.0
-shadow_color = Color(0, 0, 0, 0.65882355)
 metadata/_live_palette_bindings = {
 "bg_color": "frhkx",
 "border_color": "qmfcp"
@@ -195,6 +194,36 @@ shadow_color = Color(0, 0, 0, 0.65882355)
 metadata/_live_palette_bindings = {
 "bg_color": "4r612",
 "border_color": "qmfcp"
+}
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qr30p"]
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+metadata/_live_palette_bindings = {
+"bg_color": "qmfcp"
+}
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h0m1n"]
+bg_color = Color(0.9882353, 0.7019608, 0.08235294, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+metadata/_live_palette_bindings = {
+"bg_color": "p8lu4"
+}
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1mhhy"]
+bg_color = Color(0.9882353, 0.7019608, 0.08235294, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+metadata/_live_palette_bindings = {
+"bg_color": "p8lu4"
 }
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_v1ll2"]
@@ -361,6 +390,18 @@ metadata/_live_palette_bindings = {
 "border_color": "qmfcp"
 }
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kfomp"]
+content_margin_left = 8.0
+content_margin_top = 2.0
+content_margin_right = 8.0
+content_margin_bottom = 2.0
+bg_color = Color(0, 0, 0, 0.5)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
 [sub_resource type="DPITexture" id="DPITexture_c11n2"]
 _source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\"><circle cx=\"8\" cy=\"8\" r=\"7\" fill=\"#fefefe\"/></svg>
 "
@@ -415,6 +456,9 @@ MarginContainer/constants/margin_top = 16
 MenuBar/styles/normal = SubResource("StyleBoxFlat_nc28q")
 PanelContainer/styles/panel = SubResource("StyleBoxFlat_pjuqn")
 PopupMenu/styles/panel = SubResource("StyleBoxFlat_dxkx6")
+ScrollBar/styles/grabber = SubResource("StyleBoxFlat_qr30p")
+ScrollBar/styles/grabber_highlight = SubResource("StyleBoxFlat_h0m1n")
+ScrollBar/styles/grabber_pressed = SubResource("StyleBoxFlat_1mhhy")
 Slider/styles/grabber_area = SubResource("StyleBoxFlat_v1ll2")
 Slider/styles/grabber_area_highlight = SubResource("StyleBoxFlat_c11n2")
 Slider/styles/slider = SubResource("StyleBoxFlat_lr6ws")
@@ -432,6 +476,9 @@ TabContainer/styles/tab_hovered = SubResource("StyleBoxFlat_7p8qy")
 TabContainer/styles/tab_selected = SubResource("StyleBoxFlat_2bsba")
 TabContainer/styles/tab_unselected = SubResource("StyleBoxFlat_q6mo8")
 TextEdit/styles/normal = SubResource("StyleBoxFlat_hyiew")
+TooltipLabel/font_sizes/font_size = 24
+TooltipPanel/font_sizes/title_font_size = 24
+TooltipPanel/styles/panel = SubResource("StyleBoxFlat_kfomp")
 VBoxContainer/constants/separation = 16
 VSlider/constants/center_grabber = 0
 VSlider/constants/grabber_offset = 0
