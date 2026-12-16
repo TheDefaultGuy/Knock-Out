@@ -87,6 +87,8 @@ folder_colors={
 "res://animation/": "purple",
 "res://assets/": "orange",
 "res://live_palette/": "gray",
+"res://scenes/Fighters/": "red",
+"res://scenes/UI Scenes/": "green",
 "res://scripts/": "blue",
 "res://scripts/classes/": "red",
 "res://scripts/components/": "gray",

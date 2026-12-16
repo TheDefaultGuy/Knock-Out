@@ -1,9 +1,9 @@
 @icon("res://assets/icons/ArenaUI.svg")
 class_name ArenaUI extends Control
 
-const HP_BAR_TWEEN_DURATION_SHORT : float = 0.075
-const HP_BAR_TWEEN_DURATION_LONG : float = 0.5
-const HP_BAR_TWEEN_DURATION_KNOCKDOWN : float = 1.5
+const TWEEN_DURATION_SHORT : float = 0.075
+const TWEEN_DURATION_LONG : float = 0.5
+const TWEEN_DURATION_KNOCKDOWN : float = 1.25
 
 ## How long the [member accumulation_timer] waits until depleting the white progress bar.
 const ACCUMULATION_WAIT_TIME : float = 1.0
@@ -104,7 +104,7 @@ func _physics_process(_delta: float) -> void:
 
 func _on_timer_timeout() -> void:
 	# Animates the enemy's white bar after the accumulation timer is over.
-	animate_bar(enemy_back_bar, HP_BAR_TWEEN_DURATION_LONG, Arena.enemy_node.health_component.hp)
+	animate_bar(enemy_back_bar, TWEEN_DURATION_LONG, Arena.enemy_node.health_component.hp)
 
 static func update_player_damage_label(amount : float) -> void:
 	player_damage.text = str(snappedf(amount, 0.01))
@@ -121,19 +121,18 @@ static func handle_health_change_player(hp_value : float) -> void:
 	if hp_value == 0.0:
 		player_front_bar.value = 0.0
 		await player_front_bar.get_tree().create_timer(0.2).timeout
-		animate_bar(player_back_bar, HP_BAR_TWEEN_DURATION_LONG, 0.0)
-		# Starts the accumulation_timer after storing the HP.
+		animate_bar(player_back_bar, TWEEN_DURATION_LONG, 0.0)
 		return
 	
 	if player_front_bar.value < hp_value:
-		animate_bar(player_back_bar, HP_BAR_TWEEN_DURATION_SHORT, hp_value)
+		animate_bar(player_back_bar, TWEEN_DURATION_SHORT, hp_value)
 		await player_front_bar.get_tree().create_timer(0.1).timeout
-		animate_bar(player_front_bar, HP_BAR_TWEEN_DURATION_KNOCKDOWN, hp_value)
+		animate_bar(player_front_bar, TWEEN_DURATION_KNOCKDOWN, hp_value)
 		return
 	
-	animate_bar(player_front_bar, HP_BAR_TWEEN_DURATION_SHORT, hp_value)
+	animate_bar(player_front_bar, TWEEN_DURATION_SHORT, hp_value)
 	await player_front_bar.get_tree().create_timer(0.1).timeout
-	animate_bar(player_back_bar, HP_BAR_TWEEN_DURATION_LONG, hp_value)
+	animate_bar(player_back_bar, TWEEN_DURATION_LONG, hp_value)
 
 static func handle_health_change_enemy(hp_value : float) -> void:
 	
@@ -141,17 +140,17 @@ static func handle_health_change_enemy(hp_value : float) -> void:
 	if hp_value == 0.0:
 		enemy_front_bar.value = 0.0
 		await enemy_front_bar.get_tree().create_timer(0.2).timeout
-		animate_bar(enemy_back_bar, 1.0, 0.0)
+		animate_bar(enemy_back_bar, TWEEN_DURATION_KNOCKDOWN, 0.0)
 		return
 	
 	if enemy_front_bar.value < hp_value:
-		animate_bar(enemy_back_bar, HP_BAR_TWEEN_DURATION_SHORT, hp_value)
+		animate_bar(enemy_back_bar, TWEEN_DURATION_SHORT, hp_value)
 		
 		await enemy_front_bar.get_tree().create_timer(0.1).timeout
-		animate_bar(enemy_front_bar, HP_BAR_TWEEN_DURATION_KNOCKDOWN, hp_value)
+		animate_bar(enemy_front_bar, TWEEN_DURATION_KNOCKDOWN, hp_value)
 		return
 	
-	animate_bar(enemy_front_bar, HP_BAR_TWEEN_DURATION_SHORT, hp_value)
+	animate_bar(enemy_front_bar, TWEEN_DURATION_SHORT, hp_value)
 	
 	# Starts the accumulation_timer after storing the HP.
 	accumulation_timer.start()
@@ -170,10 +169,14 @@ static func update_ui() -> void:
 ## Animates the progress bars depleting.
 static func animate_bar(bar : ProgressBar, duration : float, hp_value : float) -> void:
 	var tween : Tween = bar.owner.create_tween()
-	if duration < 0.2:
-		tween.tween_property(bar, "value", hp_value , duration).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUINT)
-		return
-	tween.tween_property(bar, "value", hp_value , duration).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
+	
+	match duration:
+		TWEEN_DURATION_SHORT:
+			tween.tween_property(bar, "value", hp_value , duration).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUINT)
+			return
+		TWEEN_DURATION_LONG, TWEEN_DURATION_KNOCKDOWN:
+			tween.tween_property(bar, "value", hp_value , duration).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
+			return
 
 func update_enemy_counters() -> void:
 	

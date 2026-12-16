@@ -27,8 +27,11 @@ signal damage_taken_signal(amount)
 		
 		if owner is Enemy:
 			ArenaUI.handle_health_change_enemy(hp)
+			return
+			
 		elif owner is Player:
 			ArenaUI.handle_health_change_player(hp)
+			return
 		#health_changed_signal.emit()
 
 func _ready() -> void:

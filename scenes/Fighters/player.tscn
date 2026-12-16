@@ -244,6 +244,11 @@ point_count = 2
 metadata/_snap_enabled = true
 metadata/_snap_count = 4
 
+[sub_resource type="Curve" id="Curve_53wvu"]
+_limits = [0.0, 1.0, 0.0, 100.0]
+_data = [Vector2(0, 1), 0.0, 0.00012739535, 0, 0, Vector2(60, 1), 0.0, 0.0, 0, 0, Vector2(100, 0.5), -0.033572424, 0.0, 0, 0]
+point_count = 3
+
 [sub_resource type="Animation" id="Animation_smehm"]
 length = 0.001
 tracks/0/type = "value"
@@ -3577,6 +3582,7 @@ metadata/_custom_type_script = "uid://dvx70pthua1yt"
 process_mode = 1
 script = ExtResource("19_4r5pv")
 get_up_difficulty_curve = SubResource("Curve_holxr")
+get_up_step_value_curve = SubResource("Curve_53wvu")
 get_up_step_value = 8.0
 base_decay_rate = 35.0
 metadata/_custom_type_script = "uid://dbtcttyq4b1k6"

@@ -55,8 +55,6 @@ var stored_attempts : int = 0
 
 var check_count : int = 0
 
-#ar roll_value : float = 0.0
-
 func _ready() -> void:
 	get_up_timer = TimerCreator.create_timer_and_add_as_child("Get Up Timer", true, 1.0, false, self)
 
@@ -120,7 +118,7 @@ func handle_failed_get_up() -> void:
 		if stored_attempts < min_failed_attempts:
 			modified_chance = max(min_attempts_guarantee, modified_chance)
 		
-		print("CHANCE: ", modified_chance)
+		#print("CHANCE: ", modified_chance)
 		
 		if modified_chance >= roll_value:
 			play_failed_get_up_animation()

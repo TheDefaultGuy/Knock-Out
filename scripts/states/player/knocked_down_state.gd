@@ -10,6 +10,10 @@ class_name PlayerKnockedDown extends State
 ## The more the [Player] has been knocked down, the harder it is to recover.
 @export var get_up_difficulty_curve : Curve
 
+## Curve used to determine the [member get_up_step_value] by using the [member get_up_progress].
+## The further progress the [Player] has made towards getting up, the harder it is.
+@export var get_up_step_value_curve : Curve
+
 ## Value from 0.0 to the [param get_up_threshold] that determines how far the player is to recovering from a knockout and getting up.
 @export_storage var get_up_progress : float = 0.0
 
@@ -53,14 +57,6 @@ func _physics_process(delta: float) -> void:
 	if FightValues.is_fight_over == true:
 		get_up_decay_rate += 2.5 # Makes the player fall down a little faster and with some acceleration.
 		return
-		
-	#var left_result : bool = input_component.action_dictionary["left_punch"] == true and input_component.stored_dictionary["left_punch"] == false
-	#var right_result : bool = input_component.action_dictionary["right_punch"] == true and input_component.stored_dictionary["right_punch"] == false
-	#
-	#if left_result or right_result:
-		#get_up_progress += get_up_step_value
-		##print("GET UP: ", get_up_progress)
-		#return
 		
 	# When the get up progress reaches 100 or the get_up_threshold, the player succesfully gets back up.
 	if get_up_progress >= get_up_threshold: 
@@ -112,5 +108,5 @@ func check_finished_animation(animation : String) -> void:
 ## When an attack input is Given by the [InputComponent], increase the [member get_up_progress].
 func perform_attack(_height : int, _direction : int, _action_name : String):
 	
-	get_up_progress += get_up_step_value
+	get_up_progress += get_up_step_value * get_up_step_value_curve.sample(get_up_progress)
 	return

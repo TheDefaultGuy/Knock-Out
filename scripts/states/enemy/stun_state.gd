@@ -65,6 +65,9 @@ enum ResetConditionEnum {
 	
 	## Will reset the stun length back to the minimum stun length after the stun timer runs out.
 	STUN_TIMEOUT = 8,
+	
+	## Will reset the stun length back to the minimum stun length after the [Player] is hit.
+	PLAYER_HIT = 16,
 }
 
 ## Where the [member dizzy_particles] are going to be located with respect to the enemy's animated sprite.
@@ -107,7 +110,7 @@ const DIZZY_EFFECT = preload("uid://1gxun2up65jb")
 @export_custom(PROPERTY_HINT_NONE, "suffix:punches") var fixed_stun_length : int = 5
 
 ## The conditions that, when met, will cause the [member stun_punch_length] to rest back to [member min_stun_length]
-@export_flags("Player Knocked Down", "Enemy Knocked Down", "Block", "Stun Timeout") var reset_conditions : int = 0
+@export_flags("Player Knocked Down", "Enemy Knocked Down", "Block", "Stun Timeout", "Player Hit") var reset_conditions : int = 0
 
 @export_category("🎬 Stun Animations")
 
@@ -128,7 +131,10 @@ var target_state : State
 var punch_count: int = 0
 
 ## How many punches the player can land before the enemy changes state.
-var stun_punch_length: int = 0
+var stun_punch_length: int = 0 :
+	set(value):
+		stun_punch_length = value
+		print("STUN PUNCH LENGTH: ",stun_punch_length)
 
 ## Variable checked to see when to transition out of stun.
 var stun_over : bool = false
@@ -160,7 +166,7 @@ func _validate_property(property: Dictionary) -> void:
 	if property.name == "custom_stun_animation" and animation_behavior != StunAnimationBehaviorEnum.NORMAL:
 		property.usage = PROPERTY_USAGE_NONE
 #endregion
-		
+
 #region Ready, Enter, Exit, and Process functions.
 func _ready() -> void:
 	
@@ -170,6 +176,7 @@ func _ready() -> void:
 	match stun_behavior:
 		StunBehaviorTypeEnum.FIXED_NUMBER_OF_PUNCHES:
 			stun_punch_length = fixed_stun_length
+			
 		StunBehaviorTypeEnum.INCREASING_NUMBER_OF_PUNCHES:
 			reset_stun_length()
 	
@@ -191,6 +198,9 @@ func _ready() -> void:
 	
 	if reset_conditions & ResetConditionEnum.STUN_TIMEOUT:
 		stun_timer.timeout.connect(reset_stun_length)
+		
+	if reset_conditions & ResetConditionEnum.PLAYER_HIT:
+		Arena.player_node.health_component.damage_taken_signal.connect(reset_stun_length.unbind(1))
 
 
 
@@ -241,8 +251,10 @@ func enter() -> void: # Blank enter and exit functions that get overridden by ea
 	match animation_behavior:
 		StunAnimationBehaviorEnum.SEQUENCE_LOOP, StunAnimationBehaviorEnum.SEQUENCE_REPEAT:
 			change_stun_animation(custom_animations[animation_index])
+			
 		StunAnimationBehaviorEnum.RANDOM:
 			change_stun_animation(RandomManager.choose_random_element(custom_animations))
+			
 		StunAnimationBehaviorEnum.NORMAL:
 			if custom_stun_animation.is_empty() == true:
 				printerr('Custom Stunned animation was left empty. Using "Stunned" as fallback.')
@@ -296,9 +308,11 @@ func increase_punch_count() -> void:
 		StunAnimationBehaviorEnum.SEQUENCE_LOOP:
 			change_stun_animation(custom_animations[animation_index])
 			animation_index = (animation_index + 1) % custom_animations.size()
+			
 		StunAnimationBehaviorEnum.SEQUENCE_REPEAT:
 			change_stun_animation(custom_animations[animation_index])
 			animation_index = max(animation_index, custom_animations.size() - 1)
+			
 		StunAnimationBehaviorEnum.RANDOM:
 			change_stun_animation(RandomManager.choose_random_element(custom_animations))
 	

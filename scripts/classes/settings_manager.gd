@@ -128,7 +128,7 @@ static func _apply_saved_input_map() -> void:
 		
 		InputMap.action_erase_events(StringName(action))
 		
-		var input_event_array : Array[InputEvent] = input_settings[StringName(action)]
+		var input_event_array : Array = input_settings[StringName(action)]
 		
 		for input_event in input_event_array:
 			

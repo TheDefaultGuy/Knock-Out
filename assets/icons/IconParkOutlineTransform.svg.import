@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://g11ebud3tjcc"
-path="res://.godot/imported/controller scheme.svg-5ba701bfeffea0b64ed4e7ed99ee98d9.ctex"
+uid="uid://wp5jyk1pqq4s"
+path="res://.godot/imported/IconParkOutlineTransform.svg-a3d07aa654fcf101a5f7847bfdec6031.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/controller scheme.svg"
-dest_files=["res://.godot/imported/controller scheme.svg-5ba701bfeffea0b64ed4e7ed99ee98d9.ctex"]
+source_file="res://assets/icons/IconParkOutlineTransform.svg"
+dest_files=["res://.godot/imported/IconParkOutlineTransform.svg-a3d07aa654fcf101a5f7847bfdec6031.ctex"]
 
 [params]
 

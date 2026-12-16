@@ -1,8 +1,10 @@
 [gd_scene format=3 uid="uid://ci641r2v5mxlg"]
 
 [ext_resource type="Script" uid="uid://b34r64ty2kswc" path="res://scripts/classes/enemy_class.gd" id="1_t1dt5"]
+[ext_resource type="Texture2D" uid="uid://2dpi7133uaol" path="res://assets/nick_portrait.png" id="2_cdkl7"]
 [ext_resource type="Material" uid="uid://bxigr2qxvfuwf" path="res://scripts/shaders/new_shader_material.tres" id="2_gthl3"]
 [ext_resource type="Texture2D" uid="uid://exnrcaebufy1" path="res://assets/snes/nick/sprite-4-1.png" id="3_cdkl7"]
+[ext_resource type="Script" uid="uid://d08q71u6i4ncq" path="res://scripts/resources/base_fighter_info.gd" id="3_kamjv"]
 [ext_resource type="Texture2D" uid="uid://2i42t3rw8f75" path="res://assets/snes/nick/sprite-4-2.png" id="4_kamjv"]
 [ext_resource type="Texture2D" uid="uid://crdd2gdxbmc6j" path="res://assets/snes/nick/sprite-4-3.png" id="5_7bxh6"]
 [ext_resource type="Texture2D" uid="uid://bm124swgnl0r3" path="res://assets/snes/nick/fili1.png" id="6_xha8j"]
@@ -73,6 +75,21 @@
 [ext_resource type="AudioStream" uid="uid://763gm60yi6v4" path="res://assets/sound/sfx/knock_down_enemy.wav" id="72_i7hkt"]
 [ext_resource type="AudioStream" uid="uid://bnfi5vhnq4l8t" path="res://assets/sound/sfx/johnny-test-whip-crack.mp3" id="73_0trfd"]
 [ext_resource type="AnimationNodeStateMachine" uid="uid://qxtkqdire1qx" path="res://animation/enemy/enemy_state_machine.tres" id="74_dawdu"]
+
+[sub_resource type="Resource" id="Resource_53wvu"]
+script = ExtResource("3_kamjv")
+fighter_name = "Nick Bruiser"
+fighter_desc = "Bald bastard"
+fighter_portrait = ExtResource("2_cdkl7")
+pre_fight_dialogue = &"nick_test"
+fighter_height = 76
+fighter_weight = 210
+age = 27
+wins = 28
+losses = 10
+knockouts = 16
+total_matches = 38
+metadata/_custom_type_script = "uid://d08q71u6i4ncq"
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_8uk6w"]
 
@@ -9439,6 +9456,7 @@ _data = {
 [node name="Enemy" type="Node2D" unique_id=2050285250]
 process_mode = 1
 script = ExtResource("1_t1dt5")
+fighter_info = SubResource("Resource_53wvu")
 metadata/_custom_type_script = "uid://b34r64ty2kswc"
 metadata/_edit_horizontal_guides_ = [-133.0]
 
@@ -9449,7 +9467,6 @@ texture_filter = 1
 material = ExtResource("2_gthl3")
 sprite_frames = SubResource("SpriteFrames_m0jec")
 animation = &"idle"
-frame = 1
 
 [node name="DefenseComponent" type="Node" parent="." unique_id=2045134485]
 unique_name_in_owner = true

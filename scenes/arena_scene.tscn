@@ -1,13 +1,13 @@
 [gd_scene format=3 uid="uid://b2o12w57mpc12"]
 
 [ext_resource type="Script" uid="uid://btamot0npdjvw" path="res://scripts/classes/arena_class.gd" id="1_v87wf"]
-[ext_resource type="PackedScene" uid="uid://bh3wovdy0myrr" path="res://scenes/player.tscn" id="3_bt4xr"]
-[ext_resource type="PackedScene" uid="uid://ci641r2v5mxlg" path="res://scenes/nick_bruiser_debug.tscn" id="3_c5qw3"]
+[ext_resource type="PackedScene" uid="uid://bh3wovdy0myrr" path="res://scenes/Fighters/player.tscn" id="3_bt4xr"]
+[ext_resource type="PackedScene" uid="uid://ci641r2v5mxlg" path="res://scenes/Fighters/nick_bruiser_debug.tscn" id="3_c5qw3"]
 [ext_resource type="Script" uid="uid://lks1t1wg7nna" path="res://scripts/components/particle_effect_component.gd" id="4_4wfwo"]
 [ext_resource type="Script" uid="uid://c8kyx1g3lvmgb" path="res://scripts/components/sfx_component.gd" id="4_8k0nb"]
 [ext_resource type="Script" uid="uid://badnr1gmewxq0" path="res://scripts/arena_camera.gd" id="4_73lm7"]
 [ext_resource type="Texture2D" uid="uid://ujuvvpjfs7ty" path="res://assets/ring1.png" id="4_p4q4o"]
-[ext_resource type="PackedScene" uid="uid://bj8nea7mg1hsi" path="res://scenes/arena_ui.tscn" id="4_tqdu3"]
+[ext_resource type="PackedScene" uid="uid://bj8nea7mg1hsi" path="res://scenes/UI Scenes/arena_ui.tscn" id="4_tqdu3"]
 [ext_resource type="Texture2D" uid="uid://dbrq43tue7gf2" path="res://assets/ring2.png" id="5_or0bq"]
 [ext_resource type="Texture2D" uid="uid://dgd8463fc3h8u" path="res://assets/ring3.png" id="6_3j23c"]
 [ext_resource type="Texture2D" uid="uid://daeyep1j18c81" path="res://assets/ring4.png" id="7_wiy1v"]
@@ -26,7 +26,7 @@
 [ext_resource type="AudioStream" uid="uid://uomcp0tl8s87" path="res://assets/sound/sfx/9.mp3" id="18_ehbke"]
 [ext_resource type="Script" uid="uid://b0rxfyjcmu4si" path="res://scripts/classes/TimeManager.gd" id="23_a4syh"]
 [ext_resource type="Script" uid="uid://emqnmsoj0iaa" path="res://scripts/classes/demo_VCR.gd" id="24_ildxb"]
-[ext_resource type="PackedScene" uid="uid://bsj3x6nwy6gs5" path="res://scenes/mobile_ui.tscn" id="25_0xaaf"]
+[ext_resource type="PackedScene" uid="uid://bsj3x6nwy6gs5" path="res://scenes/UI Scenes/mobile_ui.tscn" id="25_0xaaf"]
 [ext_resource type="PackedScene" uid="uid://dsg5jx2pjrhbg" path="res://scenes/settings.tscn" id="26_flbdl"]
 
 [sub_resource type="Curve" id="Curve_ildxb"]
@@ -768,7 +768,8 @@ layer = 0
 unique_name_in_owner = true
 z_index = 1
 
-[node name="Control" parent="UICanvasLayer" unique_id=149226997 instance=ExtResource("25_0xaaf")]
+[node name="Mobile UI" parent="UICanvasLayer" unique_id=149226997 instance=ExtResource("25_0xaaf")]
+visible = false
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1032048414]
 layer = 2
@@ -776,6 +777,7 @@ layer = 2
 [node name="Settings" parent="CanvasLayer" unique_id=1582738359 instance=ExtResource("26_flbdl")]
 unique_name_in_owner = true
 visible = false
+metadata/_edit_lock_ = true
 
 [node name="DemoVCR" type="Node" parent="." unique_id=49137836]
 unique_name_in_owner = true
