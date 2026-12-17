@@ -68,9 +68,9 @@
 [ext_resource type="Script" uid="uid://dt50cn0l8twro" path="res://scripts/states/enemy/sequential_attacks_state.gd" id="65_eu1lg"]
 [ext_resource type="AudioStream" uid="uid://bufps0cbbcc5d" path="res://assets/sound/sfx/Nick.mp3" id="66_nesop"]
 [ext_resource type="AudioStream" uid="uid://401bxxyjqk01" path="res://assets/sound/sfx/10.wav" id="67_3kuuf"]
-[ext_resource type="AudioStream" uid="uid://cj2whkvaqwy33" path="res://assets/sound/sfx/uppercut.wav" id="68_ji5sy"]
-[ext_resource type="AudioStream" uid="uid://ghulw4avu2eq" path="res://assets/sound/sfx/star_punch_start.wav" id="69_ftjtf"]
-[ext_resource type="AudioStream" uid="uid://bvei8do7tp40f" path="res://assets/sound/sfx/duck.wav" id="70_h0rya"]
+[ext_resource type="AudioStream" uid="uid://b5i5t52e114ni" path="res://assets/sound/sfx/uppercut.wav" id="68_ji5sy"]
+[ext_resource type="AudioStream" path="res://assets/sound/sfx/star_punch_start.wav" id="69_ftjtf"]
+[ext_resource type="AudioStream" uid="uid://bnmm6bfkxi5l4" path="res://assets/sound/sfx/duck.wav" id="70_h0rya"]
 [ext_resource type="AudioStream" uid="uid://c21ffmtmiqqgx" path="res://assets/sound/sfx/getup.mp3" id="71_frhj7"]
 [ext_resource type="AudioStream" uid="uid://763gm60yi6v4" path="res://assets/sound/sfx/knock_down_enemy.wav" id="72_i7hkt"]
 [ext_resource type="AudioStream" uid="uid://bnfi5vhnq4l8t" path="res://assets/sound/sfx/johnny-test-whip-crack.mp3" id="73_0trfd"]
@@ -79,7 +79,7 @@
 [sub_resource type="Resource" id="Resource_53wvu"]
 script = ExtResource("3_kamjv")
 fighter_name = "Nick Bruiser"
-fighter_desc = "Bald bastard"
+fighter_desc = "Nick Bruiser but EVIL"
 fighter_portrait = ExtResource("2_cdkl7")
 pre_fight_dialogue = &"nick_test"
 fighter_height = 76
@@ -9695,7 +9695,7 @@ time_to_change_state = 10.0
 override_idle_animation = true
 custom_idle_animation = "idle_guard"
 moveset_type = 2
-moveset_array = Array[String](["taunt", "counter_uppercut"])
+moveset_array = Array[String](["taunt"])
 block_behavior = 2
 max_delay_time = 2.0
 metadata/_custom_type_script = "uid://c4q24a656iry7"
@@ -9712,7 +9712,7 @@ time_to_change_state = 9.0
 override_idle_animation = true
 custom_idle_animation = "idle_guard"
 moveset_type = 2
-moveset_array = Array[String](["taunt", "counter_uppercut"])
+moveset_array = Array[String](["taunt"])
 block_behavior = 2
 metadata/_custom_type_script = "uid://c4q24a656iry7"
 

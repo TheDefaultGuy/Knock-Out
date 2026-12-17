@@ -36,7 +36,10 @@ directories/dch_directory={
 directories/dtl_directory={
 "nick_test": "res://dialogic/timelines/nick_test.dtl"
 }
-layout/style_directory={}
+layout/style_directory={
+"": "res://themes/dialogic.tres",
+"dialogic": "res://themes/dialogic.tres"
+}
 text/letter_speed=0.01
 text/initial_text_reveal_skippable=true
 text/text_reveal_skip_delay=0.1
@@ -69,6 +72,8 @@ audio/channel_defaults={
 "volume": 0.0
 }
 }
+layout/style_list=["res://themes/dialogic.tres"]
+layout/default_style="res://themes/dialogic.tres"
 
 [display]
 

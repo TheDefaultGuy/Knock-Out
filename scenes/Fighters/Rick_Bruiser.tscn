@@ -2,7 +2,9 @@
 
 [ext_resource type="Script" uid="uid://b34r64ty2kswc" path="res://scripts/classes/enemy_class.gd" id="1_t8inh"]
 [ext_resource type="Material" uid="uid://bxigr2qxvfuwf" path="res://scripts/shaders/new_shader_material.tres" id="2_u5lb0"]
+[ext_resource type="Texture2D" uid="uid://caf00njq2f2j4" path="res://assets/rick_portrait.png" id="2_ygr1o"]
 [ext_resource type="Texture2D" uid="uid://cge7wjkash5iw" path="res://assets/snes/rick/sprite-4-2.png" id="3_e8jvt"]
+[ext_resource type="Script" uid="uid://d08q71u6i4ncq" path="res://scripts/resources/base_fighter_info.gd" id="3_nt7g4"]
 [ext_resource type="Texture2D" uid="uid://cwx6vf0eiv50o" path="res://assets/snes/rick/sprite-4-1.png" id="4_0lkfi"]
 [ext_resource type="Texture2D" uid="uid://ceul3x4ksw7q7" path="res://assets/snes/rick/sprite-4-3.png" id="5_kylgd"]
 [ext_resource type="Texture2D" uid="uid://bm124swgnl0r3" path="res://assets/snes/nick/fili1.png" id="6_kylgd"]
@@ -64,15 +66,28 @@
 [ext_resource type="Script" uid="uid://c4q24a656iry7" path="res://scripts/states/enemy/taunt_and_counter_state.gd" id="61_uj4fd"]
 [ext_resource type="Script" uid="uid://dt50cn0l8twro" path="res://scripts/states/enemy/sequential_attacks_state.gd" id="63_0s5k5"]
 [ext_resource type="AudioStream" uid="uid://401bxxyjqk01" path="res://assets/sound/sfx/10.wav" id="64_l32ft"]
-[ext_resource type="AudioStream" uid="uid://bu6a2a8k1eqgw" path="res://assets/sound/sfx/laugh.wav" id="65_0lkfi"]
 [ext_resource type="AudioStream" uid="uid://2j4y8plkii6d" path="res://assets/sound/sfx/Rick.mp3" id="65_e8jvt"]
-[ext_resource type="AudioStream" uid="uid://cj2whkvaqwy33" path="res://assets/sound/sfx/uppercut.wav" id="65_ysu12"]
-[ext_resource type="AudioStream" uid="uid://ghulw4avu2eq" path="res://assets/sound/sfx/star_punch_start.wav" id="66_sbi3s"]
-[ext_resource type="AudioStream" uid="uid://bvei8do7tp40f" path="res://assets/sound/sfx/duck.wav" id="67_we4p3"]
+[ext_resource type="AudioStream" uid="uid://b5i5t52e114ni" path="res://assets/sound/sfx/uppercut.wav" id="65_ysu12"]
+[ext_resource type="AudioStream" path="res://assets/sound/sfx/star_punch_start.wav" id="66_sbi3s"]
+[ext_resource type="AudioStream" uid="uid://bnmm6bfkxi5l4" path="res://assets/sound/sfx/duck.wav" id="67_we4p3"]
 [ext_resource type="AudioStream" uid="uid://bnfi5vhnq4l8t" path="res://assets/sound/sfx/johnny-test-whip-crack.mp3" id="68_j55op"]
 [ext_resource type="AudioStream" uid="uid://763gm60yi6v4" path="res://assets/sound/sfx/knock_down_enemy.wav" id="69_t6c56"]
 [ext_resource type="AudioStream" uid="uid://c21ffmtmiqqgx" path="res://assets/sound/sfx/getup.mp3" id="69_yjgut"]
 [ext_resource type="AnimationNodeStateMachine" uid="uid://qxtkqdire1qx" path="res://animation/enemy/enemy_state_machine.tres" id="70_xc4uc"]
+
+[sub_resource type="Resource" id="Resource_53wvu"]
+script = ExtResource("3_nt7g4")
+fighter_name = "Rick Bruiser"
+fighter_desc = "More like PRICK Bruiser"
+fighter_portrait = ExtResource("2_ygr1o")
+fighter_height = 78
+fighter_weight = 200
+age = 27
+origin = "???"
+wins = 21
+losses = 1
+total_matches = 22
+metadata/_custom_type_script = "uid://d08q71u6i4ncq"
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_m0jec"]
 animations = [{
@@ -989,6 +1004,24 @@ tracks/10/keys = {
 "values": [Vector2(0, 0), Vector2(0, -2), Vector2(0, 0), Vector2(0, -2)]
 }
 
+[sub_resource type="Resource" id="Resource_d6rqh"]
+metadata/__load_path__ = "res://assets/sound/sfx/laugh.wav"
+
+[sub_resource type="Resource" id="Resource_ytqis"]
+metadata/__load_path__ = "res://assets/sound/sfx/laugh.wav"
+
+[sub_resource type="Resource" id="Resource_aot8a"]
+metadata/__load_path__ = "res://assets/sound/sfx/laugh.wav"
+
+[sub_resource type="Resource" id="Resource_a22it"]
+metadata/__load_path__ = "res://assets/sound/sfx/laugh.wav"
+
+[sub_resource type="Resource" id="Resource_ko8fo"]
+metadata/__load_path__ = "res://assets/sound/sfx/laugh.wav"
+
+[sub_resource type="Resource" id="Resource_u4nev"]
+metadata/__load_path__ = "res://assets/sound/sfx/laugh.wav"
+
 [sub_resource type="Animation" id="Animation_7b5nu"]
 resource_name = "intro"
 length = 4.5666666
@@ -1090,27 +1123,27 @@ tracks/7/keys = {
 }, {
 "end_offset": 1.2286794,
 "start_offset": 0.0,
-"stream": ExtResource("65_0lkfi")
+"stream": SubResource("Resource_d6rqh")
 }, {
 "end_offset": 1.0065799,
 "start_offset": 0.2404381,
-"stream": ExtResource("65_0lkfi")
+"stream": SubResource("Resource_ytqis")
 }, {
 "end_offset": 1.2286794,
 "start_offset": 0.0,
-"stream": ExtResource("65_0lkfi")
+"stream": SubResource("Resource_aot8a")
 }, {
 "end_offset": 1.0065799,
 "start_offset": 0.2404381,
-"stream": ExtResource("65_0lkfi")
+"stream": SubResource("Resource_a22it")
 }, {
 "end_offset": 1.2286794,
 "start_offset": 0.0,
-"stream": ExtResource("65_0lkfi")
+"stream": SubResource("Resource_ko8fo")
 }, {
 "end_offset": 1.0065799,
 "start_offset": 0.2404381,
-"stream": ExtResource("65_0lkfi")
+"stream": SubResource("Resource_u4nev")
 }, {
 "end_offset": 0.0023256838,
 "start_offset": 0.0,
@@ -9000,6 +9033,7 @@ _data = {
 process_mode = 1
 z_index = 1
 script = ExtResource("1_t8inh")
+fighter_info = SubResource("Resource_53wvu")
 metadata/_custom_type_script = "uid://b34r64ty2kswc"
 metadata/_edit_horizontal_guides_ = [-133.0]
 
@@ -9010,7 +9044,6 @@ texture_filter = 1
 material = ExtResource("2_u5lb0")
 sprite_frames = SubResource("SpriteFrames_m0jec")
 animation = &"idle"
-frame = 1
 
 [node name="DefenseComponent" type="Node" parent="." unique_id=2045134485]
 unique_name_in_owner = true
@@ -9179,7 +9212,7 @@ primary_condition = 4
 secondary_condition = 0
 time_to_change_state = 12.0
 moveset_type = 2
-moveset_array = Array[String](["taunt"])
+moveset_array = Array[String](["taunt", "counter_uppercut"])
 block_behavior = 2
 max_delay_time = 2.0
 metadata/_custom_type_script = "uid://c4q24a656iry7"

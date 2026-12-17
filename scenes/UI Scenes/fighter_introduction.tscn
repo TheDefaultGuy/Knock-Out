@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://8nogu2lm8ny6"]
 
 [ext_resource type="Texture2D" uid="uid://cnq35vm5jf7j8" path="res://icon.svg" id="1_edrxj"]
+[ext_resource type="Script" uid="uid://brbxlw3abpdwl" path="res://scripts/ui/fighter_introduction.gd" id="1_gn3rr"]
 [ext_resource type="FontFile" uid="uid://dfv6oivt4mxxa" path="res://assets/fonts/RobotoSlab-Black.ttf" id="1_r10us"]
 [ext_resource type="FontFile" uid="uid://v4m30glweoj5" path="res://assets/fonts/RobotoSlab-Bold.ttf" id="2_gn3rr"]
 
@@ -13,6 +14,8 @@ grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
+mouse_filter = 1
+script = ExtResource("1_gn3rr")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1058232635]
 layout_mode = 1
@@ -26,6 +29,7 @@ grow_vertical = 2
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
+mouse_filter = 1
 
 [node name="MarginContainer" type="MarginContainer" parent="MarginContainer/PanelContainer" unique_id=1417743690]
 layout_mode = 2
@@ -38,14 +42,16 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 1
+mouse_filter = 1
 theme_override_fonts/font = ExtResource("1_r10us")
-text = "MINOR CIRCUIT"
+text = "WORLD CIRCUIT"
 horizontal_alignment = 1
 resize_font_to_fit = true
 minimum_font_size = 80
 
 [node name="HSeparator" type="HSeparator" parent="MarginContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=110505605]
 layout_mode = 2
+mouse_filter = 1
 
 [node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=608282152]
 layout_mode = 2
@@ -54,12 +60,14 @@ size_flags_vertical = 3
 [node name="FighterInformation" type="VBoxContainer" parent="MarginContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1272774245]
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_constants/separation = 8
 
 [node name="FighterName" type="Label" parent="MarginContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/FighterInformation" unique_id=521434890]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 1
+mouse_filter = 1
 theme_override_fonts/font = ExtResource("2_gn3rr")
 theme_override_font_sizes/font_size = 64
 text = "Godot"
@@ -67,6 +75,7 @@ text = "Godot"
 [node name="HSeparator" type="HSeparator" parent="MarginContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/FighterInformation" unique_id=699089177]
 visible = false
 layout_mode = 2
+mouse_filter = 1
 
 [node name="Origin" type="HBoxContainer" parent="MarginContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/FighterInformation" unique_id=1238329537]
 layout_mode = 2
@@ -74,12 +83,14 @@ layout_mode = 2
 [node name="Origin Label" type="Label" parent="MarginContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/FighterInformation/Origin" unique_id=481445576]
 layout_mode = 2
 size_flags_horizontal = 10
+mouse_filter = 1
 text = "From:"
 
 [node name="FighterOrigin" type="Label" parent="MarginContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/FighterInformation/Origin" unique_id=1065296413]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 2
+mouse_filter = 1
 text = "Argentina"
 
 [node name="Age" type="HBoxContainer" parent="MarginContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/FighterInformation" unique_id=1261443402]
@@ -88,12 +99,14 @@ layout_mode = 2
 [node name="Age Label" type="Label" parent="MarginContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/FighterInformation/Age" unique_id=1264091027]
 layout_mode = 2
 size_flags_horizontal = 10
+mouse_filter = 1
 text = "Age:"
 
 [node name="FighterAge" type="Label" parent="MarginContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/FighterInformation/Age" unique_id=8435904]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 2
+mouse_filter = 1
 text = "25"
 
 [node name="Weight" type="HBoxContainer" parent="MarginContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/FighterInformation" unique_id=696338396]
@@ -102,13 +115,31 @@ layout_mode = 2
 [node name="Weight Label" type="Label" parent="MarginContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/FighterInformation/Weight" unique_id=1955656692]
 layout_mode = 2
 size_flags_horizontal = 10
+mouse_filter = 1
 text = "Weight:"
 
 [node name="FighterWeight" type="Label" parent="MarginContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/FighterInformation/Weight" unique_id=949920587]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 2
+mouse_filter = 1
 text = "1000 lbs"
+
+[node name="Height" type="HBoxContainer" parent="MarginContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/FighterInformation" unique_id=875903952]
+layout_mode = 2
+
+[node name="Height Label" type="Label" parent="MarginContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/FighterInformation/Height" unique_id=107279048]
+layout_mode = 2
+size_flags_horizontal = 10
+mouse_filter = 1
+text = "Height:"
+
+[node name="FighterHeight" type="Label" parent="MarginContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/FighterInformation/Height" unique_id=1953900074]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 2
+mouse_filter = 1
+text = "6'9\""
 
 [node name="Record" type="HBoxContainer" parent="MarginContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/FighterInformation" unique_id=1991076479]
 layout_mode = 2
@@ -116,18 +147,27 @@ layout_mode = 2
 [node name="Record Label" type="Label" parent="MarginContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/FighterInformation/Record" unique_id=427955006]
 layout_mode = 2
 size_flags_horizontal = 10
+mouse_filter = 1
 text = "Record:"
 
 [node name="FighterRecord" type="Label" parent="MarginContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/FighterInformation/Record" unique_id=477768705]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 2
+mouse_filter = 1
 text = "99-0"
+
+[node name="FightButton" type="Button" parent="MarginContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/FighterInformation" unique_id=1518986683]
+layout_mode = 2
+size_flags_vertical = 3
+text = "FIGHT"
 
 [node name="VSeparator" type="VSeparator" parent="MarginContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=807807674]
 layout_mode = 2
+mouse_filter = 1
 
-[node name="TextureRect" type="TextureRect" parent="MarginContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1933631354]
+[node name="FighterPortrait" type="TextureRect" parent="MarginContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1933631354]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 texture = ExtResource("1_edrxj")
@@ -147,3 +187,5 @@ color = Color(0.06666667, 0.07450981, 0.078431375, 1)
 metadata/_live_palette_bindings = {
 "color": "ggf58"
 }
+
+[connection signal="pressed" from="MarginContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/FighterInformation/FightButton" to="." method="_on_fight_button_pressed"]

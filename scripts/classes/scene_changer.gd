@@ -5,6 +5,7 @@ const ARENA_SCENE = preload("uid://b2o12w57mpc12")
 const FADE_TRANSITION = preload("uid://dn4xvjaal87r7")
 const CHARACTER_SELECTION_MENU = preload("uid://bvyokq5qbudmq")
 
+
 ## Changes the current scene.
 static func change_scene(target_scene : PackedScene, calling_node : Node) -> void:
 	
@@ -56,3 +57,24 @@ static func change_to_arena(fighter_scene : PackedScene, calling_node : Node, de
 	
 	if demo_playback == true:
 		DemoVCR.status = DemoVCR.RECORD_STATUS_ENUM.PLAYBACK
+
+## Changes the current scene to the fighter introduction scene.
+static func change_to_fighter_intro(fighter_scene : PackedScene, calling_node : Node) -> void:
+	
+	var fighter_intro : Node = load("uid://8nogu2lm8ny6").instantiate()
+	
+	fighter_intro.load_fighter_info(fighter_scene)
+	
+	
+	
+	# Unpauses the scene tree if it was paused
+	if calling_node.get_tree().paused == true:
+		calling_node.get_tree().paused = false
+	
+	# Changes the scene to the target node
+	calling_node.get_tree().change_scene_to_node(fighter_intro)
+	
+	
+	
+	# Deletes the node that called in the first place.
+	calling_node.queue_free()

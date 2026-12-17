@@ -39,6 +39,7 @@ var slow_mo_time_passed : float = 0.0
 @onready var arena_ui: ArenaUI = %ArenaUI
 @onready var sound_effects_component: SoundEffectsComponent = %SoundEffectsComponent
 
+@onready var fighter_introduction: Control = $CanvasLayer/FighterIntroduction
 
 
 ## Called when the node enters the scene tree for the first time.
@@ -65,7 +66,6 @@ func _ready() -> void:
 	
 	FightValues.is_fight_over = false
 	
-	
 	if match_settings == null:
 		printerr(self.name, ": Match Settings Component has not been assigned.")
 	if fight_logic_component == null:
@@ -88,12 +88,15 @@ func _physics_process(delta: float) -> void:
 		
 		# Samples the slow motion curve to achieve the slow motion effect.
 		Engine.time_scale = slow_motion_curve.sample(slow_mo_time_passed)
+		
 		# If time scale is back to normal, then it's no longer slow motion.
 		if Engine.time_scale == 1.0: 
 			if Arena.player_node.is_knocked_down == true and Arena.enemy_node.is_knocked_down == false:
 				SoundEffectsComponent.change_BGM(preload("uid://bfyleaq7vbuwm"))
+				
 			elif Arena.enemy_node.is_knocked_down == true and Arena.player_node.is_knocked_down == false:
 				SoundEffectsComponent.change_BGM(preload("uid://b8lrgkks2gpqr"))
+				
 			SoundEffectsComponent.background_music.play()
 			SFXPlayer.play_sound_effect(SFXPlayer.sfx_library["knockdown"], self)
 			is_slow_motion = false

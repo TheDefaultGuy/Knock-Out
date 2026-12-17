@@ -122,7 +122,7 @@ func perform_attack(height : int, direction : int, action_name : String) -> void
 				anim_state_machine.travel("star_punch")
 				
 				# Emits the signal for the sound effect.
-				SFXPlayer.play_sound_effect(SFXPlayer.sfx_library["star_punch"], self.owner)
+				#SFXPlayer.play_sound_effect(SFXPlayer.sfx_library["star_punch"], self.owner)
 				return
 		else:
 			

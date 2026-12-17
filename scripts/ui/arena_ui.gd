@@ -32,14 +32,14 @@ static var enemy_back_bar: ProgressBar
 static var player_front_bar: ProgressBar
 static var player_back_bar: ProgressBar
 
-@onready var ko: Label = %KO
-
 static var player_ko_counter: HBoxContainer
 static var enemy_ko_counter: HBoxContainer
 
 static var enemy_damage: Label
 static var player_damage: Label
 static var attack_multipler_label: Label
+
+@onready var ko: Label = %KO
 
 func _ready() -> void:
 	star_count_label = %StarCountLabel
@@ -76,7 +76,6 @@ func _ready() -> void:
 # Called when the node enters the scene tree for the first time.
 func connect_signals() -> void:
 	
-	
 	FightSignals.enemy_knocked_down_signal.connect(update_enemy_counters)
 	FightSignals.player_knocked_down_signal.connect(update_player_counters)
 	
@@ -94,9 +93,6 @@ func connect_signals() -> void:
 	player_back_bar.max_value = Arena.player_node.health_component.max_hp
 	enemy_front_bar.max_value = Arena.enemy_node.health_component.max_hp
 	enemy_back_bar.max_value = Arena.enemy_node.health_component.max_hp
-	
-	#Arena.player_node.health_component.health_changed_signal.connect(handle_health_change_player)
-	#Arena.enemy_node.health_component.health_changed_signal.connect(handle_health_change_enemy)
 
 func _physics_process(_delta: float) -> void:
 	if Arena.enemy_node != null:

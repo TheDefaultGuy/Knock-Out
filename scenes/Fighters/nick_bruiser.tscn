@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://7858o2inqkak"]
 
 [ext_resource type="Script" uid="uid://b34r64ty2kswc" path="res://scripts/classes/enemy_class.gd" id="1_cevvr"]
+[ext_resource type="Texture2D" uid="uid://2dpi7133uaol" path="res://assets/nick_portrait.png" id="2_bmwtp"]
 [ext_resource type="Script" uid="uid://d08q71u6i4ncq" path="res://scripts/resources/base_fighter_info.gd" id="2_cq8fh"]
 [ext_resource type="Material" uid="uid://bxigr2qxvfuwf" path="res://scripts/shaders/new_shader_material.tres" id="3_bmwtp"]
 [ext_resource type="Texture2D" uid="uid://exnrcaebufy1" path="res://assets/snes/nick/sprite-4-1.png" id="4_nxj2l"]
@@ -70,9 +71,9 @@
 [ext_resource type="Script" uid="uid://dt50cn0l8twro" path="res://scripts/states/enemy/sequential_attacks_state.gd" id="68_ut8u1"]
 [ext_resource type="AudioStream" uid="uid://bufps0cbbcc5d" path="res://assets/sound/sfx/Nick.mp3" id="69_6bwxj"]
 [ext_resource type="AudioStream" uid="uid://401bxxyjqk01" path="res://assets/sound/sfx/10.wav" id="70_krram"]
-[ext_resource type="AudioStream" uid="uid://cj2whkvaqwy33" path="res://assets/sound/sfx/uppercut.wav" id="71_c7b5i"]
-[ext_resource type="AudioStream" uid="uid://ghulw4avu2eq" path="res://assets/sound/sfx/star_punch_start.wav" id="72_dhyft"]
-[ext_resource type="AudioStream" uid="uid://bvei8do7tp40f" path="res://assets/sound/sfx/duck.wav" id="73_51xnr"]
+[ext_resource type="AudioStream" uid="uid://b5i5t52e114ni" path="res://assets/sound/sfx/uppercut.wav" id="71_c7b5i"]
+[ext_resource type="AudioStream" path="res://assets/sound/sfx/star_punch_start.wav" id="72_dhyft"]
+[ext_resource type="AudioStream" uid="uid://bnmm6bfkxi5l4" path="res://assets/sound/sfx/duck.wav" id="73_51xnr"]
 [ext_resource type="AudioStream" uid="uid://c21ffmtmiqqgx" path="res://assets/sound/sfx/getup.mp3" id="74_61y8p"]
 [ext_resource type="AudioStream" uid="uid://763gm60yi6v4" path="res://assets/sound/sfx/knock_down_enemy.wav" id="75_818qf"]
 [ext_resource type="AudioStream" uid="uid://bnfi5vhnq4l8t" path="res://assets/sound/sfx/johnny-test-whip-crack.mp3" id="76_1tgww"]
@@ -80,6 +81,16 @@
 
 [sub_resource type="Resource" id="Resource_ngjhp"]
 script = ExtResource("2_cq8fh")
+fighter_name = "Nick Bruiser"
+fighter_desc = "Bald BASTARD"
+fighter_portrait = ExtResource("2_bmwtp")
+pre_fight_dialogue = &"nick_test"
+fighter_height = 78
+fighter_weight = 200
+age = 27
+origin = "idk Yorkshire or somethin"
+wins = 22
+total_matches = 22
 metadata/_custom_type_script = "uid://d08q71u6i4ncq"
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_8uk6w"]
@@ -9701,7 +9712,7 @@ time_to_change_state = 8.0
 override_idle_animation = true
 custom_idle_animation = "idle_guard"
 moveset_type = 2
-moveset_array = Array[String](["taunt", "counter_uppercut"])
+moveset_array = Array[String](["taunt"])
 block_behavior = 2
 max_delay_time = 2.0
 metadata/_custom_type_script = "uid://c4q24a656iry7"
